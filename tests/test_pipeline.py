@@ -1,0 +1,182 @@
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from backtest_model import load_odds, predictions, write_report
+from build_features import build_features, innings_outs
+from fetch_2026_mlb_data import _lineup, parse_live_feed, parse_pregame_feed, parse_stat_snapshot
+import backtest_model
+import build_features as feature_script
+from common import write_frame
+
+
+class PipelineTests(unittest.TestCase):
+    def test_snapshot_cutoff_and_order(self):
+        players = {
+            f"ID{i}": {"person": {"id": i}, "battingOrder": str(i * 100)}
+            for i in range(1, 10)
+        }
+        players["sub"] = {"person": {"id": 99}, "battingOrder": "101"}
+        self.assertEqual(_lineup({"players": players}), list(range(1, 10)))
+        feed = {
+            "metaData": {"timeStamp": "20260401_184500"},
+            "gameData": {"status": {"abstractGameState": "Preview"}, "probablePitchers": {"away": {"id": 10}}},
+            "liveData": {"boxscore": {"teams": {"away": {"players": players}}}},
+        }
+        cutoff = datetime(2026, 4, 1, 18, 45, tzinfo=timezone.utc)
+        info = parse_pregame_feed(1, feed, cutoff)
+        self.assertTrue(info["snapshot_valid"])
+        self.assertEqual(info["away_sp_id"], 10)
+        self.assertEqual(info["away_lineup_ids"], "1,2,3,4,5,6,7,8,9")
+        feed["metaData"]["timeStamp"] = "20260401_184501"
+        self.assertFalse(parse_pregame_feed(1, feed, cutoff)["snapshot_valid"])
+        feed["metaData"]["timeStamp"] = "20260401_184500"
+        feed["gameData"]["status"]["abstractGameState"] = "Live"
+        self.assertFalse(parse_pregame_feed(1, feed, cutoff)["snapshot_valid"])
+
+    def test_final_snapshot_must_be_after_completion_and_final(self):
+        feed = {"metaData": {"timeStamp": "20260402_020000"}, "gameData": {"status": {"abstractGameState": "Final"}}}
+        cutoff = datetime(2026, 4, 2, 2, 30, tzinfo=timezone.utc)
+        self.assertIsNotNone(parse_stat_snapshot(1, feed, "2026-04-02T01:59:00Z", cutoff)[0])
+        self.assertIsNone(parse_stat_snapshot(1, feed, "2026-04-02T02:01:00Z", cutoff)[0])
+        feed["gameData"]["status"]["abstractGameState"] = "Live"
+        self.assertIsNone(parse_stat_snapshot(1, feed, "2026-04-02T01:59:00Z", cutoff)[0])
+        self.assertEqual(innings_outs("5.2"), 17)
+        with self.assertRaises(ValueError):
+            innings_outs("5.3")
+
+    def test_boxscore_distinguishes_starters_and_relievers(self):
+        feed = {
+            "gameData": {"teams": {"away": {"id": 110}, "home": {"id": 111}}},
+            "liveData": {
+                "plays": {"allPlays": [{"about": {"endTime": "2026-04-02T01:00:00Z"}}]},
+                "boxscore": {"teams": {"away": {"players": {
+                    "ID1": {"person": {"id": 1}, "stats": {"pitching": {"gamesStarted": 1, "inningsPitched": "5.2", "numberOfPitches": 90}}},
+                    "ID2": {"person": {"id": 2}, "stats": {"pitching": {"gamesStarted": 0, "inningsPitched": "1.1", "numberOfPitches": 22}}},
+                    "ID3": {"person": {"id": 3}, "stats": {"batting": {"atBats": 4, "hits": 2}}},
+                }}}},
+            },
+        }
+        completion, rows = parse_live_feed(123, feed)
+        self.assertEqual(completion, "2026-04-02T01:00:00Z")
+        self.assertEqual([row["role"] for row in rows], ["starter", "reliever", "batter"])
+        self.assertEqual(rows[0]["IP"], "5.2")
+        self.assertEqual(rows[1]["pitches"], 22)
+
+    def fixtures(self):
+        games, details, stats = [], [], []
+        for game_id, day in ((1, "01"), (2, "02"), (3, "03")):
+            games.append({"game_pk": game_id, "game_date": f"2026-04-{day}T19:00:00-04:00",
+                          "away_team": "Away", "home_team": "Home", "away_team_id": 110,
+                          "home_team_id": 111, "game_status": "Final", "total_runs": 10})
+            # The second game is suspended and does not become final until after game 3.
+            completed = f"2026-04-{day}T23:00:00Z" if game_id != 2 else "2026-04-04T23:00:00Z"
+            details.append({"game_pk": game_id, "completed_at": completed, "snapshot_valid": True,
+                            "game_completed_at": completed, "stats_complete": True,
+                            "away_sp_id": 20, "home_sp_id": 21,
+                            "away_lineup_ids": ",".join(str(i) for i in range(1, 10)),
+                            "home_lineup_ids": ",".join(str(i) for i in range(11, 20)),
+                            "temp": 72, "wind": "10 mph, Out To CF", "closed_roof": False})
+            for team, starter, hitters in ((110, 20, range(1, 10)), (111, 21, range(11, 20))):
+                stats.append({"game_pk": game_id, "game_date": games[-1]["game_date"], "team_id": team,
+                              "role": "starter", "player_id": starter, "IP": "5.2", "H": 4,
+                              "BB": 1, "HBP": 0, "SO": 5, "HR": 1})
+                stats.append({"game_pk": game_id, "game_date": games[-1]["game_date"], "team_id": team,
+                              "role": "reliever", "player_id": starter + 100, "IP": "3.1", "H": 2,
+                              "BB": 1, "HBP": 0, "SO": 3, "HR": 0, "pitches": 45})
+                for hitter in hitters:
+                    stats.append({"game_pk": game_id, "game_date": games[-1]["game_date"], "team_id": team,
+                                  "role": "batter", "player_id": hitter, "AB": 4, "H": 1,
+                                  "2B": 0, "3B": 0, "HR": 0, "BB": 0, "IBB": 0, "HBP": 0, "SF": 0})
+        return pd.DataFrame(games), pd.DataFrame(details), pd.DataFrame(stats)
+
+    def test_features_use_only_available_prior_dates(self):
+        games, details, stats = self.fixtures()
+        features = build_features(games, details, stats).set_index("game_pk")
+        self.assertAlmostEqual(features.loc[3, "away_sp_season_ip"], 5 + 2 / 3)
+        self.assertEqual(features.loc[3, "away_bullpen_3d_pitches"], 45)
+        stats.loc[stats["game_pk"].isin([2, 3]), ["H", "HR"]] = 999
+        changed = build_features(games, details, stats).set_index("game_pk")
+        self.assertAlmostEqual(features.loc[3, "raw_model_total"], changed.loc[3, "raw_model_total"])
+        self.assertTrue(features.loc[3, "features_ready"])
+        details.loc[details["game_pk"] == 3, "home_lineup_ids"] = "1,2"
+        self.assertFalse(build_features(games, details, stats).set_index("game_pk").loc[3, "features_ready"])
+
+    def test_market_tiers_pushes_steam_and_missing_odds(self):
+        games, details, stats = self.fixtures()
+        features = build_features(games, details, stats)
+        features["raw_model_total"] = 10.5
+        features["early_season_small_sample"] = False
+        odds = pd.DataFrame([
+            {"game_pk": 1, "date": "2026-04-01", "away_team": "Away", "home_team": "Home",
+             "open_total": 8.5, "close_total": 8.5, "over_odds": -110, "under_odds": -110},
+            {"game_pk": 2, "date": "2026-04-02", "away_team": "Away", "home_team": "Home",
+             "open_total": 9.0, "close_total": 8.5, "over_odds": 100, "under_odds": -110},
+        ])
+        result = predictions(features, odds, .75).set_index("game_pk")
+        self.assertEqual(result.loc[1, "tier"], "TOP PRIORITY")
+        self.assertEqual(result.loc[1, "outcome"], "WIN")
+        self.assertAlmostEqual(result.loc[1, "profit_units"], 100 / 110)
+        self.assertEqual(result.loc[2, "tier"], "STRONG LEAN")
+        self.assertTrue(result.loc[2, "ANTI_STEAM"])
+        self.assertEqual(result.loc[3, "tier"], "PASS")
+        self.assertEqual(result.loc[3, "exclusion_reason"], "MISSING_CLOSE")
+        features.loc[0, "total_runs"] = 8
+        odds.loc[0, "close_total"] = 8.0
+        self.assertEqual(predictions(features, odds, .75).loc[0, "outcome"], "PUSH")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "summary.md"
+            write_report({weight: predictions(features, odds, weight) for weight in (.7, .75, .8)}, path)
+            self.assertIn("Sensitivity", path.read_text())
+
+    def test_empty_template_and_invalid_prices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "odds.csv"
+            path.write_text("game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds\n")
+            odds = load_odds(path)
+            games, details, stats = self.fixtures()
+            self.assertTrue(predictions(build_features(games, details, stats), odds, .75)["tier"].eq("PASS").all())
+            path.write_text("game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds\n1,,,,8,8,0,-110\n")
+            with self.assertRaises(ValueError):
+                load_odds(path)
+
+    def test_file_pipeline_with_template_odds(self):
+        games, details, stats = self.fixtures()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, cache = root / "data", root / "data" / "cache"
+            write_frame(games, data / "games_2026")
+            write_frame(details, cache / "game_details_2026")
+            write_frame(stats, cache / "player_game_stats_2026")
+            (data / "historical_odds_2026.csv").write_text(
+                "game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds\n"
+                "1,2026-04-01,Away,Home,8.5,8.5,-110,-110\n"
+            )
+            with patch.object(feature_script, "DATA", data), patch.object(feature_script, "CACHE", cache):
+                feature_script.main()
+            with patch.object(backtest_model, "DATA", data), patch.object(backtest_model, "ROOT", root):
+                backtest_model.main()
+            predictions_file = pd.read_csv(data / "backtest_predictions_2026.csv")
+            self.assertEqual(len(predictions_file), 3)
+            self.assertEqual(predictions_file["close_total"].notna().sum(), 1)
+            self.assertTrue((root / "results" / "backtest_summary.md").exists())
+
+    def test_missing_prior_snapshot_marks_workload_unknown(self):
+        games, details, stats = self.fixtures()
+        details.loc[0, "completed_at"] = None
+        details.loc[0, "stats_complete"] = False
+        row = build_features(games, details, stats).set_index("game_pk").loc[3]
+        self.assertTrue(row["history_incomplete"])
+        self.assertTrue(row["bullpen_workload_missing"])
+        self.assertTrue(pd.isna(row["away_bullpen_3d_pitches"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,200 @@
+"""Build strictly prior-date features from verified pre-game snapshots."""
+
+from __future__ import annotations
+
+import math
+import re
+import pandas as pd
+
+from common import CACHE, DATA, read_frame, write_frame
+
+LEAGUE_FIP = 4.20
+LEAGUE_WHIP = 1.30
+LEAGUE_WOBA = 0.320
+FIP_CONSTANT = 3.10
+# Approximate run factors keyed by home team ID; neutral when unknown.
+PARK_FACTORS = {
+    108: 0.99, 109: 1.02, 110: 0.99, 111: 1.04, 112: 1.00,
+    113: 1.04, 114: 0.98, 115: 1.15, 116: 0.98, 117: 0.99,
+    118: 0.98, 119: 1.00, 120: 1.00, 121: 0.98, 133: 1.00,
+    134: 0.97, 135: 0.96, 136: 0.96, 137: 0.97, 138: 1.00,
+    139: 0.98, 140: 1.00, 141: 1.01, 142: 1.00, 143: 1.02,
+    144: 1.00, 145: 1.02, 146: 0.97, 147: 1.02, 158: 1.00,
+}
+ORDER_WEIGHTS = [1.15, 1.12, 1.09, 1.06, 1.03, 1.00, 0.97, 0.94, 0.91]
+
+
+def innings_outs(value) -> int:
+    text = str(value)
+    if text in ("", "nan", "None"):
+        return 0
+    parts = text.split(".")
+    if len(parts) > 2 or not parts[0].isdigit() or (len(parts) == 2 and parts[1] not in ("0", "1", "2")):
+        raise ValueError(f"Invalid baseball innings: {value}")
+    return int(parts[0]) * 3 + (int(parts[1]) if len(parts) == 2 else 0)
+
+
+def total(frame: pd.DataFrame, column: str) -> float:
+    if column not in frame:
+        return 0.0
+    return float(pd.to_numeric(frame[column], errors="coerce").fillna(0).sum())
+
+
+def pitching(frame: pd.DataFrame, prior_innings: float = 0) -> tuple[float, float, float]:
+    innings = sum(innings_outs(value) for value in frame.get("IP", [])) / 3
+    denominator = innings + prior_innings
+    if not denominator:
+        return LEAGUE_FIP, LEAGUE_WHIP, 0.0
+    numerator = 13 * total(frame, "HR") + 3 * (total(frame, "BB") + total(frame, "HBP")) - 2 * total(frame, "SO")
+    fip = (numerator + (LEAGUE_FIP - FIP_CONSTANT) * prior_innings) / denominator + FIP_CONSTANT
+    whip = (total(frame, "BB") + total(frame, "H") + LEAGUE_WHIP * prior_innings) / denominator
+    return fip, whip, innings
+
+
+def woba(frame: pd.DataFrame, prior_pa: float = 50) -> float:
+    ab, hits = total(frame, "AB"), total(frame, "H")
+    doubles, triples, homers = (total(frame, name) for name in ("2B", "3B", "HR"))
+    walks, ibb, hbp, sf = (total(frame, name) for name in ("BB", "IBB", "HBP", "SF"))
+    singles = hits - doubles - triples - homers
+    numerator = 0.69 * (walks - ibb) + 0.72 * hbp + 0.89 * singles + 1.27 * doubles + 1.62 * triples + 2.10 * homers
+    denominator = ab + walks - ibb + hbp + sf
+    return (numerator + LEAGUE_WOBA * prior_pa) / (denominator + prior_pa)
+
+
+def prior_rows(frame: pd.DataFrame, date: str, days: int | None = None) -> pd.DataFrame:
+    cutoff = pd.Timestamp(date, tz="America/New_York").tz_convert("UTC")
+    mask = (frame["date"] < date) & (frame["completed_at"] < cutoff)
+    if days is not None:
+        mask &= frame["date"] >= (pd.Timestamp(date) - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+    return frame.loc[mask]
+
+
+def weather_adjustment(info: dict) -> tuple[float, float, bool, bool]:
+    closed = str(info.get("closed_roof", "")).lower() in ("true", "1")
+    if closed:
+        return 1.0, 0.0, False, False
+    temp = pd.to_numeric(info.get("temp"), errors="coerce")
+    wind = str(info.get("wind") or "")
+    match = re.search(r"(\d+)\s*mph", wind, re.I)
+    speed = float(match.group(1)) if match else 0.0
+    outward = bool(re.search(r"\bout\b", wind, re.I))
+    inward = bool(re.search(r"\bin\b", wind, re.I)) and not outward
+    missing = pd.isna(temp) or not match
+    temperature_factor = 1.0 if pd.isna(temp) else max(0.90, min(1.10, 1 + (temp - 72) * 0.003))
+    wind_factor = max(0.90, min(1.10, 1 + speed * 0.003 * (1 if outward else -1 if inward else 0)))
+    return temperature_factor * wind_factor, speed, outward, missing
+
+
+def lineup_ids(value) -> list[int]:
+    if not isinstance(value, str):
+        return []
+    try:
+        ids = [int(item) for item in value.split(",")]
+    except ValueError:
+        return []
+    return ids if len(ids) == 9 and len(set(ids)) == 9 else []
+
+
+def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFrame) -> pd.DataFrame:
+    if games.empty:
+        return pd.DataFrame()
+    if details.empty:
+        raise ValueError("No completed game feeds; fetch data first.")
+    for column in ("game_pk", "completed_at", "game_completed_at", "stats_complete", "snapshot_valid"):
+        if column not in details:
+            raise ValueError(f"Game details missing {column}; refresh cached feeds.")
+    stats = stats.merge(details[["game_pk", "completed_at"]], on="game_pk", how="left", validate="many_to_one")
+    stats["completed_at"] = pd.to_datetime(stats["completed_at"], utc=True, errors="coerce")
+    stats["date"] = stats["game_date"].astype(str).str[:10]
+    grouped_players = {key: group for key, group in stats.groupby(["role", "player_id"])}
+    grouped_bullpens = {key: group for key, group in stats[stats["role"] == "reliever"].groupby("team_id")}
+    empty = stats.iloc[0:0]
+    history = games.merge(details[["game_pk", "completed_at", "game_completed_at", "stats_complete"]],
+                          on="game_pk", how="inner", validate="one_to_one")
+    history["date"] = history["game_date"].astype(str).str[:10]
+    history["completed_at"] = pd.to_datetime(history["completed_at"], utc=True, errors="coerce")
+    history["game_completed_at"] = pd.to_datetime(history["game_completed_at"], utc=True, errors="coerce")
+    missing_history = {}
+    first_date = min(games["game_date"].astype(str).str[:10])
+    rows = []
+    for game in games.merge(details, on="game_pk", how="inner", validate="one_to_one").to_dict("records"):
+        date = str(game["game_date"])[:10]
+        result = dict(game)
+        result["early_season_small_sample"] = (pd.Timestamp(date) - pd.Timestamp(first_date)).days < 14
+        valid = str(game.get("snapshot_valid", "")).lower() in ("true", "1")
+        ready = valid
+        cutoff = pd.Timestamp(date, tz="America/New_York").tz_convert("UTC")
+        if date not in missing_history:
+            earlier = history[(history["date"] < date) & (history["game_completed_at"].isna() | (history["game_completed_at"] < cutoff))]
+            missing_history[date] = bool(
+                (earlier["completed_at"].isna() | (earlier["completed_at"] >= cutoff) | ~earlier["stats_complete"].fillna(False).astype(bool)).any()
+            )
+        result["history_incomplete"] = missing_history[date]
+        for side in ("away", "home"):
+            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce")
+            ids = lineup_ids(game.get(f"{side}_lineup_ids"))
+            ready &= not pd.isna(sp) and len(ids) == 9
+            starts = prior_rows(grouped_players.get(("starter", sp), empty), date).sort_values(["date", "game_pk"])
+            for label, sample in (("season", starts), ("last5", starts.tail(5))):
+                fip, whip, innings = pitching(sample, prior_innings=25)
+                result.update({f"{side}_sp_{label}_fip": fip, f"{side}_sp_{label}_whip": whip, f"{side}_sp_{label}_ip": innings})
+            rates = []
+            for player in ids:
+                batting = prior_rows(grouped_players.get(("batter", player), empty), date)
+                recent = prior_rows(batting, date, 14)
+                rates.append((woba(recent), woba(batting)))
+            for index, label in enumerate(("14d", "season")):
+                result[f"{side}_lineup_{label}_woba"] = (
+                    sum(rate[index] * weight for rate, weight in zip(rates, ORDER_WEIGHTS)) / sum(ORDER_WEIGHTS)
+                    if len(rates) == 9 else math.nan
+                )
+            bullpen = prior_rows(grouped_bullpens.get(game.get(f"{side}_team_id"), empty), date, 30)
+            result[f"{side}_bullpen_30d_fip"], _, result[f"{side}_bullpen_30d_ip"] = pitching(bullpen, prior_innings=30)
+            team_id = game.get(f"{side}_team_id")
+            prior = history[(history["date"] < date) & ((history["away_team_id"] == team_id) | (history["home_team_id"] == team_id))]
+            prior = prior[prior["game_completed_at"].isna() | (prior["game_completed_at"] < cutoff)]
+            incomplete = prior[prior["completed_at"].isna() | (prior["completed_at"] >= cutoff) | ~prior["stats_complete"].fillna(False).astype(bool)]
+            result["history_incomplete"] |= not incomplete.empty
+            recent = prior_rows(bullpen, date, 3)
+            last2 = prior_rows(bullpen, date, 2)
+            for label, sample in (("3d", recent), ("2d", last2)):
+                pitches = pd.to_numeric(sample.get("pitches", pd.Series(dtype=float)), errors="coerce")
+                start = (pd.Timestamp(date) - pd.Timedelta(days=int(label[0]))).strftime("%Y-%m-%d")
+                missing_games = (incomplete["date"] >= start).any()
+                result[f"{side}_bullpen_{label}_pitches"] = float(pitches.sum()) if not pitches.isna().any() and not missing_games else math.nan
+        factor, speed, outward, missing = weather_adjustment(game)
+        result["weather_factor"] = factor
+        result["weather_missing"] = missing
+        result["high_wind_out"] = outward and speed >= 15
+        result["park_factor"] = PARK_FACTORS.get(game["home_team_id"], 1.0)
+        result["park_factor_missing"] = game["home_team_id"] not in PARK_FACTORS
+        result["bullpen_taxed"] = any(result[f"{side}_bullpen_2d_pitches"] >= 110 for side in ("away", "home"))
+        result["bullpen_workload_missing"] = any(pd.isna(result[f"{side}_bullpen_2d_pitches"]) for side in ("away", "home"))
+        result["features_ready"] = ready
+        if ready:
+            total_runs = 0.0
+            for offense, defense in (("away", "home"), ("home", "away")):
+                offense_woba = 0.6 * result[f"{offense}_lineup_14d_woba"] + 0.4 * result[f"{offense}_lineup_season_woba"]
+                starter_fip = 0.6 * result[f"{defense}_sp_last5_fip"] + 0.4 * result[f"{defense}_sp_season_fip"]
+                defense_fip = 0.55 * starter_fip + 0.45 * result[f"{defense}_bullpen_30d_fip"]
+                total_runs += 4.5 * (offense_woba / LEAGUE_WOBA) * (defense_fip / LEAGUE_FIP)
+            result["raw_model_total"] = max(0.0, total_runs * factor * result["park_factor"])
+        else:
+            result["raw_model_total"] = math.nan
+        rows.append(result)
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    games = read_frame(DATA / "games_2026")
+    details = read_frame(CACHE / "game_details_2026")
+    stats = read_frame(CACHE / "player_game_stats_2026")
+    if games.empty:
+        raise ValueError("No schedule found; run fetch_2026_mlb_data.py first.")
+    features = build_features(games, details, stats)
+    write_frame(features, DATA / "features_2026")
+    print(f"Built {len(features)} rows; {int(features['features_ready'].sum())} have complete pre-game inputs.")
+
+
+if __name__ == "__main__":
+    main()

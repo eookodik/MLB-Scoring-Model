@@ -1,68 +1,95 @@
-# MLB totals model and backtest
+# 2026 MLB totals backtest
 
-The pipeline downloads the 2026 regular-season schedule and completed game data
-from the official MLB Stats API, derives pre-game features, and evaluates totals
-against closing odds in `data/historical_odds_2026.csv`. Odds are not published
-by the MLB Stats API and must be supplied separately. Missing closing totals use
-an explicitly flagged 8.5-run synthetic benchmark so the workflow can still
-produce a complete output.
+Install Python 3.10+ and run:
 
-## Model
+```sh
+python -m pip install -r requirements.txt
+python scripts/fetch_2026_mlb_data.py
+python scripts/build_features.py
+python scripts/backtest_model.py
+```
 
-For each matchup, the raw total combines home/away starting-lineup runs per PA
-with the opposing starter's and bullpen's run-prevention rates. The baseline
-estimate is adjusted by the venue's static run factor, temperature relative to
-72°F, and wind in/out. Averages are calculated only from games with dates
-strictly earlier than the scheduled game date:
+The fetcher refreshes the regular-season schedule and IL transactions each run.
+It caches official MLB Stats API feeds under `data/cache/`; use
+`--refresh-schedule` to refresh game feeds too. It writes the schedule/results
+to `data/games_2026.csv`, pre-game details to
+`data/cache/game_details_2026.csv`, batting and pitching box scores to
+`data/cache/player_game_stats_2026.csv`, and IL events to
+`data/cache/transactions_2026.csv`. CSV is authoritative; parquet is optional.
+API/network errors are fatal. No odds are provided by MLB.
 
-* Starter FIP proxy: `(13*HR + 3*(BB+HBP) - 2*K)/IP + 3.10`, alongside WHIP,
-  K/9, BB/9, last-five-start and season-to-date rates. April samples below 25
-  innings are regressed toward league-average FIP.
-* Starting-lineup offense uses the actual confirmed nine batters' mean wOBA
-  and runs per PA, blending trailing 14-day rates (60%) and season-to-date
-  rates (40%). Early-season player rates regress toward the league prior.
-* Bullpen quality uses trailing 30-day FIP and ERA; fatigue is pitches thrown
-  by relievers in the previous three days (and previous two days for a
-  guardrail).
-* Weather is neutral under a closed roof. Open-air wind is classified as out,
-  in, or crosswind from the reported direction; temperature and wind factors
-  are bounded to avoid extreme extrapolation.
+## Point-in-time inputs
 
-These are transparent proxy estimates, not a trained or validated probability
-model. Ballpark factors are static approximations, and lineup/boxscore fields
-may be unavailable for postponed, suspended, or not-yet-final games.
+For each completed game, the fetcher requests a historical live-feed snapshot
+15 minutes before its scheduled start. It uses only snapshots with a verifiable
+timestamp at or before that cutoff and pre-game status; starting pitchers are
+the then-probable pitchers and lineups must contain all nine ordered starters.
+Weather is from that snapshot, not the final box score. Missing snapshots,
+pitchers, or lineups make a game ineligible, rather than filling in actual
+post-game values. Historical snapshots depend on MLB retaining them and their
+availability is not guaranteed. The schedule's current game time may itself
+have been revised after the original announcement.
 
-## Market anchoring and tiers
+Box scores are taken from a separately timestamp-verified final snapshot
+requested 30 minutes after the last recorded play. A historical game is used
+only when that snapshot exists and was available before midnight New York time
+on the target game date. Games on the same local date are excluded, including
+doubleheaders. This also prevents a suspended game's later completion from
+leaking into earlier games. Missing or late final snapshots reduce history.
+These safeguards do not establish that MLB never retroactively changed its
+historical snapshots.
 
-`Anchored_Total = weight * Close_Total + (1 - weight) * Raw_Model_Total`.
-The default weight is 0.75; the report also compares market weights 0.70 and
-0.80. Edge is anchored total minus close total: positive means Over, negative
-means Under.
+`data/features_2026.csv` contains the following:
 
-* **TOP PRIORITY**: absolute edge at least 0.45 runs and no active guardrails.
-* **STRONG LEAN**: absolute edge from 0.30 up to (but not including) 0.45.
-* **LEAN**: absolute edge from 0.20 up to (but not including) 0.30.
-* **PASS**: absolute edge below 0.20. A top-sized edge with any guardrail is
-  downgraded to STRONG LEAN.
+* Starter last-five-start and season FIP and WHIP, each regressed by 25 innings
+  to 4.20 FIP and 1.30 WHIP. FIP uses `(13 HR + 3 (BB + HBP) - 2 K)/IP + 3.10`;
+  baseball innings are converted to outs.
+* Starting lineup order-weighted 14-day and season wOBA, with 50 prior plate
+  appearances at .320 for each player/window. Weights decrease from 1.15 for
+  the leadoff hitter to 0.91 for the ninth hitter. The model blends 60% recent
+  and 40% season. wOBA uses fixed approximate weights in `build_features.py`.
+* Bullpen 30-day FIP with a 30-inning league prior, plus 3-day and 2-day
+  reliever pitch counts. Unknown pitch counts remain missing.
+* Static approximate team park factors, and bounded temperature and explicitly
+  reported in/out wind adjustments; closed roofs are neutral. Unknown weather
+  or park factors use neutral values and are flagged.
 
-Guardrails are `EARLY_SEASON_SMALL_SAMPLE` (first 14 days of the regular
-season), `HIGH_WIND_OUT` (outward wind at least 15 mph), `BULLPEN_TAXED` (at
-least 110 reliever pitches in the previous two days for either team), and
-`ANTI_STEAM` (the closing line moved at least 0.5 runs against the pick:
-down for Overs, up for Unders). Guardrail flags are retained in the prediction
-output and summarized in the report.
+For each offense, the raw estimate is 4.5 runs multiplied by its blended lineup
+wOBA divided by .320 and by the opponent's weighted FIP divided by 4.20.
+Opponent FIP is 55% starter (itself 60% last five and 40% season) and 45%
+bullpen. Add both offenses and apply park and weather factors. This is a
+transparent heuristic, not a trained or validated probability model. IL data
+is saved for research but is not used as a model input.
 
-## Data sources and outputs
+## Odds and evaluation
 
-* Official schedule, live game feed/boxscore, and transaction endpoints:
-  `https://statsapi.mlb.com/api/v1/` and `/api/v1.1/game/{game_pk}/feed/live`.
-* Closing totals and prices: user-provided `data/historical_odds_2026.csv`
-  with columns `game_pk,date,away_team,home_team,open_total,close_total,
-  over_odds,under_odds`.
-* Static ballpark factors: `scripts/build_features.py`; update the constants
-  there when using a different published factor set.
+Fill `data/historical_odds_2026.csv` using its header:
+`game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds`.
+Use MLB game IDs, scheduled local date (`YYYY-MM-DD`), exact schedule team
+names, totals in runs, and American prices (e.g. `-110`, `+105`). IDs must be
+unique. Date, team names, open and prices may be blank, but close must be
+present to evaluate a game. No synthetic lines are substituted. Closing lines
+must have been captured before first pitch; the pipeline cannot verify their
+timestamps. Extra innings count toward results; pushes are excluded from win
+rate and included in bet counts. ROI uses only priced bets, one unit staked
+per bet; no assumed price is inserted.
 
-Run `python scripts/fetch_2026_mlb_data.py`, then
-`python scripts/build_features.py`, then `python scripts/backtest_model.py`.
-The manual GitHub Actions workflow runs all steps and writes
-`results/backtest_summary.md` and `data/backtest_predictions_2026.csv`.
+The default forecast is `0.75 * close_total + 0.25 * raw_model_total`; the
+report also evaluates market weights 0.70 and 0.80. Edge is forecast minus
+close, with positive values indicating Over. Absolute edges of at least 0.45,
+0.30, and 0.20 are respectively TOP PRIORITY, STRONG LEAN, and LEAN; smaller
+edges are PASS. Any guardrail downgrades a TOP PRIORITY to STRONG LEAN:
+
+* `EARLY_SEASON_SMALL_SAMPLE`: first 14 days of the schedule.
+* `HIGH_WIND_OUT`: outward wind at least 15 mph.
+* `BULLPEN_TAXED`: either bullpen threw at least 110 pitches in the previous
+  two calendar days.
+* `ANTI_STEAM`: close moved at least 0.5 runs down for an Over or up for an Under.
+* `DATA_INCOMPLETE`: unknown weather, park factor, bullpen workload, open, or
+  any missing prior league-game stat snapshot (players can change teams).
+
+The output is `data/backtest_predictions_2026.csv` and
+`results/backtest_summary.md`. Missing close or model inputs are PASS and
+excluded. The `workflow_dispatch` GitHub Actions workflow runs the pipeline
+and uploads these outputs as an artifact; supply the odds CSV in the checkout
+before dispatch. The report can legitimately contain zero evaluated bets.
