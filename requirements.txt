@@ -1,0 +1,7 @@
+requests
+pandas
+numpy
+scipy
+pybaseball
+duckdb
+pyarrow>=23.0.1
