@@ -55,16 +55,13 @@ class StatsApi:
 
 
 def read_frame(stem: Path) -> pd.DataFrame:
-    """Read a cached parquet file, falling back to its CSV companion."""
+    """Prefer the always-written CSV; parquet is optional."""
     parquet = stem.with_suffix(".parquet")
     csv = stem.with_suffix(".csv")
-    if parquet.exists():
-        try:
-            return pd.read_parquet(parquet)
-        except (ImportError, ValueError, OSError):
-            pass
     if csv.exists():
         return pd.read_csv(csv)
+    if parquet.exists():
+        return pd.read_parquet(parquet)
     return pd.DataFrame()
 
 
@@ -80,10 +77,7 @@ def write_frame(frame: pd.DataFrame, stem: Path) -> None:
 def read_json(path: Path) -> dict[str, Any] | None:
     if not path.exists():
         return None
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return None
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def write_json(path: Path, value: dict[str, Any]) -> None:

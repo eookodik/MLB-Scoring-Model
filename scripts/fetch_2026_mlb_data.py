@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
-from pathlib import Path
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+import requests
 
-from common import CACHE, DATA, ROOT, StatsApi, read_frame, read_json, write_frame, write_json
+from common import CACHE, DATA, StatsApi, read_json, write_frame, write_json
 
 NY = ZoneInfo("America/New_York")
 
@@ -58,9 +58,7 @@ def parse_schedule(payload: dict) -> list[dict]:
     return games
 
 
-def _starter_id(team: dict, probable: dict | None) -> int | None:
-    if probable and probable.get("id"):
-        return probable["id"]
+def _starter_id(team: dict) -> int | None:
     for player in team.get("players", {}).values():
         pitching = player.get("stats", {}).get("pitching", {})
         if float(pitching.get("gamesStarted", 0) or 0) > 0:
@@ -69,13 +67,19 @@ def _starter_id(team: dict, probable: dict | None) -> int | None:
 
 
 def _lineup(team: dict) -> list[int]:
+    batting_order = team.get("battingOrder", [])
+    if len(batting_order) == 9 and len(set(batting_order)) == 9:
+        return batting_order
     ordered = []
     for player in team.get("players", {}).values():
         order = player.get("battingOrder")
         person_id = player.get("person", {}).get("id")
-        if order and person_id:
+        if order and person_id and int(order) % 100 == 0:
             ordered.append((int(order), person_id))
-    return [person_id for _, person_id in sorted(ordered)[:9]]
+    ordered.sort()
+    if [order for order, _ in ordered] != list(range(100, 1000, 100)):
+        return []
+    return [person_id for _, person_id in ordered]
 
 
 def _weather(game_data: dict) -> dict:
@@ -83,7 +87,7 @@ def _weather(game_data: dict) -> dict:
     venue = game_data.get("venue", {})
     roof = str(venue.get("roofType", "") or "")
     condition = weather.get("condition", "")
-    closed = any(word in (roof + " " + condition).lower() for word in ("dome", "closed", "retractable closed"))
+    closed = any(word in (roof + " " + condition).lower() for word in ("dome", "closed", "indoors"))
     return {
         "temp": weather.get("temp"),
         "wind": weather.get("wind", ""),
@@ -93,26 +97,63 @@ def _weather(game_data: dict) -> dict:
     }
 
 
-def parse_live_feed(game_pk: int, payload: dict) -> tuple[dict, list[dict]]:
+def parse_pregame_feed(game_pk: int, payload: dict, cutoff: datetime) -> dict:
+    metadata = payload.get("metaData", {})
+    stamp = metadata.get("timeStamp")
+    try:
+        observed = datetime.strptime(stamp, "%Y%m%d_%H%M%S").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        observed = None
+    status = payload.get("gameData", {}).get("status", {}).get("abstractGameState")
+    valid = observed is not None and observed <= cutoff and status in ("Preview", "Pre-Game")
+    game_data = payload.get("gameData", {}) if valid else {}
+    teams = game_data.get("teams", {})
+    boxscore = payload.get("liveData", {}).get("boxscore", {}).get("teams", {}) if valid else {}
+    return {
+        "game_pk": game_pk,
+        "snapshot_time": observed.isoformat() if observed else None,
+        "snapshot_valid": valid,
+        **_weather(game_data),
+        **{
+            f"{side}_sp_id": (
+                ((game_data.get("probablePitchers") or {}).get(side) or {}).get("id")
+                or ((teams.get(side) or {}).get("probablePitcher") or {}).get("id")
+            )
+            for side in ("away", "home")
+        },
+        **{
+            f"{side}_lineup_ids": ",".join(map(str, _lineup(boxscore.get(side, {}))))
+            for side in ("away", "home")
+        },
+    }
+
+
+def parse_stat_snapshot(game_pk: int, payload: dict, completion: str, cutoff: datetime) -> tuple[str | None, list[dict]]:
+    try:
+        observed = datetime.strptime(payload.get("metaData", {}).get("timeStamp"), "%Y%m%d_%H%M%S").replace(tzinfo=timezone.utc)
+        finished = datetime.fromisoformat(completion.replace("Z", "+00:00"))
+    except (TypeError, ValueError, AttributeError):
+        return None, []
+    status = payload.get("gameData", {}).get("status", {}).get("abstractGameState")
+    if not finished <= observed <= cutoff or status != "Final":
+        return None, []
+    _, stats = parse_live_feed(game_pk, payload)
+    return observed.isoformat(), stats
+
+
+def parse_live_feed(game_pk: int, payload: dict) -> tuple[str | None, list[dict]]:
     game_data = payload.get("gameData", {})
     live = payload.get("liveData", {})
     boxscore = live.get("boxscore", {}).get("teams", {})
     teams = game_data.get("teams", {})
-    away_box = boxscore.get("away", {})
-    home_box = boxscore.get("home", {})
-    info = {
-        "game_pk": game_pk,
-        **_weather(game_data),
-        "away_sp_id": _starter_id(away_box, teams.get("away", {}).get("probablePitcher")),
-        "home_sp_id": _starter_id(home_box, teams.get("home", {}).get("probablePitcher")),
-        "away_lineup_ids": ",".join(map(str, _lineup(away_box))),
-        "home_lineup_ids": ",".join(map(str, _lineup(home_box))),
-    }
+    plays = live.get("plays", {}).get("allPlays", [])
+    ends = [play.get("about", {}).get("endTime") for play in plays]
+    completion = max((value for value in ends if value), default=None)
     stats_rows = []
     for side in ("away", "home"):
         team_box = boxscore.get(side, {})
         team_id = teams.get(side, {}).get("id")
-        pitcher_id = info[f"{side}_sp_id"]
+        pitcher_id = _starter_id(team_box)
         players = team_box.get("players", {})
         for player in players.values():
             person = player.get("person", {})
@@ -128,7 +169,7 @@ def parse_live_feed(game_pk: int, payload: dict) -> tuple[dict, list[dict]]:
                         **{key: _number(batting.get(source)) for key, source in {
                             "PA": "plateAppearances", "AB": "atBats", "H": "hits",
                             "2B": "doubles", "3B": "triples", "HR": "homeRuns",
-                            "BB": "baseOnBalls", "HBP": "hitByPitch", "SO": "strikeOuts",
+                            "BB": "baseOnBalls", "IBB": "intentionalWalks", "HBP": "hitByPitch", "SO": "strikeOuts",
                             "SF": "sacFlies", "R": "runs",
                         }.items()},
                     }
@@ -138,20 +179,20 @@ def parse_live_feed(game_pk: int, payload: dict) -> tuple[dict, list[dict]]:
                     {
                         "game_pk": game_pk, "team_id": team_id, "side": side,
                         "player_id": player_id, "player_name": person.get("fullName"),
-                        "role": "starter" if player_id == pitcher_id else "reliever",
+                        "role": "starter" if player_id == pitcher_id else "reliever" if pitcher_id is not None else "unknown_pitcher",
                         "is_starter": player_id == pitcher_id,
-                        "IP": _number(pitching.get("inningsPitched")),
+                        "IP": str(pitching.get("inningsPitched", "0.0")),
                         "ER": _number(pitching.get("earnedRuns")),
                         "R": _number(pitching.get("runs")),
                         "H": _number(pitching.get("hits")),
                         "BB": _number(pitching.get("baseOnBalls")),
                         "SO": _number(pitching.get("strikeOuts")),
                         "HR": _number(pitching.get("homeRuns")),
-                        "pitches": _number(pitching.get("numberOfPitches")),
+                        "pitches": pitching.get("numberOfPitches"),
                         "HBP": _number(pitching.get("hitBatsmen")),
                     }
                 )
-    return info, stats_rows
+    return completion, stats_rows
 
 
 def _number(value):
@@ -164,7 +205,7 @@ def _number(value):
 def fetch_transactions(api: StatsApi) -> list[dict]:
     payload = api.endpoint(
         "transactions",
-        {"startDate": "2026-03-01", "endDate": "2026-10-01", "sportId": 1},
+        {"startDate": "2026-01-01", "endDate": "2026-12-31", "sportId": 1},
     )
     records = []
     for item in payload.get("transactions", []):
@@ -176,7 +217,7 @@ def fetch_transactions(api: StatsApi) -> list[dict]:
                     "date": item.get("date"),
                     "player_id": item.get("person", {}).get("id"),
                     "player_name": item.get("person", {}).get("fullName"),
-                    "team_id": item.get("fromTeam", item.get("toTeam", {})).get("id"),
+                    "team_id": (item.get("toTeam") or item.get("fromTeam") or {}).get("id"),
                     "description": item.get("description", item.get("typeDesc", "")),
                     "il_event": "activation" if "activat" in text else "placement",
                 }
@@ -184,17 +225,33 @@ def fetch_transactions(api: StatsApi) -> list[dict]:
     return records
 
 
+def fetch_snapshot(api: StatsApi, game_pk: int, cutoff: datetime, path, refresh: bool) -> dict:
+    snapshot = None if refresh else read_json(path)
+    if snapshot is not None:
+        return snapshot
+    try:
+        snapshot = api.get(
+            f"https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live",
+            {"timecode": cutoff.strftime("%Y%m%d_%H%M%S")},
+        )
+    except requests.HTTPError as error:
+        if error.response is None or error.response.status_code != 404:
+            raise
+        print(f"Snapshot unavailable for game {game_pk} at {cutoff.isoformat()}.")
+        return {}
+    write_json(path, snapshot)
+    return snapshot
+
+
 def fetch_2026(refresh_schedule: bool = False) -> None:
     api = StatsApi()
     schedule_stem = CACHE / "schedule_2026"
-    games = read_frame(schedule_stem)
-    if games.empty or refresh_schedule:
-        payload = api.endpoint(
-            "schedule",
-            {"sportId": 1, "season": 2026, "gameType": "R", "hydrate": "team,venue,linescore"},
-        )
-        games = pd.DataFrame(parse_schedule(payload))
-        write_frame(games, schedule_stem)
+    payload = api.endpoint(
+        "schedule",
+        {"sportId": 1, "season": 2026, "gameType": "R", "hydrate": "team,venue,linescore"},
+    )
+    games = pd.DataFrame(parse_schedule(payload))
+    write_frame(games, schedule_stem)
     if games.empty:
         print("No 2026 regular-season games are currently available.")
         return
@@ -207,29 +264,46 @@ def fetch_2026(refresh_schedule: bool = False) -> None:
             continue
         feed_path = feeds_dir / f"{game_pk}.json"
         feed = read_json(feed_path)
-        if feed is None:
+        if feed is None or refresh_schedule:
             feed = api.get(f"https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live")
             write_json(feed_path, feed)
-        details, player_stats = parse_live_feed(game_pk, feed)
+        completion, _ = parse_live_feed(game_pk, feed)
+        available_at, player_stats = None, []
+        if completion:
+            stat_cutoff = datetime.fromisoformat(completion.replace("Z", "+00:00")).astimezone(timezone.utc) + timedelta(minutes=30)
+            stat_path = CACHE / "stat_snapshot" / f"{game_pk}_{stat_cutoff:%Y%m%d_%H%M%S}.json"
+            stat_feed = fetch_snapshot(api, game_pk, stat_cutoff, stat_path, refresh_schedule)
+            available_at, player_stats = parse_stat_snapshot(game_pk, stat_feed, completion, stat_cutoff)
+        cutoff = datetime.fromisoformat(row["game_date"]).astimezone(timezone.utc) - timedelta(minutes=15)
+        snapshot_path = CACHE / "pregame_feed" / f"{game_pk}_{cutoff:%Y%m%d_%H%M%S}.json"
+        snapshot = fetch_snapshot(api, game_pk, cutoff, snapshot_path, refresh_schedule)
+        details = parse_pregame_feed(game_pk, snapshot, cutoff)
+        details["completed_at"] = available_at
+        details["game_completed_at"] = completion
+        details["stats_complete"] = (
+            available_at is not None
+            and all(any(p["role"] == "starter" and p["side"] == side for p in player_stats) for side in ("away", "home"))
+        )
         details_rows.append(details)
         for item in player_stats:
             item["game_date"] = row["game_date"]
             stats_rows.append(item)
 
     write_frame(pd.DataFrame(details_rows), CACHE / "game_details_2026")
-    write_frame(pd.DataFrame(stats_rows), CACHE / "player_game_stats_2026")
+    columns = ["game_pk", "game_date", "team_id", "side", "player_id", "player_name", "role", "is_starter",
+               "PA", "AB", "H", "2B", "3B", "HR", "BB", "IBB", "HBP", "SO", "SF", "R", "IP", "ER", "pitches"]
+    write_frame(pd.DataFrame(stats_rows, columns=columns), CACHE / "player_game_stats_2026")
     transactions_path = CACHE / "transactions_2026.json"
-    transactions = read_json(transactions_path)
-    if transactions is None:
-        transactions = {"transactions": fetch_transactions(api)}
-        write_json(transactions_path, transactions)
-    write_frame(pd.DataFrame(transactions["transactions"]), CACHE / "transactions_2026")
+    transactions = {"transactions": fetch_transactions(api)}
+    write_json(transactions_path, transactions)
+    transaction_columns = ["transaction_id", "date", "player_id", "player_name", "team_id", "description", "il_event"]
+    write_frame(pd.DataFrame(transactions["transactions"], columns=transaction_columns), CACHE / "transactions_2026")
     write_frame(games, DATA / "games_2026")
     print(f"Cached {len(games)} schedule rows and {len(details_rows)} completed game feeds.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh-schedule", action="store_true", help="refresh the schedule cache")
+    parser.add_argument("--refresh-schedule", action="store_true", help="also refresh cached game feeds")
     arguments = parser.parse_args()
     fetch_2026(refresh_schedule=arguments.refresh_schedule)
