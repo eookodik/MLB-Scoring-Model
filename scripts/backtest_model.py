@@ -1,4 +1,4 @@
-"""Evaluate market-anchored totals against user-supplied historical odds."""
+"""Evaluate market-anchored totals against historical odds."""
 
 from __future__ import annotations
 
@@ -118,7 +118,7 @@ def write_report(models: dict[float, pd.DataFrame], path) -> None:
     primary = models[0.75]
     lines = [
         "# 2026 MLB totals backtest", "",
-        "Historical closing odds are user-supplied; missing odds or verified pre-game inputs are excluded.",
+        "Historical odds may not have independently verified pre-game closing timestamps; missing odds or verified pre-game inputs are excluded.",
         "Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.",
         "This is a descriptive, untrained model; results are not evidence of future profitability.", "",
         f"Games: {len(primary)}; missing close: {primary['close_total'].isna().sum()}; "

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import math
 import re
+import hashlib
+from pathlib import Path
 import pandas as pd
 
-from common import CACHE, DATA, read_frame, write_frame
+from common import CACHE, DATA, read_frame, read_json, write_frame, write_json
 
 LEAGUE_FIP = 4.20
 LEAGUE_WHIP = 1.30
@@ -186,6 +188,23 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
 
 
 def main() -> None:
+    inputs = [DATA / "games_2026.csv", CACHE / "game_details_2026.csv",
+              CACHE / "player_game_stats_2026.csv", Path(__file__), Path(__file__).with_name("common.py")]
+    output = DATA / "features_2026.csv"
+    cache_path = CACHE / "features_2026_metadata.json"
+
+    def digest(path):
+        hasher = hashlib.sha256()
+        with path.open("rb") as file:
+            for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                hasher.update(chunk)
+        return hasher.hexdigest()
+
+    signature = [digest(path) for path in inputs] if all(path.exists() for path in inputs) else None
+    metadata = read_json(cache_path)
+    if signature is not None and output.exists() and metadata == {"inputs": signature, "output": digest(output)}:
+        print("Feature inputs unchanged; using cached features.")
+        return
     games = read_frame(DATA / "games_2026")
     details = read_frame(CACHE / "game_details_2026")
     stats = read_frame(CACHE / "player_game_stats_2026")
@@ -193,6 +212,8 @@ def main() -> None:
         raise ValueError("No schedule found; run fetch_2026_mlb_data.py first.")
     features = build_features(games, details, stats)
     write_frame(features, DATA / "features_2026")
+    if signature is not None:
+        write_json(cache_path, {"inputs": signature, "output": digest(output)})
     print(f"Built {len(features)} rows; {int(features['features_ready'].sum())} have complete pre-game inputs.")
 
 

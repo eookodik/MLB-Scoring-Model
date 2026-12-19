@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
+import threading
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -12,6 +14,9 @@ import requests
 from common import CACHE, DATA, StatsApi, read_json, write_frame, write_json
 
 NY = ZoneInfo("America/New_York")
+_worker = threading.local()
+STATS_COLUMNS = ["game_pk", "game_date", "team_id", "side", "player_id", "player_name", "role", "is_starter",
+                 "PA", "AB", "H", "2B", "3B", "HR", "BB", "IBB", "HBP", "SO", "SF", "R", "IP", "ER", "pitches"]
 
 
 def local_game_date(value: str) -> str:
@@ -239,8 +244,51 @@ def fetch_snapshot(api: StatsApi, game_pk: int, cutoff: datetime, path, refresh:
             raise
         print(f"Snapshot unavailable for game {game_pk} at {cutoff.isoformat()}.")
         return {}
-    write_json(path, snapshot)
     return snapshot
+
+
+def fetch_game(row: dict, refresh: bool) -> dict:
+    game_pk = int(row["game_pk"])
+    result_path = CACHE / "processed_games_2026" / f"{game_pk}.json"
+    cached = None if refresh else read_json(result_path)
+    if cached is not None and cached.get("version") == 1 and cached.get("game_date") == row["game_date"]:
+        return cached
+    if not hasattr(_worker, "api"):
+        _worker.api = StatsApi(min_interval=0)
+    api = _worker.api
+    feed_path = CACHE / "live_feed" / f"{game_pk}.json"
+    feed = None if refresh else read_json(feed_path)
+    if feed is None:
+        feed = api.get(f"https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live")
+    completion, _ = parse_live_feed(game_pk, feed)
+    available_at, player_stats = None, []
+    if completion:
+        stat_cutoff = datetime.fromisoformat(completion.replace("Z", "+00:00")).astimezone(timezone.utc) + timedelta(minutes=30)
+        stat_path = CACHE / "stat_snapshot" / f"{game_pk}_{stat_cutoff:%Y%m%d_%H%M%S}.json"
+        stat_feed = fetch_snapshot(api, game_pk, stat_cutoff, stat_path, refresh)
+        available_at, player_stats = parse_stat_snapshot(game_pk, stat_feed, completion, stat_cutoff)
+    cutoff = datetime.fromisoformat(row["game_date"]).astimezone(timezone.utc) - timedelta(minutes=15)
+    snapshot_path = CACHE / "pregame_feed" / f"{game_pk}_{cutoff:%Y%m%d_%H%M%S}.json"
+    snapshot = fetch_snapshot(api, game_pk, cutoff, snapshot_path, refresh)
+    details = parse_pregame_feed(game_pk, snapshot, cutoff)
+    details["completed_at"] = available_at
+    details["game_completed_at"] = completion
+    details["stats_complete"] = (
+        available_at is not None
+        and all(any(p["role"] == "starter" and p["side"] == side for p in player_stats) for side in ("away", "home"))
+    )
+    for item in player_stats:
+        item["game_date"] = row["game_date"]
+    result = {"version": 1, "game_date": row["game_date"], "details": details, "stats": player_stats}
+    write_json(result_path, result)
+    return result
+
+
+def write_checkpoint(results: list[dict]) -> None:
+    results.sort(key=lambda result: result["details"]["game_pk"])
+    write_frame(pd.DataFrame([result["details"] for result in results]), CACHE / "game_details_2026")
+    write_frame(pd.DataFrame([row for result in results for row in result["stats"]], columns=STATS_COLUMNS),
+                CACHE / "player_game_stats_2026")
 
 
 def fetch_2026(refresh_schedule: bool = False) -> None:
@@ -256,50 +304,28 @@ def fetch_2026(refresh_schedule: bool = False) -> None:
         print("No 2026 regular-season games are currently available.")
         return
 
-    feeds_dir = CACHE / "live_feed"
-    details_rows, stats_rows = [], []
-    for row in games.to_dict("records"):
-        game_pk = int(row["game_pk"])
-        if row.get("game_status") != "Final":
-            continue
-        feed_path = feeds_dir / f"{game_pk}.json"
-        feed = read_json(feed_path)
-        if feed is None or refresh_schedule:
-            feed = api.get(f"https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live")
-            write_json(feed_path, feed)
-        completion, _ = parse_live_feed(game_pk, feed)
-        available_at, player_stats = None, []
-        if completion:
-            stat_cutoff = datetime.fromisoformat(completion.replace("Z", "+00:00")).astimezone(timezone.utc) + timedelta(minutes=30)
-            stat_path = CACHE / "stat_snapshot" / f"{game_pk}_{stat_cutoff:%Y%m%d_%H%M%S}.json"
-            stat_feed = fetch_snapshot(api, game_pk, stat_cutoff, stat_path, refresh_schedule)
-            available_at, player_stats = parse_stat_snapshot(game_pk, stat_feed, completion, stat_cutoff)
-        cutoff = datetime.fromisoformat(row["game_date"]).astimezone(timezone.utc) - timedelta(minutes=15)
-        snapshot_path = CACHE / "pregame_feed" / f"{game_pk}_{cutoff:%Y%m%d_%H%M%S}.json"
-        snapshot = fetch_snapshot(api, game_pk, cutoff, snapshot_path, refresh_schedule)
-        details = parse_pregame_feed(game_pk, snapshot, cutoff)
-        details["completed_at"] = available_at
-        details["game_completed_at"] = completion
-        details["stats_complete"] = (
-            available_at is not None
-            and all(any(p["role"] == "starter" and p["side"] == side for p in player_stats) for side in ("away", "home"))
-        )
-        details_rows.append(details)
-        for item in player_stats:
-            item["game_date"] = row["game_date"]
-            stats_rows.append(item)
-
-    write_frame(pd.DataFrame(details_rows), CACHE / "game_details_2026")
-    columns = ["game_pk", "game_date", "team_id", "side", "player_id", "player_name", "role", "is_starter",
-               "PA", "AB", "H", "2B", "3B", "HR", "BB", "IBB", "HBP", "SO", "SF", "R", "IP", "ER", "pitches"]
-    write_frame(pd.DataFrame(stats_rows, columns=columns), CACHE / "player_game_stats_2026")
+    write_frame(games, DATA / "games_2026")
+    completed = [row for row in games.to_dict("records") if row.get("game_status") == "Final"]
+    results = []
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = [executor.submit(fetch_game, row, refresh_schedule) for row in completed]
+        try:
+            for future in as_completed(futures):
+                results.append(future.result())
+                count = len(results)
+                if count % 200 == 0:
+                    print(f"Processed {count}/{len(completed)} completed games.", flush=True)
+                if count % 500 == 0:
+                    write_checkpoint(results)
+        finally:
+            if results:
+                write_checkpoint(results)
     transactions_path = CACHE / "transactions_2026.json"
     transactions = {"transactions": fetch_transactions(api)}
     write_json(transactions_path, transactions)
     transaction_columns = ["transaction_id", "date", "player_id", "player_name", "team_id", "description", "il_event"]
     write_frame(pd.DataFrame(transactions["transactions"], columns=transaction_columns), CACHE / "transactions_2026")
-    write_frame(games, DATA / "games_2026")
-    print(f"Cached {len(games)} schedule rows and {len(details_rows)} completed game feeds.")
+    print(f"Cached {len(games)} schedule rows and {len(results)} completed game feeds.")
 
 
 if __name__ == "__main__":

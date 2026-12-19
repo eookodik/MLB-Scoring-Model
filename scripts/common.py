@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -25,7 +27,7 @@ def api_session() -> requests.Session:
         read=5,
         status=5,
         backoff_factor=1,
-        status_forcelist=(429, 500, 502, 503, 504),
+        status_forcelist=(429, *range(500, 600)),
         allowed_methods=("GET",),
         respect_retry_after_header=True,
     )
@@ -67,7 +69,15 @@ def read_frame(stem: Path) -> pd.DataFrame:
 
 def write_frame(frame: pd.DataFrame, stem: Path) -> None:
     stem.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(stem.with_suffix(".csv"), index=False)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=stem.parent, delete=False) as file:
+            temporary = Path(file.name)
+            frame.to_csv(file, index=False)
+        os.replace(temporary, stem.with_suffix(".csv"))
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     try:
         frame.to_parquet(stem.with_suffix(".parquet"), index=False)
     except (ImportError, ValueError):
@@ -82,4 +92,12 @@ def read_json(path: Path) -> dict[str, Any] | None:
 
 def write_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value), encoding="utf-8")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+            temporary = Path(file.name)
+            json.dump(value, file)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)

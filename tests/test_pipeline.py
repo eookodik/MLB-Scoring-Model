@@ -161,6 +161,13 @@ class PipelineTests(unittest.TestCase):
             )
             with patch.object(feature_script, "DATA", data), patch.object(feature_script, "CACHE", cache):
                 feature_script.main()
+                with patch.object(feature_script, "build_features", side_effect=AssertionError("cache missed")):
+                    feature_script.main()
+                details.loc[0, "temp"] = 65
+                write_frame(details, cache / "game_details_2026")
+                with patch.object(feature_script, "build_features", wraps=build_features) as rebuild:
+                    feature_script.main()
+                    rebuild.assert_called_once()
             with patch.object(backtest_model, "DATA", data), patch.object(backtest_model, "ROOT", root):
                 backtest_model.main()
             predictions_file = pd.read_csv(data / "backtest_predictions_2026.csv")
