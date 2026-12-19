@@ -5,18 +5,21 @@ Install Python 3.10+ and run:
 ```sh
 python -m pip install -r requirements.txt
 python scripts/fetch_2026_mlb_data.py
+python scripts/fetch_2026_sbr_odds.py
 python scripts/build_features.py
 python scripts/backtest_model.py
 ```
 
 The fetcher refreshes the regular-season schedule and IL transactions each run.
-It caches official MLB Stats API feeds under `data/cache/`; use
+It caches compact processed game results under `data/cache/processed_games_2026/`,
+with aggregate checkpoints every 500 completed games; use
 `--refresh-schedule` to refresh game feeds too. It writes the schedule/results
 to `data/games_2026.csv`, pre-game details to
 `data/cache/game_details_2026.csv`, batting and pitching box scores to
 `data/cache/player_game_stats_2026.csv`, and IL events to
 `data/cache/transactions_2026.csv`. CSV is authoritative; parquet is optional.
-API/network errors are fatal. No odds are provided by MLB.
+API/network errors are fatal. Unchanged feature inputs reuse cached features.
+No odds are provided by MLB.
 
 ## Point-in-time inputs
 
@@ -63,8 +66,15 @@ is saved for research but is not used as a model input.
 
 ## Odds and evaluation
 
-Fill `data/historical_odds_2026.csv` using its header:
+The SBR scraper writes `data/historical_odds_2026.csv` using its header:
 `game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds`.
+It caches completed-date responses and uses the first available total from
+FanDuel, DraftKings, BetMGM, then consensus; prices are from that same book.
+Doubleheaders are matched only when start times identify the games unambiguously.
+Unmatched games are excluded and previously supplied rows are retained.
+The scraper uses SBR's historical `currentLine` as the closing line; SBR does
+not expose an independently verified pre-first-pitch timestamp here, and site
+availability, coverage, and response format can change.
 Use MLB game IDs, scheduled local date (`YYYY-MM-DD`), exact schedule team
 names, totals in runs, and American prices (e.g. `-110`, `+105`). IDs must be
 unique. Date, team names, open and prices may be blank, but close must be
@@ -91,5 +101,8 @@ edges are PASS. Any guardrail downgrades a TOP PRIORITY to STRONG LEAN:
 The output is `data/backtest_predictions_2026.csv` and
 `results/backtest_summary.md`. Missing close or model inputs are PASS and
 excluded. The `workflow_dispatch` GitHub Actions workflow runs the pipeline
-and uploads these outputs as an artifact; supply the odds CSV in the checkout
-before dispatch. The report can legitimately contain zero evaluated bets.
+on `main`, uploads these outputs as an artifact, and commits the data cache and
+report to `main` (including completed cache entries if a later step fails).
+The workflow requires permission to push to `main`; branch protection may block
+it. Initial and cached runtimes depend on network, rate limits, data availability,
+and runner performance. The report can legitimately contain zero evaluated bets.
