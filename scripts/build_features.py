@@ -105,6 +105,12 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
     for column in ("game_pk", "completed_at", "game_completed_at", "stats_complete", "snapshot_valid"):
         if column not in details:
             raise ValueError(f"Game details missing {column}; refresh cached feeds.")
+    games = games.drop_duplicates(subset=["game_pk"], keep="last")
+    details = details.drop_duplicates(subset=["game_pk"], keep="last")
+    stats_key = ["game_pk", "player_id", "role"]
+    if "side" in stats:
+        stats_key.append("side")
+    stats = stats.drop_duplicates(subset=stats_key, keep="last")
     stats = stats.merge(details[["game_pk", "completed_at"]], on="game_pk", how="left", validate="many_to_one")
     stats["completed_at"] = pd.to_datetime(stats["completed_at"], utc=True, errors="coerce")
     stats["date"] = stats["game_date"].astype(str).str[:10]

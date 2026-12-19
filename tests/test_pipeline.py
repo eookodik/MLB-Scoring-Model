@@ -109,6 +109,28 @@ class PipelineTests(unittest.TestCase):
         details.loc[details["game_pk"] == 3, "home_lineup_ids"] = "1,2"
         self.assertFalse(build_features(games, details, stats).set_index("game_pk").loc[3, "features_ready"])
 
+    def test_features_deduplicate_inputs_and_preserve_player_sides_and_roles(self):
+        games, details, stats = self.fixtures()
+        stats["side"] = stats["team_id"].map({110: "away", 111: "home"})
+        extra = stats[(stats["game_pk"] == 1) & (stats["role"] == "reliever")].iloc[0].copy()
+        extra["team_id"], extra["side"], extra["pitches"] = 111, "home", 30
+        stats = pd.concat([stats, pd.DataFrame([extra])], ignore_index=True)
+        expected = build_features(games, details, stats)
+
+        old_game = games.iloc[[0]].copy()
+        old_game["total_runs"] = 99
+        old_detail = details.iloc[[0]].copy()
+        old_detail["completed_at"] = None
+        old_stat = stats.iloc[[1]].copy()
+        old_stat["pitches"] = 999
+        actual = build_features(
+            pd.concat([old_game, games], ignore_index=True),
+            pd.concat([old_detail, details], ignore_index=True),
+            pd.concat([old_stat, stats], ignore_index=True),
+        )
+        pd.testing.assert_frame_equal(actual, expected)
+        self.assertEqual(actual.set_index("game_pk").loc[3, "home_bullpen_3d_pitches"], 75)
+
     def test_market_tiers_pushes_steam_and_missing_odds(self):
         games, details, stats = self.fixtures()
         features = build_features(games, details, stats)
