@@ -136,6 +136,32 @@ class FetcherTests(unittest.TestCase):
             self.assertEqual(checkpoint.call_count, 2)
             self.assertEqual(len(pd.read_csv(Path(tmp) / "cache" / "game_details_2026.csv")), 501)
 
+    def test_duplicate_schedule_and_checkpoint_rows_are_not_written(self):
+        games = [schedule_game(1, "2026-04-01T13:00:00-04:00"),
+                 schedule_game(1, "2026-04-01T14:00:00-04:00")]
+        stat = {"game_pk": 1, "game_date": games[-1]["game_date"], "player_id": 10,
+                "side": "away", "role": "starter", "IP": "5.0"}
+        stats = [dict(stat, IP="1.0"), stat, dict(stat, role="batter"),
+                 dict(stat, side="home")]
+        result = {"details": {"game_pk": 1, "snapshot_valid": True}, "stats": stats}
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(mlb, "CACHE", Path(tmp) / "cache"), patch.object(mlb, "DATA", Path(tmp)), \
+             patch.object(mlb, "StatsApi"), patch.object(mlb, "parse_schedule", return_value=games), \
+             patch.object(mlb, "fetch_game", return_value=result) as fetch, \
+             patch.object(mlb, "fetch_transactions", return_value=[]):
+            mlb.fetch_2026()
+            self.assertEqual(fetch.call_count, 1)
+            self.assertEqual(fetch.call_args.args[0]["game_date"], games[-1]["game_date"])
+            for path in (Path(tmp) / "games_2026.csv", Path(tmp) / "cache" / "schedule_2026.csv"):
+                self.assertEqual(pd.read_csv(path)["game_date"].tolist(), [games[-1]["game_date"]])
+            mlb.write_checkpoint([{"details": {"game_pk": 1, "snapshot_valid": False}, "stats": []}, result])
+            details = pd.read_csv(Path(tmp) / "cache" / "game_details_2026.csv")
+            saved_stats = pd.read_csv(Path(tmp) / "cache" / "player_game_stats_2026.csv")
+            self.assertEqual(details["snapshot_valid"].tolist(), [True])
+            self.assertEqual(len(saved_stats), 3)
+            self.assertEqual(saved_stats[(saved_stats["side"] == "away") &
+                                         (saved_stats["role"] == "starter")]["IP"].tolist(), [5.0])
+
     def test_http_retry_includes_rate_limit_and_server_errors(self):
         retry = api_session().get_adapter("https://").max_retries
         self.assertTrue(retry.is_retry("GET", 429))

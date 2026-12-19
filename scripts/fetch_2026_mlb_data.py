@@ -286,9 +286,13 @@ def fetch_game(row: dict, refresh: bool) -> dict:
 
 def write_checkpoint(results: list[dict]) -> None:
     results.sort(key=lambda result: result["details"]["game_pk"])
-    write_frame(pd.DataFrame([result["details"] for result in results]), CACHE / "game_details_2026")
-    write_frame(pd.DataFrame([row for result in results for row in result["stats"]], columns=STATS_COLUMNS),
-                CACHE / "player_game_stats_2026")
+    details = pd.DataFrame([result["details"] for result in results])
+    if not details.empty:
+        details = details.drop_duplicates(subset=["game_pk"], keep="last")
+    stats = pd.DataFrame([row for result in results for row in result["stats"]], columns=STATS_COLUMNS)
+    stats = stats.drop_duplicates(subset=["game_pk", "player_id", "role", "side"], keep="last")
+    write_frame(details, CACHE / "game_details_2026")
+    write_frame(stats, CACHE / "player_game_stats_2026")
 
 
 def fetch_2026(refresh_schedule: bool = False) -> None:
@@ -299,6 +303,8 @@ def fetch_2026(refresh_schedule: bool = False) -> None:
         {"sportId": 1, "season": 2026, "gameType": "R", "hydrate": "team,venue,linescore"},
     )
     games = pd.DataFrame(parse_schedule(payload))
+    if not games.empty:
+        games = games.drop_duplicates(subset=["game_pk"], keep="last")
     write_frame(games, schedule_stem)
     if games.empty:
         print("No 2026 regular-season games are currently available.")
