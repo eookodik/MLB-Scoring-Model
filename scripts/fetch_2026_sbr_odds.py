@@ -12,6 +12,7 @@ import threading
 import time
 
 import pandas as pd
+import requests
 
 from common import CACHE, DATA, StatsApi, read_frame, read_json, write_frame, write_json
 
@@ -27,6 +28,10 @@ ALIASES = {
     "tampa bay devil rays": "tampa bay rays",
 }
 _worker = threading.local()
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
 
 
 def normalize_name(name: str) -> str:
@@ -54,16 +59,91 @@ class NextDataParser(HTMLParser):
             self.collecting = False
 
 
+class TableParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables = []
+        self.table = None
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table" and self.table is None:
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in ("th", "td") and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("th", "td") and self.cell is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(self.table)
+            self.table = None
+
+
+def parse_tables(html: str) -> list[dict] | None:
+    parser = TableParser()
+    parser.feed(html)
+    games, recognized = {}, False
+    for table in parser.tables:
+        if not table:
+            continue
+        headers = [re.sub(r"[^a-z0-9]", "", cell.lower()) for cell in table[0]]
+        required = ("awayteam", "hometeam", "sportsbook", "closetotal")
+        if not all(name in headers for name in required):
+            continue
+        recognized = True
+        for cells in table[1:]:
+            values = dict(zip(headers, cells))
+            if not all(values.get(name) for name in required):
+                continue
+            try:
+                close = float(values["closetotal"])
+                opening = float(values["opentotal"]) if values.get("opentotal") else None
+                over = int(values["overodds"]) if values.get("overodds") else None
+                under = int(values["underodds"]) if values.get("underodds") else None
+            except ValueError:
+                continue
+            key = (values["awayteam"], values["hometeam"], values.get("startdate", ""))
+            row = games.setdefault(key, {
+                "gameView": {"awayTeam": {"fullName": key[0]}, "homeTeam": {"fullName": key[1]},
+                             "startDate": key[2]},
+                "oddsViews": [],
+            })
+            row["oddsViews"].append({
+                "sportsbook": values["sportsbook"], "openingLine": {"total": opening},
+                "currentLine": {"total": close, "overOdds": over, "underOdds": under},
+            })
+    return list(games.values()) if recognized else None
+
+
 def parse_sbr(html: str) -> list[dict]:
     parser = NextDataParser()
     parser.feed(html)
-    if not parser.parts:
-        raise ValueError("SBR response lacks __NEXT_DATA__; it may be blocked or the page format changed.")
-    payload = json.loads("".join(parser.parts))
-    tables = payload["props"]["pageProps"]["oddsTables"]
-    if not isinstance(tables, list):
-        raise ValueError("Invalid SBR oddsTables.")
-    return [row for table in tables for row in table["oddsTableModel"]["gameRows"]]
+    if parser.parts:
+        try:
+            payload = json.loads("".join(parser.parts))
+            tables = payload["props"]["pageProps"]["oddsTables"]
+            if not isinstance(tables, list):
+                raise ValueError("Invalid SBR oddsTables.")
+            rows = [row for table in tables for row in table["oddsTableModel"]["gameRows"]]
+            return rows or parse_tables(html) or []
+        except (ValueError, KeyError, TypeError):
+            pass
+    rows = parse_tables(html)
+    if rows is not None:
+        return rows
+    raise ValueError("SBR response lacks recognizable odds data; it may be blocked or the page format changed.")
 
 
 def fetch_date(date: str, cacheable: bool) -> tuple[str, list[dict]]:
@@ -80,13 +160,13 @@ def fetch_date(date: str, cacheable: bool) -> tuple[str, list[dict]]:
         time.sleep(wait)
     response = api.session.get(
         "https://www.sportsbookreview.com/betting-odds/mlb-baseball/totals/full-game/",
-        params={"date": date}, timeout=30,
+        params={"date": date}, headers=HEADERS, timeout=30,
     )
     api.last_request = time.monotonic()
     response.raise_for_status()
     games = parse_sbr(response.text)
     if not games:
-        raise ValueError(f"SBR returned no game rows for {date}, which has completed MLB games.")
+        print(f"Warning: 0 SBR rows for {date}", flush=True)
     if cacheable:
         write_json(path, {"games": games})
     return date, games
@@ -176,17 +256,25 @@ def main() -> None:
               if group["game_status"].eq("Final").any()}
     path = DATA / "historical_odds_2026.csv"
     existing = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
-    found = []
+    found, failed = [], []
     with ThreadPoolExecutor(max_workers=6) as executor:
         futures = {executor.submit(fetch_date, date, all(g["game_status"] == "Final" for g in group)): date
                    for date, group in groups.items()}
         for future in as_completed(futures):
-            date, rows = future.result()
+            try:
+                date, rows = future.result()
+            except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+                date = futures[future]
+                print(f"Warning: SBR fetch failed for {date}: {exc}", flush=True)
+                failed.append(date)
+                continue
             found.extend(match_games(groups[date], rows))
     updates = pd.DataFrame(found, columns=COLUMNS)
     merged = pd.concat([existing[~existing["game_pk"].isin(updates["game_pk"])], updates], ignore_index=True)
     write_frame(merged.sort_values(["date", "game_pk"])[COLUMNS], path.with_suffix(""))
     print(f"Saved {len(merged)} odds rows ({len(found)} matched from SBR).", flush=True)
+    if failed:
+        raise RuntimeError(f"SBR fetch failed for {len(failed)} date(s).")
 
 
 if __name__ == "__main__":

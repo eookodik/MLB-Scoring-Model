@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
@@ -58,6 +59,52 @@ class FetcherTests(unittest.TestCase):
             path.write_text('{"games":[{"test":true}]}')
             with patch.object(sbr, "CACHE", Path(tmp)), patch.object(sbr, "StatsApi", side_effect=AssertionError):
                 self.assertEqual(sbr.fetch_date("2026-04-01", True)[1], [{"test": True}])
+
+    def test_sbr_html_table_fallback_and_empty_table(self):
+        headers = "<tr><th>Away team</th><th>Home team</th><th>Sportsbook</th><th>Open total</th>" \
+                  "<th>Close total</th><th>Over odds</th><th>Under odds</th></tr>"
+        rows = "<tr><td>Oakland Athletics</td><td>New York Yankees</td><td>FanDuel</td>" \
+               "<td>8.5</td><td>8</td><td>+105</td><td>-115</td></tr>"
+        parsed = sbr.parse_sbr(f"<table>{headers}{rows}</table>")
+        matches = sbr.match_games([schedule_game(1, "2026-04-01T17:00:00Z")], parsed)
+        self.assertEqual(matches[0]["open_total"], 8.5)
+        self.assertEqual(matches[0]["close_total"], 8)
+        self.assertEqual(matches[0]["over_odds"], 105)
+        self.assertEqual(matches[0]["under_odds"], -115)
+        self.assertEqual(sbr.parse_sbr(f"<table>{headers}</table>"), [])
+
+    def test_sbr_empty_date_is_warned_and_cached_with_browser_headers(self):
+        payload = {"props": {"pageProps": {"oddsTables": [{"oddsTableModel": {"gameRows": []}}]}}}
+        response = SimpleNamespace(text='<script id="__NEXT_DATA__">' + json.dumps(payload) + "</script>",
+                                   raise_for_status=lambda: None)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "CACHE", Path(tmp)), \
+             patch.object(sbr._worker, "api", create=True) as api, patch("builtins.print") as output:
+            api.min_interval, api.last_request = 0, 0
+            api.session.get.return_value = response
+            self.assertEqual(sbr.fetch_date("2026-03-25", True), ("2026-03-25", []))
+            output.assert_called_with("Warning: 0 SBR rows for 2026-03-25", flush=True)
+            self.assertEqual(read_json(Path(tmp) / "sbr_totals_2026" / "2026-03-25.json"), {"games": []})
+            self.assertEqual(api.session.get.call_args.kwargs["headers"], sbr.HEADERS)
+            self.assertEqual(api.session.get.call_args.kwargs["params"], {"date": "2026-03-25"})
+
+    def test_sbr_saves_other_dates_when_one_date_fails(self):
+        games = [schedule_game(1, "2026-04-01T17:00:00Z"),
+                 schedule_game(2, "2026-04-02T17:00:00Z")]
+        row = sbr_game("2026-04-01T17:00:00Z", [book("fanduel", 8)])
+
+        def fetch(date, cacheable):
+            if date == "2026-04-02":
+                raise ValueError("unrecognized page")
+            return date, [row]
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "DATA", Path(tmp)), \
+             patch.object(sbr, "fetch_date", side_effect=fetch):
+            pd.DataFrame(games).to_csv(Path(tmp) / "games_2026.csv", index=False)
+            with self.assertRaises(RuntimeError):
+                sbr.main()
+            odds = pd.read_csv(Path(tmp) / "historical_odds_2026.csv")
+            self.assertEqual(odds["game_pk"].tolist(), [1])
+            self.assertEqual(odds["close_total"].tolist(), [8])
 
     def test_processed_game_cache_is_reused_and_invalidated_by_start_time(self):
         with tempfile.TemporaryDirectory() as tmp:
