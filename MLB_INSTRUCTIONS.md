@@ -72,6 +72,10 @@ It caches completed-date responses and uses the first available total from
 FanDuel, DraftKings, BetMGM, then consensus; prices are from that same book.
 Doubleheaders are matched only when start times identify the games unambiguously.
 Unmatched games are excluded and previously supplied rows are retained.
+Empty SBR dates are cached without aborting the season. If another date fails,
+successfully matched dates are saved before the scraper reports the failure;
+the workflow continues with the available odds. The HTML table fallback requires
+explicit away team, home team, sportsbook, and close total column headers.
 The scraper uses SBR's historical `currentLine` as the closing line; SBR does
 not expose an independently verified pre-first-pitch timestamp here, and site
 availability, coverage, and response format can change.
