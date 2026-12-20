@@ -18,7 +18,7 @@ from common import CACHE, DATA, StatsApi, read_frame, read_json, write_frame, wr
 
 START, END = "2026-03-25", "2026-09-27"
 COLUMNS = ["game_pk", "date", "away_team", "home_team", "open_total", "close_total", "over_odds", "under_odds"]
-PRIORITY = ("fanduel", "draftkings", "betmgm", "consensus")
+PRIORITY = ("fanduel", "draftkings", "betmgm", "consensus", "caesars", "bet365", "betrivers", "fanatics")
 ALIASES = {
     "oakland athletics": "athletics",
     "sacramento athletics": "athletics",
@@ -31,6 +31,7 @@ _worker = threading.local()
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
 
@@ -133,13 +134,32 @@ def parse_sbr(html: str) -> list[dict]:
     if parser.parts:
         try:
             payload = json.loads("".join(parser.parts))
-            tables = payload["props"]["pageProps"]["oddsTables"]
-            if not isinstance(tables, list):
-                raise ValueError("Invalid SBR oddsTables.")
-            rows = [row for table in tables for row in table["oddsTableModel"]["gameRows"]]
-            return rows or parse_tables(html) or []
-        except (ValueError, KeyError, TypeError):
-            pass
+        except json.JSONDecodeError as exc:
+            raise ValueError("Invalid SBR __NEXT_DATA__ JSON.") from exc
+        rows = []
+        recognized = False
+
+        def visit(value):
+            nonlocal recognized
+            if isinstance(value, dict):
+                if "gameRows" in value and isinstance(value["gameRows"], list):
+                    recognized = True
+                    rows.extend(row for row in value["gameRows"] if isinstance(row, dict))
+                for key, child in value.items():
+                    if key != "gameRows":
+                        visit(child)
+            elif isinstance(value, list):
+                for child in value:
+                    visit(child)
+
+        visit(payload)
+        if rows:
+            return rows
+        table_rows = parse_tables(html)
+        if table_rows:
+            return table_rows
+        if recognized or table_rows is not None:
+            return []
     rows = parse_tables(html)
     if rows is not None:
         return rows
@@ -149,7 +169,7 @@ def parse_sbr(html: str) -> list[dict]:
 def fetch_date(date: str, cacheable: bool) -> tuple[str, list[dict]]:
     path = CACHE / "sbr_totals_2026" / f"{date}.json"
     cached = read_json(path) if cacheable else None
-    if cached is not None:
+    if cached and cached.get("games"):
         return date, cached["games"]
     if not hasattr(_worker, "api"):
         _worker.api = StatsApi(min_interval=0.25)
@@ -167,14 +187,15 @@ def fetch_date(date: str, cacheable: bool) -> tuple[str, list[dict]]:
     games = parse_sbr(response.text)
     if not games:
         print(f"Warning: 0 SBR rows for {date}", flush=True)
-    if cacheable:
+    if cacheable and games:
         write_json(path, {"games": games})
     return date, games
 
 
 def select_line(row: dict) -> dict | None:
     books = {}
-    for view in row.get("oddsViews", []):
+    views = row.get("oddsViews") or (row.get("odds") or {}).get("totals") or []
+    for view in views:
         if not view:
             continue
         book = re.sub(r"[^a-z0-9]", "", str(view.get("sportsbook", "")).lower())
@@ -257,6 +278,7 @@ def main() -> None:
     path = DATA / "historical_odds_2026.csv"
     existing = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
     found, failed = [], []
+    matched_dates = set()
     with ThreadPoolExecutor(max_workers=6) as executor:
         futures = {executor.submit(fetch_date, date, all(g["game_status"] == "Final" for g in group)): date
                    for date, group in groups.items()}
@@ -268,13 +290,25 @@ def main() -> None:
                 print(f"Warning: SBR fetch failed for {date}: {exc}", flush=True)
                 failed.append(date)
                 continue
-            found.extend(match_games(groups[date], rows))
+            matches = match_games(groups[date], rows)
+            found.extend(matches)
+            if matches:
+                matched_dates.add(date)
     updates = pd.DataFrame(found, columns=COLUMNS)
     merged = pd.concat([existing[~existing["game_pk"].isin(updates["game_pk"])], updates], ignore_index=True)
     write_frame(merged.sort_values(["date", "game_pk"])[COLUMNS], path.with_suffix(""))
-    print(f"Saved {len(merged)} odds rows ({len(found)} matched from SBR).", flush=True)
+    final_ids = {int(game["game_pk"]) for group in groups.values() for game in group if game["game_status"] == "Final"}
+    covered = merged[merged["game_pk"].isin(final_ids) & merged["close_total"].notna()]
+    print(
+        f"Saved {path}: {len(covered)} of {len(final_ids)} final games matched across "
+        f"{covered['date'].nunique()} of {len(groups)} dates; "
+        f"{len(found)} games on {len(matched_dates)} dates matched from SBR this run.",
+        flush=True,
+    )
     if failed:
         raise RuntimeError(f"SBR fetch failed for {len(failed)} date(s).")
+    if final_ids and covered.empty:
+        raise RuntimeError("No closing totals matched; check SBR access and response format.")
 
 
 if __name__ == "__main__":

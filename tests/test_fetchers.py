@@ -73,7 +73,7 @@ class FetcherTests(unittest.TestCase):
         self.assertEqual(matches[0]["under_odds"], -115)
         self.assertEqual(sbr.parse_sbr(f"<table>{headers}</table>"), [])
 
-    def test_sbr_empty_date_is_warned_and_cached_with_browser_headers(self):
+    def test_sbr_empty_date_is_warned_and_not_cached_with_browser_headers(self):
         payload = {"props": {"pageProps": {"oddsTables": [{"oddsTableModel": {"gameRows": []}}]}}}
         response = SimpleNamespace(text='<script id="__NEXT_DATA__">' + json.dumps(payload) + "</script>",
                                    raise_for_status=lambda: None)
@@ -83,9 +83,28 @@ class FetcherTests(unittest.TestCase):
             api.session.get.return_value = response
             self.assertEqual(sbr.fetch_date("2026-03-25", True), ("2026-03-25", []))
             output.assert_called_with("Warning: 0 SBR rows for 2026-03-25", flush=True)
-            self.assertEqual(read_json(Path(tmp) / "sbr_totals_2026" / "2026-03-25.json"), {"games": []})
+            self.assertIsNone(read_json(Path(tmp) / "sbr_totals_2026" / "2026-03-25.json"))
             self.assertEqual(api.session.get.call_args.kwargs["headers"], sbr.HEADERS)
             self.assertEqual(api.session.get.call_args.kwargs["params"], {"date": "2026-03-25"})
+
+    def test_sbr_retries_empty_cache_and_reads_nested_rows(self):
+        row = sbr_game("2026-04-01T17:00:00Z", [])
+        row["odds"] = {"totals": [book("FanDuel", 8)]}
+        payload = {"props": {"pageProps": {"dehydratedState": {"queries": [
+            {"state": {"data": {"oddsTableModel": {"gameRows": [row]}}}}
+        ]}}}}
+        response = SimpleNamespace(text='<script id="__NEXT_DATA__">' + json.dumps(payload) + "</script>",
+                                   raise_for_status=lambda: None)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "CACHE", Path(tmp)), \
+             patch.object(sbr._worker, "api", create=True) as api:
+            path = Path(tmp) / "sbr_totals_2026" / "2026-04-01.json"
+            path.parent.mkdir()
+            path.write_text('{"games":[]}')
+            api.min_interval, api.last_request = 0, 0
+            api.session.get.return_value = response
+            _, rows = sbr.fetch_date("2026-04-01", True)
+            self.assertEqual(sbr.select_line(rows[0])["close_total"], 8)
+            self.assertEqual(read_json(path)["games"], [row])
 
     def test_sbr_saves_other_dates_when_one_date_fails(self):
         games = [schedule_game(1, "2026-04-01T17:00:00Z"),

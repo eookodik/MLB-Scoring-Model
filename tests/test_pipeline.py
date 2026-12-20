@@ -107,7 +107,46 @@ class PipelineTests(unittest.TestCase):
         self.assertAlmostEqual(features.loc[3, "raw_model_total"], changed.loc[3, "raw_model_total"])
         self.assertTrue(features.loc[3, "features_ready"])
         details.loc[details["game_pk"] == 3, "home_lineup_ids"] = "1,2"
-        self.assertFalse(build_features(games, details, stats).set_index("game_pk").loc[3, "features_ready"])
+        row = build_features(games, details, stats).set_index("game_pk").loc[3]
+        self.assertTrue(row["features_ready"])
+        self.assertTrue(row["pregame_inputs_missing"])
+        self.assertAlmostEqual(row["home_lineup_season_woba"], .312)
+
+    def test_zero_history_and_missing_snapshots_use_priors_without_leakage(self):
+        games, details, stats = self.fixtures()
+        debut = build_features(games, details, stats).set_index("game_pk").loc[1]
+        self.assertFalse(debut["pregame_inputs_missing"])
+        self.assertAlmostEqual(debut["away_sp_season_fip"], 4.15)
+        self.assertAlmostEqual(debut["away_lineup_season_woba"], .312)
+        details.loc[0, "snapshot_valid"] = False
+        details.loc[0, "temp"] = 100
+        features = build_features(games, details, stats).set_index("game_pk")
+        first = features.loc[1]
+        self.assertTrue(first["pregame_inputs_missing"])
+        self.assertAlmostEqual(first["away_sp_season_fip"], 4.15)
+        self.assertAlmostEqual(first["away_sp_season_whip"], 1.28)
+        self.assertAlmostEqual(first["away_lineup_14d_woba"], .312)
+        self.assertAlmostEqual(first["away_bullpen_30d_fip"], 4.05)
+        self.assertEqual(first["weather_factor"], 1.0)
+        self.assertTrue(first["weather_missing"])
+        odds = pd.DataFrame([{"game_pk": 1, "date": "2026-04-01", "away_team": "Away",
+                              "home_team": "Home", "open_total": 8, "close_total": 8,
+                              "over_odds": -110, "under_odds": -110}])
+        self.assertTrue(predictions(features.reset_index(), odds, .75).loc[0, "DATA_INCOMPLETE"])
+
+    def test_missing_detail_row_still_has_projection(self):
+        games, details, stats = self.fixtures()
+        row = build_features(games, details.iloc[1:], stats).set_index("game_pk").loc[1]
+        self.assertTrue(row["pregame_inputs_missing"])
+        self.assertTrue(pd.notna(row["raw_model_total"]))
+
+    def test_early_season_flag_ends_after_fourteen_days(self):
+        games, details, stats = self.fixtures()
+        games.loc[2, "game_date"] = "2026-04-15T19:00:00-04:00"
+        features = build_features(games, details, stats).set_index("game_pk")
+        self.assertTrue(features.loc[1, "early_season_small_sample"])
+        self.assertFalse(features.loc[3, "early_season_small_sample"])
+        self.assertTrue(pd.notna(features.loc[3, "raw_model_total"]))
 
     def test_features_deduplicate_inputs_and_preserve_player_sides_and_roles(self):
         games, details, stats = self.fixtures()
@@ -157,6 +196,7 @@ class PipelineTests(unittest.TestCase):
             path = Path(tmp) / "summary.md"
             write_report({weight: predictions(features, odds, weight) for weight in (.7, .75, .8)}, path)
             self.assertIn("Sensitivity", path.read_text())
+            self.assertIn("Raw model: MAE 1.167, RMSE 1.500 runs; correlation n/a over 3 games", path.read_text())
 
     def test_empty_template_and_invalid_prices(self):
         with tempfile.TemporaryDirectory() as tmp:

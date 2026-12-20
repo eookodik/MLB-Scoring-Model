@@ -28,8 +28,8 @@ For each completed game, the fetcher requests a historical live-feed snapshot
 timestamp at or before that cutoff and pre-game status; starting pitchers are
 the then-probable pitchers and lineups must contain all nine ordered starters.
 Weather is from that snapshot, not the final box score. Missing snapshots,
-pitchers, or lineups make a game ineligible, rather than filling in actual
-post-game values. Historical snapshots depend on MLB retaining them and their
+pitchers, or lineups use league-average priors and are flagged as incomplete,
+rather than filling in actual post-game values. Historical snapshots depend on MLB retaining them and their
 availability is not guaranteed. The schedule's current game time may itself
 have been revised after the original announcement.
 
@@ -45,20 +45,20 @@ historical snapshots.
 `data/features_2026.csv` contains the following:
 
 * Starter last-five-start and season FIP and WHIP, each regressed by 25 innings
-  to 4.20 FIP and 1.30 WHIP. FIP uses `(13 HR + 3 (BB + HBP) - 2 K)/IP + 3.10`;
+  to 4.15 FIP and 1.28 WHIP. FIP uses `(13 HR + 3 (BB + HBP) - 2 K)/IP + 3.10`;
   baseball innings are converted to outs.
-* Starting lineup order-weighted 14-day and season wOBA, with 50 prior plate
-  appearances at .320 for each player/window. Weights decrease from 1.15 for
+* Starting lineup order-weighted 14-day and season wOBA, with 40 prior plate
+  appearances at .312 for each player/window. Weights decrease from 1.15 for
   the leadoff hitter to 0.91 for the ninth hitter. The model blends 60% recent
   and 40% season. wOBA uses fixed approximate weights in `build_features.py`.
-* Bullpen 30-day FIP with a 30-inning league prior, plus 3-day and 2-day
+* Bullpen 30-day FIP with a 30-inning 4.05 FIP prior, plus 3-day and 2-day
   reliever pitch counts. Unknown pitch counts remain missing.
 * Static approximate team park factors, and bounded temperature and explicitly
   reported in/out wind adjustments; closed roofs are neutral. Unknown weather
   or park factors use neutral values and are flagged.
 
 For each offense, the raw estimate is 4.5 runs multiplied by its blended lineup
-wOBA divided by .320 and by the opponent's weighted FIP divided by 4.20.
+wOBA divided by .312 and by the opponent's weighted FIP divided by 4.15.
 Opponent FIP is 55% starter (itself 60% last five and 40% season) and 45%
 bullpen. Add both offenses and apply park and weather factors. This is a
 transparent heuristic, not a trained or validated probability model. IL data
@@ -69,10 +69,13 @@ is saved for research but is not used as a model input.
 The SBR scraper writes `data/historical_odds_2026.csv` using its header:
 `game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds`.
 It caches completed-date responses and uses the first available total from
-FanDuel, DraftKings, BetMGM, then consensus; prices are from that same book.
+FanDuel, DraftKings, BetMGM, consensus, Caesars, bet365, BetRivers, then
+Fanatics; prices are from that same book.
 Doubleheaders are matched only when start times identify the games unambiguously.
 Unmatched games are excluded and previously supplied rows are retained.
-Empty SBR dates are cached without aborting the season. If another date fails,
+Empty SBR dates are not cached, and previously cached empty responses are retried.
+The scraper prints the number of dates and games matched in the output, and
+fails if no closing totals are available. If another date fails,
 successfully matched dates are saved before the scraper reports the failure;
 the workflow continues with the available odds. The HTML table fallback requires
 explicit away team, home team, sportsbook, and close total column headers.
@@ -99,12 +102,13 @@ edges are PASS. Any guardrail downgrades a TOP PRIORITY to STRONG LEAN:
 * `BULLPEN_TAXED`: either bullpen threw at least 110 pitches in the previous
   two calendar days.
 * `ANTI_STEAM`: close moved at least 0.5 runs down for an Over or up for an Under.
-* `DATA_INCOMPLETE`: unknown weather, park factor, bullpen workload, open, or
+* `DATA_INCOMPLETE`: unknown pre-game identities, weather, park factor, bullpen workload, open, or
   any missing prior league-game stat snapshot (players can change teams).
 
 The output is `data/backtest_predictions_2026.csv` and
-`results/backtest_summary.md`. Missing close or model inputs are PASS and
-excluded. The `workflow_dispatch` GitHub Actions workflow runs the pipeline
+`results/backtest_summary.md`. Raw model MAE, RMSE and correlation are reported
+for all final games with projections, irrespective of closing odds. Missing close
+or model inputs are PASS and excluded from betting results. The `workflow_dispatch` GitHub Actions workflow runs the pipeline
 on `main`, uploads these outputs as an artifact, and commits the data cache and
 report to `main` (including completed cache entries if a later step fails).
 The workflow requires permission to push to `main`; branch protection may block

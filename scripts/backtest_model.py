@@ -68,6 +68,7 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame, weight: float) -> pd
             | games["bullpen_workload_missing"].fillna(True).astype(bool)
             | games["park_factor_missing"].fillna(True).astype(bool)
             | games["history_incomplete"].fillna(True).astype(bool)
+            | games.get("pregame_inputs_missing", pd.Series(False, index=games.index)).fillna(True).astype(bool)
             | games["open_total"].isna()
         ),
     })
@@ -118,11 +119,15 @@ def write_report(models: dict[float, pd.DataFrame], path) -> None:
     primary = models[0.75]
     lines = [
         "# 2026 MLB totals backtest", "",
-        "Historical odds may not have independently verified pre-game closing timestamps; missing odds or verified pre-game inputs are excluded.",
+        "Historical odds may not have independently verified pre-game closing timestamps; games without odds are excluded from betting results.",
+        "Missing pre-game identities are replaced with league priors and flagged DATA_INCOMPLETE.",
         "Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.",
         "This is a descriptive, untrained model; results are not evidence of future profitability.", "",
         f"Games: {len(primary)}; missing close: {primary['close_total'].isna().sum()}; "
-        f"missing pre-game inputs: {primary['raw_model_total'].isna().sum()}.", "",
+        f"missing projections: {primary['raw_model_total'].isna().sum()}; "
+        f"missing pre-game identities (using priors): "
+        f"{primary.get('pregame_inputs_missing', pd.Series(False, index=primary.index)).fillna(True).sum()}; "
+        f"incomplete prior game history: {primary['history_incomplete'].fillna(True).sum()}.", "",
         "## Sensitivity", "", "| Market weight | Bets | W-L-P | Win rate | Priced bets | Units | ROI |",
         "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
     ]
@@ -131,11 +136,27 @@ def write_report(models: dict[float, pd.DataFrame], path) -> None:
     lines += ["", "## Default weight by tier", "", "| Tier | Bets | W-L-P | Win rate | Priced bets | Units | ROI |", "| --- | ---: | --- | ---: | ---: | ---: | ---: |"]
     for tier in ("TOP PRIORITY", "STRONG LEAN", "LEAN", "PASS"):
         lines.append(f"| {tier} | {score(primary[primary['tier'] == tier])} |")
+    lines += ["", "## Default weight by pick", "", "| Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |", "| --- | ---: | --- | ---: | ---: | ---: | ---: |"]
+    for pick in ("OVER", "UNDER"):
+        lines.append(f"| {pick} | {score(primary[primary['pick'] == pick])} |")
     lines += ["", "## Guardrails", "", "| Flag | Games with a line and model |", "| --- | ---: |"]
     eligible = primary["close_total"].notna() & primary["raw_model_total"].notna()
     for flag in FLAGS:
         lines.append(f"| {flag} | {int((primary[flag] & eligible).sum())} |")
     lines += ["", "## Forecast error", ""]
+    valid = primary["raw_model_total"].notna() & primary["total_runs"].notna() & primary["game_status"].eq("Final")
+    raw = primary.loc[valid, "raw_model_total"]
+    actual = primary.loc[valid, "total_runs"]
+    if valid.any():
+        error = raw - actual
+        correlation = raw.corr(actual) if len(raw) >= 2 and raw.nunique() > 1 and actual.nunique() > 1 else math.nan
+        correlation_text = f"{correlation:.3f}" if math.isfinite(correlation) else "n/a"
+        lines.append(
+            f"- Raw model: MAE {error.abs().mean():.3f}, RMSE {(error.pow(2).mean() ** 0.5):.3f} runs; "
+            f"correlation {correlation_text} over {valid.sum()} games, regardless of odds availability."
+        )
+    else:
+        lines.append("- Raw model: no evaluable games.")
     for weight, frame in models.items():
         valid = frame["anchored_total"].notna() & frame["total_runs"].notna() & frame["game_status"].eq("Final")
         mae = (frame.loc[valid, "anchored_total"] - frame.loc[valid, "total_runs"]).abs().mean()
