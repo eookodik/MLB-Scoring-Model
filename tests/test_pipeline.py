@@ -10,7 +10,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from backtest_model import load_odds, predictions, write_report
-from build_features import build_features, innings_outs
+from build_features import build_features, innings_outs, weather_adjustment
 from fetch_2026_mlb_data import _lineup, parse_live_feed, parse_pregame_feed, parse_stat_snapshot
 import backtest_model
 import build_features as feature_script
@@ -106,7 +106,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(features.loc[3, "away_bullpen_3d_pitches"], 45)
         stats.loc[stats["game_pk"].isin([2, 3]), ["H", "HR"]] = 999
         changed = build_features(games, details, stats).set_index("game_pk")
-        self.assertAlmostEqual(features.loc[3, "raw_model_total"], changed.loc[3, "raw_model_total"])
+        self.assertAlmostEqual(features.loc[3, "total_delta"], changed.loc[3, "total_delta"])
         self.assertTrue(features.loc[3, "features_ready"])
         details.loc[details["game_pk"] == 3, "home_lineup_ids"] = "1,2"
         row = build_features(games, details, stats).set_index("game_pk").loc[3]
@@ -134,13 +134,13 @@ class PipelineTests(unittest.TestCase):
         odds = pd.DataFrame([{"game_pk": 1, "date": "2026-04-01", "away_team": "Away",
                               "home_team": "Home", "open_total": 8, "close_total": 8,
                               "over_odds": -110, "under_odds": -110}])
-        self.assertTrue(predictions(features.reset_index(), odds, .75).loc[0, "DATA_INCOMPLETE"])
+        self.assertTrue(predictions(features.reset_index(), odds).loc[0, "DATA_INCOMPLETE"])
 
     def test_missing_detail_row_still_has_projection(self):
         games, details, stats = self.fixtures()
         row = build_features(games, details.iloc[1:], stats).set_index("game_pk").loc[1]
         self.assertTrue(row["pregame_inputs_missing"])
-        self.assertTrue(pd.notna(row["raw_model_total"]))
+        self.assertTrue(pd.notna(row["total_delta"]))
 
     def test_retrospective_identities_and_unverified_prior_stats_are_flagged(self):
         games, details, stats = self.fixtures()
@@ -158,7 +158,7 @@ class PipelineTests(unittest.TestCase):
         odds = pd.DataFrame([{"game_pk": 3, "date": "2026-04-03", "away_team": "Away",
                               "home_team": "Home", "open_total": 8, "close_total": 8,
                               "over_odds": -110, "under_odds": -110}])
-        self.assertTrue(predictions(features, odds, .75).set_index("game_pk").loc[3, "DATA_INCOMPLETE"])
+        self.assertFalse(predictions(features, odds).set_index("game_pk").loc[3, "DATA_INCOMPLETE"])
 
     def test_early_season_flag_ends_after_fourteen_days(self):
         games, details, stats = self.fixtures()
@@ -166,7 +166,7 @@ class PipelineTests(unittest.TestCase):
         features = build_features(games, details, stats).set_index("game_pk")
         self.assertTrue(features.loc[1, "early_season_small_sample"])
         self.assertFalse(features.loc[3, "early_season_small_sample"])
-        self.assertTrue(pd.notna(features.loc[3, "raw_model_total"]))
+        self.assertTrue(pd.notna(features.loc[3, "total_delta"]))
 
     def test_features_deduplicate_inputs_and_preserve_player_sides_and_roles(self):
         games, details, stats = self.fixtures()
@@ -193,7 +193,7 @@ class PipelineTests(unittest.TestCase):
     def test_market_tiers_pushes_steam_and_missing_odds(self):
         games, details, stats = self.fixtures()
         features = build_features(games, details, stats)
-        features["raw_model_total"] = 10.5
+        features["total_delta"] = 0.5
         features["early_season_small_sample"] = False
         odds = pd.DataFrame([
             {"game_pk": 1, "date": "2026-04-01", "away_team": "Away", "home_team": "Home",
@@ -201,22 +201,24 @@ class PipelineTests(unittest.TestCase):
             {"game_pk": 2, "date": "2026-04-02", "away_team": "Away", "home_team": "Home",
              "open_total": 9.0, "close_total": 8.5, "over_odds": 100, "under_odds": -110},
         ])
-        result = predictions(features, odds, .75).set_index("game_pk")
+        result = predictions(features, odds).set_index("game_pk")
         self.assertEqual(result.loc[1, "tier"], "TOP PRIORITY")
         self.assertEqual(result.loc[1, "outcome"], "WIN")
         self.assertAlmostEqual(result.loc[1, "profit_units"], 100 / 110)
-        self.assertEqual(result.loc[2, "tier"], "STRONG LEAN")
+        self.assertEqual(result.loc[2, "tier"], "PASS")
         self.assertTrue(result.loc[2, "ANTI_STEAM"])
         self.assertEqual(result.loc[3, "tier"], "PASS")
         self.assertEqual(result.loc[3, "exclusion_reason"], "MISSING_CLOSE")
         features.loc[0, "total_runs"] = 8
         odds.loc[0, "close_total"] = 8.0
-        self.assertEqual(predictions(features, odds, .75).loc[0, "outcome"], "PUSH")
+        odds.loc[0, "open_total"] = 8.0
+        self.assertEqual(predictions(features, odds).loc[0, "outcome"], "PUSH")
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "summary.md"
-            write_report({weight: predictions(features, odds, weight) for weight in (.7, .75, .8)}, path)
-            self.assertIn("Sensitivity", path.read_text())
-            self.assertIn("Raw model: MAE 1.167, RMSE 1.500 runs; correlation n/a over 3 games", path.read_text())
+            write_report(predictions(features, odds), path)
+            self.assertIn("| TOP PRIORITY | OVER |", path.read_text())
+            self.assertIn("| STRONG LEAN | UNDER |", path.read_text())
+            self.assertIn("Anchored model: MAE", path.read_text())
 
     def test_empty_template_and_invalid_prices(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -224,7 +226,7 @@ class PipelineTests(unittest.TestCase):
             path.write_text("game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds\n")
             odds = load_odds(path)
             games, details, stats = self.fixtures()
-            self.assertTrue(predictions(build_features(games, details, stats), odds, .75)["tier"].eq("PASS").all())
+            self.assertTrue(predictions(build_features(games, details, stats), odds)["tier"].eq("PASS").all())
             path.write_text("game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds\n1,,,,8,8,0,-110\n")
             with self.assertRaises(ValueError):
                 load_odds(path)
@@ -265,6 +267,85 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(row["history_incomplete"])
         self.assertTrue(row["bullpen_workload_missing"])
         self.assertTrue(pd.isna(row["away_bullpen_3d_pitches"]))
+
+    def test_component_baselines_fatigue_and_bounds(self):
+        games, details, stats = self.fixtures()
+        games["home_team_id"] = 112
+        stats.loc[stats["team_id"] == 111, "team_id"] = 112
+        details["wind"] = "0 mph"
+        baseline = build_features(games, details, stats).set_index("game_pk").loc[1]
+        for component in ("sp_delta", "lineup_delta", "bp_delta", "wx_delta", "total_delta"):
+            self.assertAlmostEqual(baseline[component], 0)
+        stats.loc[(stats["game_pk"] == 1) & (stats["role"] == "reliever"), "pitches"] = 150
+        taxed = build_features(games, details, stats).set_index("game_pk").loc[3]
+        self.assertTrue(taxed["bullpen_taxed"])
+        self.assertAlmostEqual(taxed["bp_delta"], .4)
+        stats.loc[(stats["game_pk"] == 1) & (stats["role"] == "reliever"), "pitches"] = 149
+        self.assertFalse(build_features(games, details, stats).set_index("game_pk").loc[3, "bullpen_taxed"])
+        stats.loc[stats["game_pk"] == 1, "HR"] = 1000
+        details.loc[2, ["temp", "wind"]] = [110, "30 mph, Out To CF"]
+        extreme = build_features(games, details, stats).set_index("game_pk").loc[3]
+        self.assertAlmostEqual(extreme["sp_delta"], .55)
+        self.assertAlmostEqual(extreme["lineup_delta"], .35)
+        self.assertAlmostEqual(extreme["wx_delta"], .45)
+        self.assertAlmostEqual(extreme["total_delta"], 1.10)
+
+    def test_wind_direction_and_roof(self):
+        outward = weather_adjustment({"temp": 72, "wind": "16 mph, Out To CF"})
+        inward = weather_adjustment({"temp": 72, "wind": "16 mph, In From LF"})
+        self.assertGreater(outward[0], 1)
+        self.assertLess(inward[0], 1)
+        self.assertTrue(outward[2])
+        self.assertFalse(inward[2])
+        self.assertFalse(weather_adjustment({"temp": 72, "wind": "Calm"})[3])
+        self.assertFalse(weather_adjustment({"temp": 72, "wind": "10 mph, L To R"})[3])
+        self.assertTrue(weather_adjustment({"temp": 72, "wind": "16 mph"})[3])
+        self.assertEqual(weather_adjustment({"closed_roof": True, "temp": 90, "wind": "16 mph, Out To CF"})[0], 1)
+
+    def test_league_baseline_uses_only_available_prior_statistics(self):
+        games, details, stats = self.fixtures()
+        extra = stats[(stats["game_pk"] == 1) & (stats["role"] == "batter")].iloc[0].copy()
+        extra["team_id"], extra["player_id"] = 999, 999
+        stats = pd.concat([stats, pd.DataFrame([extra])], ignore_index=True)
+        original = build_features(games, details, stats).set_index("game_pk")
+        stats.loc[stats["player_id"] == 999, ["H", "HR"]] = 4
+        changed = build_features(games, details, stats).set_index("game_pk")
+        self.assertAlmostEqual(original.loc[1, "lineup_delta"], changed.loc[1, "lineup_delta"])
+        self.assertLess(changed.loc[3, "lineup_delta"], original.loc[3, "lineup_delta"])
+        self.assertEqual(original.loc[3, "away_lineup_14d_woba"], changed.loc[3, "away_lineup_14d_woba"])
+
+    def test_directional_blocks_and_tier_boundaries(self):
+        games, details, stats = self.fixtures()
+        features = build_features(games, details, stats).iloc[[0]].copy()
+        features["early_season_small_sample"] = True
+        features["history_incomplete"] = True
+        features["weather_missing"] = True
+        features["bullpen_workload_missing"] = True
+        features["identity_retrospective"] = True
+        odds = pd.DataFrame([{"game_pk": 1, "date": "2026-04-01", "away_team": "Away",
+                              "home_team": "Home", "open_total": 8, "close_total": 8,
+                              "over_odds": -110, "under_odds": -110}])
+        for delta, tier in ((.199, "PASS"), (.20, "LEAN"), (.28, "STRONG LEAN"), (.40, "TOP PRIORITY"),
+                            (-.20, "LEAN"), (-.28, "STRONG LEAN"), (-.40, "TOP PRIORITY")):
+            features["total_delta"] = delta
+            row = predictions(features, odds).iloc[0]
+            self.assertEqual(row["tier"], tier)
+            self.assertAlmostEqual(row["anchored_total"], 8 + delta)
+            self.assertFalse(row["DATA_INCOMPLETE"])
+        for delta, open_line, blocked in ((.4, 8.5, True), (.4, 7.5, False),
+                                          (-.4, 7.5, True), (-.4, 8.5, False)):
+            features["total_delta"] = delta
+            odds["open_total"] = open_line
+            row = predictions(features, odds).iloc[0]
+            self.assertEqual(row["ANTI_STEAM"], blocked)
+            self.assertEqual(row["tier"], "PASS" if blocked else "TOP PRIORITY")
+        odds["open_total"] = 8
+        features["bullpen_taxed"] = True
+        for delta, blocked in ((-.4, True), (.4, False)):
+            features["total_delta"] = delta
+            row = predictions(features, odds).iloc[0]
+            self.assertEqual(row["directional_block"], blocked)
+            self.assertEqual(row["tier"], "PASS" if blocked else "TOP PRIORITY")
 
 
 if __name__ == "__main__":
