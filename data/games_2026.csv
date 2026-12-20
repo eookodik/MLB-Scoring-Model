@@ -93,7 +93,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824133,2026-04-02T14:10:00-04:00,Minnesota Twins,Kansas City Royals,142,118,7,5.0,1.0,6.0,9.0,False,Final
 825105,2026-04-02T21:40:00-04:00,Atlanta Braves,Arizona Diamondbacks,144,109,15,17.0,2.0,19.0,9.0,False,Final
 823242,2026-04-02T21:45:00-04:00,New York Mets,San Francisco Giants,121,137,2395,2.0,7.0,9.0,9.0,False,Final
-824621,2026-04-02T16:10:00-04:00,Toronto Blue Jays,Chicago White Sox,141,145,4,,,,,False,Final
 822758,2026-04-03T13:05:00-04:00,Los Angeles Dodgers,Washington Nationals,119,120,3309,13.0,6.0,19.0,9.0,False,Final
 824299,2026-04-03T13:10:00-04:00,St. Louis Cardinals,Detroit Tigers,138,116,2394,0.0,4.0,4.0,9.0,False,Final
 823568,2026-04-03T13:35:00-04:00,Miami Marlins,New York Yankees,146,147,3313,2.0,8.0,10.0,9.0,False,Final
@@ -108,7 +107,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 825026,2026-04-03T21:40:00-04:00,Houston Astros,Athletics,117,133,2529,4.0,11.0,15.0,9.0,False,Final
 825103,2026-04-03T21:45:00-04:00,Atlanta Braves,Arizona Diamondbacks,144,109,15,2.0,0.0,2.0,9.0,False,Final
 823240,2026-04-03T22:15:00-04:00,New York Mets,San Francisco Giants,121,137,2395,10.0,3.0,13.0,9.0,False,Final
-824134,2026-04-03T19:45:00-04:00,Milwaukee Brewers,Kansas City Royals,158,118,7,,,,,False,Final
 824295,2026-04-04T13:10:00-04:00,St. Louis Cardinals,Detroit Tigers,138,116,2394,6.0,11.0,17.0,9.0,False,Final
 824622,2026-04-04T14:10:00-04:00,Toronto Blue Jays,Chicago White Sox,141,145,4,3.0,6.0,9.0,9.0,False,Final
 824132,2026-04-04T14:10:00-04:00,Milwaukee Brewers,Kansas City Royals,158,118,7,5.0,2.0,7.0,9.0,False,Final
@@ -124,7 +122,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824378,2026-04-04T20:10:00-04:00,Philadelphia Phillies,Colorado Rockies,143,115,19,2.0,1.0,3.0,9.0,False,Final
 823239,2026-04-04T21:05:00-04:00,New York Mets,San Francisco Giants,121,137,2395,9.0,0.0,9.0,9.0,False,Final
 824054,2026-04-04T21:38:00-04:00,Seattle Mariners,Los Angeles Angels,136,108,1,0.0,1.0,1.0,9.0,False,Final
-824460,2026-04-04T19:15:00-04:00,Chicago Cubs,Cleveland Guardians,112,114,5,,,,,False,Final
 824459,2026-04-05T13:10:00-04:00,Chicago Cubs,Cleveland Guardians,112,114,5,1.0,0.0,1.0,9.0,False,Final
 824460,2026-04-05T13:15:00-04:00,Chicago Cubs,Cleveland Guardians,112,114,5,5.0,6.0,11.0,9.0,False,Final
 822756,2026-04-05T13:35:00-04:00,Los Angeles Dodgers,Washington Nationals,119,120,3309,8.0,6.0,14.0,9.0,False,Final
@@ -407,7 +404,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824527,2026-04-25T19:15:00-04:00,Detroit Tigers,Cincinnati Reds,116,113,2602,2.0,9.0,11.0,9.0,False,Final
 823960,2026-04-25T19:15:00-04:00,Chicago Cubs,Los Angeles Dodgers,112,119,22,4.0,12.0,16.0,9.0,False,Final
 824933,2026-04-25T19:15:00-04:00,Philadelphia Phillies,Atlanta Braves,143,144,4705,8.0,5.0,13.0,10.0,True,Final
-823637,2026-04-25T16:10:00-04:00,Colorado Rockies,New York Mets,115,121,3289,,,,,False,Final
 824852,2026-04-26T13:35:00-04:00,Boston Red Sox,Baltimore Orioles,111,110,2,5.0,3.0,8.0,9.0,False,Final
 824934,2026-04-26T13:35:00-04:00,Philadelphia Phillies,Atlanta Braves,143,144,4705,2.0,6.0,8.0,9.0,False,Final
 822824,2026-04-26T13:37:00-04:00,Cleveland Guardians,Toronto Blue Jays,114,141,14,2.0,4.0,6.0,9.0,False,Final
@@ -460,8 +456,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824930,2026-04-29T19:15:00-04:00,Detroit Tigers,Atlanta Braves,116,144,4705,3.0,4.0,7.0,9.0,False,Final
 823796,2026-04-29T19:40:00-04:00,Arizona Diamondbacks,Milwaukee Brewers,109,158,32,6.0,2.0,8.0,9.0,False,Final
 825015,2026-04-29T21:40:00-04:00,Kansas City Royals,Athletics,118,133,2529,2.0,5.0,7.0,9.0,False,Final
-823471,2026-04-29T18:10:00-04:00,San Francisco Giants,Philadelphia Phillies,137,143,2681,,,,,False,Final
-824850,2026-04-29T18:35:00-04:00,Houston Astros,Baltimore Orioles,117,110,2,,,,,False,Final
 824929,2026-04-30T12:15:00-04:00,Detroit Tigers,Atlanta Braves,116,144,4705,5.0,2.0,7.0,9.0,False,Final
 824848,2026-04-30T12:35:00-04:00,Houston Astros,Baltimore Orioles,117,110,2,3.0,10.0,13.0,9.0,False,Final
 824850,2026-04-30T12:40:00-04:00,Houston Astros,Baltimore Orioles,117,110,2,11.0,5.0,16.0,9.0,False,Final
@@ -543,8 +537,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 825092,2026-05-05T21:40:00-04:00,Pittsburgh Pirates,Arizona Diamondbacks,134,109,15,0.0,9.0,9.0,9.0,False,Final
 823142,2026-05-05T21:40:00-04:00,Atlanta Braves,Seattle Mariners,144,136,680,3.0,2.0,5.0,9.0,False,Final
 823227,2026-05-05T21:45:00-04:00,San Diego Padres,San Francisco Giants,135,137,2395,10.0,5.0,15.0,9.0,False,Final
-823062,2026-05-05T19:45:00-04:00,Milwaukee Brewers,St. Louis Cardinals,158,138,2889,,,,,False,Final
-824362,2026-05-05T20:40:00-04:00,New York Mets,Colorado Rockies,121,115,19,,,,,False,Final
 822985,2026-05-06T13:10:00-04:00,Toronto Blue Jays,Tampa Bay Rays,141,139,12,0.0,3.0,3.0,9.0,False,Final
 823063,2026-05-06T13:15:00-04:00,Milwaukee Brewers,St. Louis Cardinals,158,138,2889,6.0,2.0,8.0,9.0,False,Final
 824198,2026-05-06T14:10:00-04:00,Los Angeles Dodgers,Houston Astros,119,117,2392,12.0,2.0,14.0,9.0,False,Final
@@ -599,7 +591,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823304,2026-05-09T19:15:00-04:00,St. Louis Cardinals,San Diego Padres,138,135,2680,2.0,4.0,6.0,9.0,False,Final
 823224,2026-05-09T21:05:00-04:00,Pittsburgh Pirates,San Francisco Giants,134,137,2395,13.0,3.0,16.0,9.0,False,Final
 823955,2026-05-09T21:10:00-04:00,Atlanta Braves,Los Angeles Dodgers,144,119,22,7.0,2.0,9.0,9.0,False,Final
-824766,2026-05-09T16:10:00-04:00,Tampa Bay Rays,Boston Red Sox,139,111,3,,,,,False,Final
 823868,2026-05-10T12:15:00-04:00,Washington Nationals,Miami Marlins,120,146,4169,2.0,5.0,7.0,9.0,False,Final
 824845,2026-05-10T13:35:00-04:00,Athletics,Baltimore Orioles,133,110,2,1.0,2.0,3.0,9.0,False,Final
 824765,2026-05-10T13:35:00-04:00,Tampa Bay Rays,Boston Red Sox,139,111,3,4.0,1.0,5.0,9.0,False,Final
@@ -772,7 +763,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 825082,2026-05-22T21:40:00-04:00,Colorado Rockies,Arizona Diamondbacks,115,109,15,3.0,2.0,5.0,9.0,False,Final
 823298,2026-05-22T21:40:00-04:00,Athletics,San Diego Padres,133,135,2680,3.0,7.0,10.0,9.0,False,Final
 823223,2026-05-22T22:15:00-04:00,Chicago White Sox,San Francisco Giants,145,137,2395,9.0,4.0,13.0,9.0,False,Final
-824518,2026-05-22T18:40:00-04:00,St. Louis Cardinals,Cincinnati Reds,138,113,2602,,,,,False,Final
 824518,2026-05-23T13:10:00-04:00,St. Louis Cardinals,Cincinnati Reds,138,113,2602,8.0,1.0,9.0,9.0,False,Final
 824516,2026-05-23T19:15:00-04:00,St. Louis Cardinals,Cincinnati Reds,138,113,2602,6.0,7.0,13.0,11.0,True,Final
 824674,2026-05-23T14:20:00-04:00,Houston Astros,Chicago Cubs,117,112,17,3.0,0.0,3.0,9.0,False,Final
@@ -787,8 +777,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823300,2026-05-23T21:40:00-04:00,Athletics,San Diego Padres,133,135,2680,0.0,2.0,2.0,9.0,False,Final
 824030,2026-05-23T22:05:00-04:00,Texas Rangers,Los Angeles Angels,140,108,1,2.0,5.0,7.0,9.0,False,Final
 825080,2026-05-23T22:10:00-04:00,Colorado Rockies,Arizona Diamondbacks,115,109,15,4.0,5.0,9.0,9.0,False,Final
-823543,2026-05-23T13:35:00-04:00,Tampa Bay Rays,New York Yankees,139,147,3313,,,,,False,Final
-824840,2026-05-23T16:05:00-04:00,Detroit Tigers,Baltimore Orioles,116,110,2,,,,,False,Final
 822813,2026-05-24T12:15:00-04:00,Pittsburgh Pirates,Toronto Blue Jays,134,141,14,4.0,1.0,5.0,9.0,False,Final
 824839,2026-05-24T12:35:00-04:00,Detroit Tigers,Baltimore Orioles,116,110,2,3.0,5.0,8.0,9.0,False,Final
 824840,2026-05-24T18:05:00-04:00,Detroit Tigers,Baltimore Orioles,116,110,2,4.0,1.0,5.0,9.0,False,Final
@@ -804,7 +792,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823297,2026-05-24T16:10:00-04:00,Athletics,San Diego Padres,133,135,2680,5.0,2.0,7.0,9.0,False,Final
 824921,2026-05-24T16:10:00-04:00,Washington Nationals,Atlanta Braves,120,144,4705,2.0,1.0,3.0,9.0,False,Final
 824028,2026-05-24T19:20:00-04:00,Texas Rangers,Los Angeles Angels,140,108,1,1.0,2.0,3.0,9.0,False,Final
-824514,2026-05-24T13:40:00-04:00,St. Louis Cardinals,Cincinnati Reds,138,113,2602,,,,,False,Final
 823380,2026-05-25T13:35:00-04:00,Chicago Cubs,Pittsburgh Pirates,112,134,31,1.0,2.0,3.0,9.0,False,Final
 824838,2026-05-25T13:35:00-04:00,Tampa Bay Rays,Baltimore Orioles,139,110,2,7.0,9.0,16.0,13.0,True,Final
 824598,2026-05-25T14:10:00-04:00,Minnesota Twins,Chicago White Sox,142,145,4,1.0,3.0,4.0,9.0,False,Final
@@ -976,7 +963,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824351,2026-06-06T21:10:00-04:00,Milwaukee Brewers,Colorado Rockies,158,115,19,7.0,1.0,8.0,9.0,False,Final
 823942,2026-06-06T22:10:00-04:00,Los Angeles Angels,Los Angeles Dodgers,108,119,22,2.0,9.0,11.0,9.0,False,Final
 823292,2026-06-06T22:10:00-04:00,New York Mets,San Diego Padres,121,135,2680,2.0,3.0,5.0,9.0,False,Final
-823539,2026-06-06T19:35:00-04:00,Boston Red Sox,New York Yankees,111,147,3313,,,,,False,Final
 824916,2026-06-07T13:35:00-04:00,Pittsburgh Pirates,Atlanta Braves,134,144,4705,2.0,3.0,5.0,9.0,False,Final
 823453,2026-06-07T13:35:00-04:00,Chicago White Sox,Philadelphia Phillies,145,143,2681,5.0,9.0,14.0,9.0,False,Final
 823537,2026-06-07T13:35:00-04:00,Boston Red Sox,New York Yankees,111,147,3313,1.0,6.0,7.0,9.0,False,Final
@@ -1037,7 +1023,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824346,2026-06-11T15:10:00-04:00,Chicago Cubs,Colorado Rockies,112,115,19,9.0,3.0,12.0,9.0,False,Final
 823371,2026-06-11T18:40:00-04:00,Los Angeles Dodgers,Pittsburgh Pirates,119,134,31,8.0,6.0,14.0,9.0,False,Final
 824827,2026-06-11T19:05:00-04:00,Seattle Mariners,Baltimore Orioles,136,110,2,5.0,7.0,12.0,9.0,False,Final
-824589,2026-06-11T19:40:00-04:00,Atlanta Braves,Chicago White Sox,144,145,4,,,,,False,Final
 823370,2026-06-12T18:40:00-04:00,Miami Marlins,Pittsburgh Pirates,146,134,31,8.0,3.0,11.0,9.0,False,Final
 822726,2026-06-12T18:45:00-04:00,Seattle Mariners,Washington Nationals,136,120,3309,10.0,2.0,12.0,9.0,False,Final
 824826,2026-06-12T19:05:00-04:00,San Diego Padres,Baltimore Orioles,135,110,2,3.0,7.0,10.0,9.0,False,Final
@@ -1082,7 +1067,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823212,2026-06-14T15:10:00-04:00,Chicago Cubs,San Francisco Giants,112,137,2395,1.0,5.0,6.0,9.0,False,Final
 824021,2026-06-14T16:07:00-04:00,Tampa Bay Rays,Los Angeles Angels,139,108,1,8.0,3.0,11.0,9.0,False,Final
 824751,2026-06-14T19:20:00-04:00,Texas Rangers,Boston Red Sox,140,111,3,6.0,4.0,10.0,9.0,False,Final
-824424,2026-06-14T13:40:00-04:00,Detroit Tigers,Cleveland Guardians,116,114,5,,,,,False,Final
 823452,2026-06-15T18:40:00-04:00,Miami Marlins,Philadelphia Phillies,146,143,2681,0.0,7.0,7.0,9.0,False,Final
 822724,2026-06-15T18:45:00-04:00,Kansas City Royals,Washington Nationals,118,120,3309,3.0,7.0,10.0,9.0,False,Final
 824505,2026-06-15T19:10:00-04:00,New York Mets,Cincinnati Reds,121,113,2602,0.0,12.0,12.0,9.0,False,Final
@@ -1098,7 +1082,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824750,2026-06-16T18:45:00-04:00,Toronto Blue Jays,Boston Red Sox,141,111,3,6.0,1.0,7.0,9.0,False,Final
 823535,2026-06-16T19:05:00-04:00,Chicago White Sox,New York Yankees,145,147,3313,2.0,12.0,14.0,9.0,False,Final
 824504,2026-06-16T19:10:00-04:00,New York Mets,Cincinnati Reds,121,113,2602,3.0,5.0,8.0,9.0,False,Final
-824912,2026-06-16T19:15:00-04:00,San Francisco Giants,Atlanta Braves,137,144,4705,7.0,2.0,9.0,9.0,False,Final
 823775,2026-06-16T19:40:00-04:00,Cleveland Guardians,Milwaukee Brewers,114,158,32,1.0,2.0,3.0,9.0,False,Final
 823045,2026-06-16T19:45:00-04:00,San Diego Padres,St. Louis Cardinals,135,138,2889,2.0,3.0,5.0,9.0,False,Final
 824667,2026-06-16T20:05:00-04:00,Colorado Rockies,Chicago Cubs,115,112,17,5.0,2.0,7.0,9.0,False,Final
@@ -1131,7 +1114,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823533,2026-06-18T19:05:00-04:00,Chicago White Sox,New York Yankees,145,147,3313,5.0,1.0,6.0,9.0,False,Final
 824098,2026-06-18T19:40:00-04:00,St. Louis Cardinals,Kansas City Royals,138,118,7,6.0,14.0,20.0,9.0,False,Final
 824989,2026-06-18T21:40:00-04:00,Los Angeles Angels,Athletics,108,133,2529,0.0,5.0,5.0,9.0,False,Final
-824911,2026-06-18T19:15:00-04:00,San Francisco Giants,Atlanta Braves,137,144,4705,,,,,False,Final
 824663,2026-06-19T14:20:00-04:00,Toronto Blue Jays,Chicago Cubs,141,112,17,2.0,16.0,18.0,9.0,False,Final
 824264,2026-06-19T18:40:00-04:00,Chicago White Sox,Detroit Tigers,145,116,2394,3.0,4.0,7.0,9.0,False,Final
 823534,2026-06-19T19:05:00-04:00,Cincinnati Reds,New York Yankees,113,147,3313,0.0,5.0,5.0,9.0,False,Final
@@ -1174,7 +1156,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823934,2026-06-21T16:10:00-04:00,Baltimore Orioles,Los Angeles Dodgers,110,119,22,12.0,1.0,13.0,9.0,False,Final
 823123,2026-06-21T16:10:00-04:00,Boston Red Sox,Seattle Mariners,111,136,680,1.0,3.0,4.0,9.0,False,Final
 823449,2026-06-21T19:20:00-04:00,New York Mets,Philadelphia Phillies,121,143,2681,2.0,6.0,8.0,9.0,False,Final
-824664,2026-06-21T14:20:00-04:00,Toronto Blue Jays,Chicago Cubs,141,112,17,,,,,False,Final
 824261,2026-06-22T18:10:00-04:00,New York Yankees,Detroit Tigers,147,116,2394,3.0,5.0,8.0,9.0,False,Final
 822964,2026-06-22T18:40:00-04:00,Kansas City Royals,Tampa Bay Rays,118,139,12,2.0,1.0,3.0,9.0,False,Final
 823851,2026-06-22T18:40:00-04:00,Texas Rangers,Miami Marlins,140,146,4169,4.0,3.0,7.0,9.0,False,Final
@@ -1187,7 +1168,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824344,2026-06-22T20:40:00-04:00,Boston Red Sox,Colorado Rockies,111,115,19,2.0,3.0,5.0,9.0,False,Final
 824016,2026-06-22T21:38:00-04:00,Baltimore Orioles,Los Angeles Angels,110,108,1,6.0,1.0,7.0,9.0,False,Final
 823288,2026-06-22T22:10:00-04:00,Atlanta Braves,San Diego Padres,144,135,2680,0.0,1.0,1.0,9.0,False,Final
-823613,2026-06-22T19:10:00-04:00,Chicago Cubs,New York Mets,112,121,3289,,,,,False,Final
 822799,2026-06-23T16:07:00-04:00,Houston Astros,Toronto Blue Jays,117,141,14,9.0,7.0,16.0,11.0,True,Final
 823365,2026-06-23T18:40:00-04:00,Seattle Mariners,Pittsburgh Pirates,136,134,31,3.0,2.0,5.0,9.0,False,Final
 822963,2026-06-23T18:40:00-04:00,Kansas City Royals,Tampa Bay Rays,118,139,12,12.0,5.0,17.0,9.0,False,Final
@@ -1227,7 +1207,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 822797,2026-06-25T19:07:00-04:00,Texas Rangers,Toronto Blue Jays,140,141,14,6.0,5.0,11.0,9.0,False,Final
 823612,2026-06-25T19:10:00-04:00,Chicago Cubs,New York Mets,112,121,3289,4.0,3.0,7.0,10.0,True,Final
 824747,2026-06-25T19:10:00-04:00,New York Yankees,Boston Red Sox,147,111,3,3.0,6.0,9.0,9.0,False,Final
-823042,2026-06-25T19:45:00-04:00,Arizona Diamondbacks,St. Louis Cardinals,109,138,2889,,,,,False,Final
 824255,2026-06-26T18:40:00-04:00,Houston Astros,Detroit Tigers,117,116,2394,0.0,8.0,8.0,9.0,False,Final
 823363,2026-06-26T18:40:00-04:00,Cincinnati Reds,Pittsburgh Pirates,113,134,31,6.0,4.0,10.0,9.0,False,Final
 824824,2026-06-26T19:05:00-04:00,Washington Nationals,Baltimore Orioles,120,110,2,1.0,3.0,4.0,9.0,False,Final
@@ -1433,7 +1412,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823278,2026-07-10T21:40:00-04:00,Toronto Blue Jays,San Diego Padres,141,135,2680,5.0,3.0,8.0,9.0,False,Final
 823927,2026-07-10T22:10:00-04:00,Arizona Diamondbacks,Los Angeles Dodgers,109,119,22,9.0,3.0,12.0,9.0,False,Final
 823200,2026-07-10T22:15:00-04:00,Colorado Rockies,San Francisco Giants,115,137,2395,4.0,3.0,7.0,9.0,False,Final
-823357,2026-07-10T18:40:00-04:00,Milwaukee Brewers,Pittsburgh Pirates,158,134,31,,,,,False,Final
 823357,2026-07-11T12:05:00-04:00,Milwaukee Brewers,Pittsburgh Pirates,158,134,31,6.0,7.0,13.0,9.0,False,Final
 823356,2026-07-11T16:05:00-04:00,Milwaukee Brewers,Pittsburgh Pirates,158,134,31,2.0,3.0,5.0,9.0,False,Final
 823682,2026-07-11T14:10:00-04:00,Los Angeles Angels,Minnesota Twins,108,142,3312,3.0,5.0,8.0,9.0,False,Final
@@ -1480,7 +1458,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824981,2026-07-17T21:40:00-04:00,Washington Nationals,Athletics,120,133,2529,23.0,4.0,27.0,9.0,False,Final
 825060,2026-07-17T21:40:00-04:00,St. Louis Cardinals,Arizona Diamondbacks,138,109,15,5.0,4.0,9.0,9.0,False,Final
 823115,2026-07-17T22:10:00-04:00,San Francisco Giants,Seattle Mariners,137,136,680,7.0,0.0,7.0,9.0,False,Final
-824414,2026-07-17T19:10:00-04:00,Pittsburgh Pirates,Cleveland Guardians,134,114,5,,,,,False,Final
 824414,2026-07-18T13:10:00-04:00,Pittsburgh Pirates,Cleveland Guardians,134,114,5,7.0,1.0,8.0,9.0,False,Final
 824412,2026-07-18T19:10:00-04:00,Pittsburgh Pirates,Cleveland Guardians,134,114,5,3.0,5.0,8.0,9.0,False,Final
 824657,2026-07-18T14:20:00-04:00,Minnesota Twins,Chicago Cubs,142,112,17,2.0,6.0,8.0,9.0,False,Final
@@ -1496,7 +1473,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823116,2026-07-18T20:08:00-04:00,San Francisco Giants,Seattle Mariners,137,136,680,3.0,4.0,7.0,10.0,True,Final
 824979,2026-07-18T22:05:00-04:00,Washington Nationals,Athletics,120,133,2529,1.0,15.0,16.0,9.0,False,Final
 824008,2026-07-18T22:07:00-04:00,Detroit Tigers,Los Angeles Angels,116,108,1,7.0,0.0,7.0,9.0,False,Final
-823523,2026-07-18T20:08:00-04:00,Los Angeles Dodgers,New York Yankees,119,147,3313,,,,,False,Final
 822786,2026-07-19T12:15:00-04:00,Chicago White Sox,Toronto Blue Jays,145,141,14,3.0,0.0,3.0,9.0,False,Final
 823523,2026-07-19T12:35:00-04:00,Los Angeles Dodgers,New York Yankees,119,147,3313,8.0,2.0,10.0,9.0,False,Final
 823521,2026-07-19T19:20:00-04:00,Los Angeles Dodgers,New York Yankees,119,147,3313,1.0,2.0,3.0,9.0,False,Final
@@ -1541,8 +1517,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824005,2026-07-21T21:38:00-04:00,St. Louis Cardinals,Los Angeles Angels,138,108,1,1.0,5.0,6.0,9.0,False,Final
 825056,2026-07-21T21:40:00-04:00,Athletics,Arizona Diamondbacks,133,109,15,5.0,6.0,11.0,10.0,True,Final
 823114,2026-07-21T21:40:00-04:00,Cincinnati Reds,Seattle Mariners,113,136,680,4.0,2.0,6.0,9.0,False,Final
-823519,2026-07-21T19:05:00-04:00,Pittsburgh Pirates,New York Yankees,134,147,3313,,,,,False,Final
-824735,2026-07-21T19:10:00-04:00,Baltimore Orioles,Boston Red Sox,110,111,3,,,,,False,Final
 823518,2026-07-22T13:05:00-04:00,Pittsburgh Pirates,New York Yankees,134,147,3313,5.0,3.0,8.0,10.0,True,Final
 823519,2026-07-22T19:05:00-04:00,Pittsburgh Pirates,New York Yankees,134,147,3313,0.0,2.0,2.0,9.0,False,Final
 824735,2026-07-22T13:35:00-04:00,Baltimore Orioles,Boston Red Sox,110,111,3,3.0,6.0,9.0,9.0,False,Final
@@ -1621,7 +1595,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 824001,2026-07-27T21:38:00-04:00,Houston Astros,Los Angeles Angels,117,108,1,6.0,4.0,10.0,9.0,False,Final
 824977,2026-07-27T21:40:00-04:00,Boston Red Sox,Athletics,111,133,2529,4.0,2.0,6.0,9.0,False,Final
 823195,2026-07-27T21:45:00-04:00,Milwaukee Brewers,San Francisco Giants,158,137,2395,0.0,3.0,3.0,9.0,False,Final
-824490,2026-07-27T19:10:00-04:00,Cleveland Guardians,Cincinnati Reds,114,113,2602,,,,,False,Final
 824490,2026-07-28T13:40:00-04:00,Cleveland Guardians,Cincinnati Reds,114,113,2602,6.0,5.0,11.0,9.0,False,Final
 824489,2026-07-28T19:10:00-04:00,Cleveland Guardians,Cincinnati Reds,114,113,2602,0.0,2.0,2.0,9.0,False,Final
 824243,2026-07-28T18:40:00-04:00,Baltimore Orioles,Detroit Tigers,110,116,2394,0.0,14.0,14.0,9.0,False,Final
@@ -1637,7 +1610,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823275,2026-07-28T21:40:00-04:00,Colorado Rockies,San Diego Padres,115,135,2680,7.0,8.0,15.0,9.0,False,Final
 823193,2026-07-28T21:45:00-04:00,Milwaukee Brewers,San Francisco Giants,158,137,2395,8.0,2.0,10.0,9.0,False,Final
 823923,2026-07-28T22:10:00-04:00,Seattle Mariners,Los Angeles Dodgers,136,119,22,7.0,6.0,13.0,9.0,False,Final
-823598,2026-07-28T19:10:00-04:00,Atlanta Braves,New York Mets,144,121,3289,,,,,False,Final
 823837,2026-07-29T12:10:00-04:00,Philadelphia Phillies,Miami Marlins,143,146,4169,6.0,8.0,14.0,9.0,False,Final
 823351,2026-07-29T12:35:00-04:00,Arizona Diamondbacks,Pittsburgh Pirates,109,134,31,3.0,0.0,3.0,9.0,False,Final
 822702,2026-07-29T13:05:00-04:00,Toronto Blue Jays,Washington Nationals,141,120,3309,5.0,2.0,7.0,9.0,False,Final
@@ -2384,7 +2356,6 @@ game_pk,game_date,away_team,home_team,away_team_id,home_team_id,venue_id,away_sc
 823089,2026-09-22T21:40:00-04:00,Houston Astros,Seattle Mariners,117,136,680,7.0,0.0,7.0,9.0,False,Final
 823166,2026-09-22T21:45:00-04:00,Minnesota Twins,San Francisco Giants,142,137,2395,3.0,2.0,5.0,9.0,False,Final
 823897,2026-09-22T22:10:00-04:00,San Diego Padres,Los Angeles Dodgers,135,119,22,0.0,7.0,7.0,9.0,False,Final
-824785,2026-09-22T18:35:00-04:00,Toronto Blue Jays,Baltimore Orioles,141,110,2,,,,,False,Final
 824223,2026-09-23T13:10:00-04:00,Washington Nationals,Detroit Tigers,120,116,2394,4.0,2.0,6.0,9.0,False,Final
 824785,2026-09-23T13:35:00-04:00,Toronto Blue Jays,Baltimore Orioles,141,110,2,2.0,4.0,6.0,9.0,False,Final
 824784,2026-09-23T18:35:00-04:00,Toronto Blue Jays,Baltimore Orioles,141,110,2,2.0,4.0,6.0,9.0,False,Final

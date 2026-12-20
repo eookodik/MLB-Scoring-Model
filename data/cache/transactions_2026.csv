@@ -384,13 +384,13 @@ transaction_id,date,player_id,player_name,team_id,description,il_event
 903675,2026-04-28,691777,Max Muncy,133,"Athletics placed 3B Max Muncy on the 10-day injured list retroactive to April 26, 2026. Left fifth metacarpal fracture.",placement
 903640,2026-04-28,673540,Kodai Senga,121,"New York Mets placed RHP Kodai Senga on the 15-day injured list retroactive to April 27, 2026. Lumbar spine inflammation.",placement
 906279,2026-04-29,669432,Trevor Rogers,110,"Baltimore Orioles placed LHP Trevor Rogers on the 15-day injured list retroactive to April 26, 2026. Illness.",placement
+904272,2026-04-29,595879,Javier Báez,116,Detroit Tigers placed SS Javier Báez on the 10-day injured list. Right ankle sprain.,placement
+904082,2026-04-29,543807,George Springer,141,Toronto Blue Jays activated DH George Springer from the 10-day injured list.,activation
+904045,2026-04-29,676979,Garrett Crochet,111,"Boston Red Sox placed LHP Garrett Crochet on the 15-day injured list retroactive to April 26, 2026. Left shoulder inflammation.",placement
+904038,2026-04-29,677592,Everson Pereira,145,Chicago White Sox placed RF Everson Pereira on the 10-day injured list. Right pectoral strain.,placement
 904218,2026-04-29,672582,Angel Zerpa,158,"Milwaukee Brewers placed LHP Angel Zerpa on the 15-day injured list retroactive to April 26, 2026. Left forearm tightness.",placement
 904139,2026-04-29,666931,Jared Oliva,137,San Francisco Giants transferred CF Jared Oliva from the 10-day injured list to the 60-day injured list. Left wrist hamate fracture.,placement
 904271,2026-04-29,663554,Casey Mize,116,Detroit Tigers placed RHP Casey Mize on the 15-day injured list. Right adductor strain.,placement
-904272,2026-04-29,595879,Javier Báez,116,Detroit Tigers placed SS Javier Báez on the 10-day injured list. Right ankle sprain.,placement
-904038,2026-04-29,677592,Everson Pereira,145,Chicago White Sox placed RF Everson Pereira on the 10-day injured list. Right pectoral strain.,placement
-904082,2026-04-29,543807,George Springer,141,Toronto Blue Jays activated DH George Springer from the 10-day injured list.,activation
-904045,2026-04-29,676979,Garrett Crochet,111,"Boston Red Sox placed LHP Garrett Crochet on the 15-day injured list retroactive to April 26, 2026. Left shoulder inflammation.",placement
 904461,2026-04-30,690928,Hunter Dobbins,138,St. Louis Cardinals activated RHP Hunter Dobbins from the 15-day injured list.,activation
 904432,2026-04-30,675989,Cody Bolton,117,Houston Astros activated RHP Cody Bolton from the 15-day injured list.,activation
 904743,2026-04-30,679775,Kyle Backhus,143,"Philadelphia Phillies placed LHP Kyle Backhus on the 15-day injured list retroactive to April 27, 2026. Left elbow inflammation.",placement
