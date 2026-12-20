@@ -1,10 +1,11 @@
 # 2026 MLB totals backtest
 
-Historical odds may not have independently verified pre-game closing timestamps; missing odds or verified pre-game inputs are excluded.
+Historical odds may not have independently verified pre-game closing timestamps; games without odds are excluded from betting results.
+Missing pre-game identities are replaced with league priors and flagged DATA_INCOMPLETE.
 Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.
 This is a descriptive, untrained model; results are not evidence of future profitability.
 
-Games: 2430; missing close: 2430; missing pre-game inputs: 2197.
+Games: 2430; missing close: 2430; missing projections: 0; missing pre-game identities (using priors): 2197; incomplete prior game history: 2429.
 
 ## Sensitivity
 
@@ -23,6 +24,13 @@ Games: 2430; missing close: 2430; missing pre-game inputs: 2197.
 | LEAN | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
 | PASS | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
 
+## Default weight by pick
+
+| Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| OVER | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
+| UNDER | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
+
 ## Guardrails
 
 | Flag | Games with a line and model |
@@ -35,6 +43,7 @@ Games: 2430; missing close: 2430; missing pre-game inputs: 2197.
 
 ## Forecast error
 
+- Raw model: MAE 3.552, RMSE 4.492 runs; correlation 0.087 over 2429 games, regardless of odds availability.
 - Market weight 0.70: no evaluable games.
 - Market weight 0.75: no evaluable games.
 - Market weight 0.80: no evaluable games.

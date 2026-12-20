@@ -10,9 +10,10 @@ import pandas as pd
 
 from common import CACHE, DATA, read_frame, read_json, write_frame, write_json
 
-LEAGUE_FIP = 4.20
-LEAGUE_WHIP = 1.30
-LEAGUE_WOBA = 0.320
+LEAGUE_FIP = 4.15
+LEAGUE_WHIP = 1.28
+LEAGUE_WOBA = 0.312
+BULLPEN_FIP = 4.05
 FIP_CONSTANT = 3.10
 # Approximate run factors keyed by home team ID; neutral when unknown.
 PARK_FACTORS = {
@@ -42,18 +43,18 @@ def total(frame: pd.DataFrame, column: str) -> float:
     return float(pd.to_numeric(frame[column], errors="coerce").fillna(0).sum())
 
 
-def pitching(frame: pd.DataFrame, prior_innings: float = 0) -> tuple[float, float, float]:
+def pitching(frame: pd.DataFrame, prior_innings: float = 0, prior_fip: float = LEAGUE_FIP) -> tuple[float, float, float]:
     innings = sum(innings_outs(value) for value in frame.get("IP", [])) / 3
     denominator = innings + prior_innings
     if not denominator:
-        return LEAGUE_FIP, LEAGUE_WHIP, 0.0
+        return prior_fip, LEAGUE_WHIP, 0.0
     numerator = 13 * total(frame, "HR") + 3 * (total(frame, "BB") + total(frame, "HBP")) - 2 * total(frame, "SO")
-    fip = (numerator + (LEAGUE_FIP - FIP_CONSTANT) * prior_innings) / denominator + FIP_CONSTANT
+    fip = (numerator + (prior_fip - FIP_CONSTANT) * prior_innings) / denominator + FIP_CONSTANT
     whip = (total(frame, "BB") + total(frame, "H") + LEAGUE_WHIP * prior_innings) / denominator
     return fip, whip, innings
 
 
-def woba(frame: pd.DataFrame, prior_pa: float = 50) -> float:
+def woba(frame: pd.DataFrame, prior_pa: float = 40) -> float:
     ab, hits = total(frame, "AB"), total(frame, "H")
     doubles, triples, homers = (total(frame, name) for name in ("2B", "3B", "HR"))
     walks, ibb, hbp, sf = (total(frame, name) for name in ("BB", "IBB", "HBP", "SF"))
@@ -118,19 +119,19 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
     grouped_bullpens = {key: group for key, group in stats[stats["role"] == "reliever"].groupby("team_id")}
     empty = stats.iloc[0:0]
     history = games.merge(details[["game_pk", "completed_at", "game_completed_at", "stats_complete"]],
-                          on="game_pk", how="inner", validate="one_to_one")
+                          on="game_pk", how="left", validate="one_to_one")
     history["date"] = history["game_date"].astype(str).str[:10]
     history["completed_at"] = pd.to_datetime(history["completed_at"], utc=True, errors="coerce")
     history["game_completed_at"] = pd.to_datetime(history["game_completed_at"], utc=True, errors="coerce")
     missing_history = {}
     first_date = min(games["game_date"].astype(str).str[:10])
     rows = []
-    for game in games.merge(details, on="game_pk", how="inner", validate="one_to_one").to_dict("records"):
+    for game in games.merge(details, on="game_pk", how="left", validate="one_to_one").to_dict("records"):
         date = str(game["game_date"])[:10]
         result = dict(game)
         result["early_season_small_sample"] = (pd.Timestamp(date) - pd.Timestamp(first_date)).days < 14
         valid = str(game.get("snapshot_valid", "")).lower() in ("true", "1")
-        ready = valid
+        result["pregame_inputs_missing"] = not valid
         cutoff = pd.Timestamp(date, tz="America/New_York").tz_convert("UTC")
         if date not in missing_history:
             earlier = history[(history["date"] < date) & (history["game_completed_at"].isna() | (history["game_completed_at"] < cutoff))]
@@ -139,9 +140,9 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
             )
         result["history_incomplete"] = missing_history[date]
         for side in ("away", "home"):
-            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce")
-            ids = lineup_ids(game.get(f"{side}_lineup_ids"))
-            ready &= not pd.isna(sp) and len(ids) == 9
+            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce") if valid else math.nan
+            ids = lineup_ids(game.get(f"{side}_lineup_ids")) if valid else []
+            result["pregame_inputs_missing"] |= pd.isna(sp) or len(ids) != 9
             starts = prior_rows(grouped_players.get(("starter", sp), empty), date).sort_values(["date", "game_pk"])
             for label, sample in (("season", starts), ("last5", starts.tail(5))):
                 fip, whip, innings = pitching(sample, prior_innings=25)
@@ -154,10 +155,12 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
             for index, label in enumerate(("14d", "season")):
                 result[f"{side}_lineup_{label}_woba"] = (
                     sum(rate[index] * weight for rate, weight in zip(rates, ORDER_WEIGHTS)) / sum(ORDER_WEIGHTS)
-                    if len(rates) == 9 else math.nan
+                    if len(rates) == 9 else LEAGUE_WOBA
                 )
             bullpen = prior_rows(grouped_bullpens.get(game.get(f"{side}_team_id"), empty), date, 30)
-            result[f"{side}_bullpen_30d_fip"], _, result[f"{side}_bullpen_30d_ip"] = pitching(bullpen, prior_innings=30)
+            result[f"{side}_bullpen_30d_fip"], _, result[f"{side}_bullpen_30d_ip"] = pitching(
+                bullpen, prior_innings=30, prior_fip=BULLPEN_FIP
+            )
             team_id = game.get(f"{side}_team_id")
             prior = history[(history["date"] < date) & ((history["away_team_id"] == team_id) | (history["home_team_id"] == team_id))]
             prior = prior[prior["game_completed_at"].isna() | (prior["game_completed_at"] < cutoff)]
@@ -170,7 +173,7 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
                 start = (pd.Timestamp(date) - pd.Timedelta(days=int(label[0]))).strftime("%Y-%m-%d")
                 missing_games = (incomplete["date"] >= start).any()
                 result[f"{side}_bullpen_{label}_pitches"] = float(pitches.sum()) if not pitches.isna().any() and not missing_games else math.nan
-        factor, speed, outward, missing = weather_adjustment(game)
+        factor, speed, outward, missing = weather_adjustment(game if valid else {})
         result["weather_factor"] = factor
         result["weather_missing"] = missing
         result["high_wind_out"] = outward and speed >= 15
@@ -178,17 +181,14 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result["park_factor_missing"] = game["home_team_id"] not in PARK_FACTORS
         result["bullpen_taxed"] = any(result[f"{side}_bullpen_2d_pitches"] >= 110 for side in ("away", "home"))
         result["bullpen_workload_missing"] = any(pd.isna(result[f"{side}_bullpen_2d_pitches"]) for side in ("away", "home"))
-        result["features_ready"] = ready
-        if ready:
-            total_runs = 0.0
-            for offense, defense in (("away", "home"), ("home", "away")):
-                offense_woba = 0.6 * result[f"{offense}_lineup_14d_woba"] + 0.4 * result[f"{offense}_lineup_season_woba"]
-                starter_fip = 0.6 * result[f"{defense}_sp_last5_fip"] + 0.4 * result[f"{defense}_sp_season_fip"]
-                defense_fip = 0.55 * starter_fip + 0.45 * result[f"{defense}_bullpen_30d_fip"]
-                total_runs += 4.5 * (offense_woba / LEAGUE_WOBA) * (defense_fip / LEAGUE_FIP)
-            result["raw_model_total"] = max(0.0, total_runs * factor * result["park_factor"])
-        else:
-            result["raw_model_total"] = math.nan
+        result["features_ready"] = True
+        total_runs = 0.0
+        for offense, defense in (("away", "home"), ("home", "away")):
+            offense_woba = 0.6 * result[f"{offense}_lineup_14d_woba"] + 0.4 * result[f"{offense}_lineup_season_woba"]
+            starter_fip = 0.6 * result[f"{defense}_sp_last5_fip"] + 0.4 * result[f"{defense}_sp_season_fip"]
+            defense_fip = 0.55 * starter_fip + 0.45 * result[f"{defense}_bullpen_30d_fip"]
+            total_runs += 4.5 * (offense_woba / LEAGUE_WOBA) * (defense_fip / LEAGUE_FIP)
+        result["raw_model_total"] = max(0.0, total_runs * factor * result["park_factor"])
         rows.append(result)
     return pd.DataFrame(rows)
 
@@ -220,7 +220,10 @@ def main() -> None:
     write_frame(features, DATA / "features_2026")
     if signature is not None:
         write_json(cache_path, {"inputs": signature, "output": digest(output)})
-    print(f"Built {len(features)} rows; {int(features['features_ready'].sum())} have complete pre-game inputs.")
+    print(
+        f"Built {len(features)} projections; "
+        f"{int(features['pregame_inputs_missing'].sum())} use priors for missing pre-game identities."
+    )
 
 
 if __name__ == "__main__":
