@@ -1,1 +1,2422 @@
 game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds
+823244,2026-03-25,New York Yankees,San Francisco Giants,7.0,7.0,-118,-102
+823081,2026-03-26,Tampa Bay Rays,St. Louis Cardinals,7.5,8.0,-112,-108
+823163,2026-03-26,Cleveland Guardians,Seattle Mariners,6.5,6.5,-115,-105
+823325,2026-03-26,Detroit Tigers,San Diego Padres,7.5,7.0,-112,-108
+823486,2026-03-26,Texas Rangers,Philadelphia Phillies,8.5,8.0,-113,-107
+823649,2026-03-26,Pittsburgh Pirates,New York Mets,6.5,7.0,-115,-105
+823812,2026-03-26,Chicago White Sox,Milwaukee Brewers,8.0,7.5,-118,-102
+823974,2026-03-26,Arizona Diamondbacks,Los Angeles Dodgers,9.5,9.0,-105,-115
+824218,2026-03-26,Los Angeles Angels,Houston Astros,8.5,8.0,-115,-105
+824541,2026-03-26,Boston Red Sox,Cincinnati Reds,8.5,8.0,-115,-105
+824704,2026-03-26,Washington Nationals,Chicago Cubs,9.0,7.0,102,-122
+824865,2026-03-26,Minnesota Twins,Baltimore Orioles,7.5,8.5,-110,-110
+822839,2026-03-27,Athletics,Toronto Blue Jays,9.0,8.5,-120,100
+823162,2026-03-27,Cleveland Guardians,Seattle Mariners,7.5,7.0,-102,-118
+823243,2026-03-27,New York Yankees,San Francisco Giants,7.5,8.5,-112,-108
+823324,2026-03-27,Detroit Tigers,San Diego Padres,7.0,7.5,-105,-115
+823893,2026-03-27,Colorado Rockies,Miami Marlins,7.0,8.0,-105,-115
+823971,2026-03-27,Arizona Diamondbacks,Los Angeles Dodgers,8.5,9.0,101,-122
+824216,2026-03-27,Los Angeles Angels,Houston Astros,8.5,8.5,-118,-102
+824946,2026-03-27,Kansas City Royals,Atlanta Braves,7.0,7.5,-115,-105
+822838,2026-03-28,Athletics,Toronto Blue Jays,8.5,8.0,-118,-102
+823082,2026-03-28,Tampa Bay Rays,St. Louis Cardinals,7.5,7.5,100,-120
+823161,2026-03-28,Cleveland Guardians,Seattle Mariners,7.0,7.0,-102,-118
+823241,2026-03-28,New York Yankees,San Francisco Giants,8.0,8.5,-105,-115
+823323,2026-03-28,Detroit Tigers,San Diego Padres,8.5,8.0,-116,-104
+823488,2026-03-28,Texas Rangers,Philadelphia Phillies,7.5,7.5,-110,-110
+823651,2026-03-28,Pittsburgh Pirates,New York Mets,7.5,7.5,-102,-118
+823811,2026-03-28,Chicago White Sox,Milwaukee Brewers,8.0,8.0,-115,-105
+823892,2026-03-28,Colorado Rockies,Miami Marlins,7.5,7.5,102,-122
+823973,2026-03-28,Arizona Diamondbacks,Los Angeles Dodgers,8.5,8.5,-115,-105
+824213,2026-03-28,Los Angeles Angels,Houston Astros,8.5,9.0,102,-122
+824540,2026-03-28,Boston Red Sox,Cincinnati Reds,8.5,7.5,-114,-106
+824701,2026-03-28,Washington Nationals,Chicago Cubs,9.5,8.5,-120,100
+824862,2026-03-28,Minnesota Twins,Baltimore Orioles,7.5,7.5,-112,-108
+824945,2026-03-28,Kansas City Royals,Atlanta Braves,8.0,8.5,-102,-118
+822837,2026-03-29,Athletics,Toronto Blue Jays,9.0,9.0,100,-120
+823079,2026-03-29,Tampa Bay Rays,St. Louis Cardinals,7.5,8.0,-102,-118
+823160,2026-03-29,Cleveland Guardians,Seattle Mariners,7.5,7.5,-108,-112
+823487,2026-03-29,Texas Rangers,Philadelphia Phillies,8.0,8.0,-112,-108
+823647,2026-03-29,Pittsburgh Pirates,New York Mets,8.0,7.5,-115,-105
+823810,2026-03-29,Chicago White Sox,Milwaukee Brewers,8.0,8.0,-108,-112
+823891,2026-03-29,Colorado Rockies,Miami Marlins,8.0,8.0,-102,-118
+824215,2026-03-29,Los Angeles Angels,Houston Astros,8.5,9.0,-108,-112
+824538,2026-03-29,Boston Red Sox,Cincinnati Reds,8.5,8.5,-110,-110
+824700,2026-03-29,Washington Nationals,Chicago Cubs,9.5,9.0,-118,-102
+824864,2026-03-29,Minnesota Twins,Baltimore Orioles,9.0,9.0,102,-122
+824944,2026-03-29,Kansas City Royals,Atlanta Braves,8.0,8.0,-112,-108
+822834,2026-03-30,Colorado Rockies,Toronto Blue Jays,8.5,8.0,-115,-105
+823080,2026-03-30,New York Mets,St. Louis Cardinals,8.5,9.0,100,-120
+823159,2026-03-30,New York Yankees,Seattle Mariners,8.0,7.5,-112,-108
+823320,2026-03-30,San Francisco Giants,San Diego Padres,8.0,8.5,-101,-119
+823484,2026-03-30,Washington Nationals,Philadelphia Phillies,9.0,9.0,-115,-105
+823809,2026-03-30,Tampa Bay Rays,Milwaukee Brewers,8.0,8.0,-108,-112
+823890,2026-03-30,Chicago White Sox,Miami Marlins,8.0,8.0,-112,-108
+823972,2026-03-30,Cleveland Guardians,Los Angeles Dodgers,9.0,8.5,-117,-103
+824135,2026-03-30,Minnesota Twins,Kansas City Royals,9.0,10.5,-103,-117
+824214,2026-03-30,Boston Red Sox,Houston Astros,8.5,8.5,-115,-105
+824539,2026-03-30,Pittsburgh Pirates,Cincinnati Reds,8.0,8.5,-115,-105
+824702,2026-03-30,Los Angeles Angels,Chicago Cubs,9.5,10.0,-115,-105
+824863,2026-03-30,Texas Rangers,Baltimore Orioles,9.0,9.0,-118,-102
+824943,2026-03-30,Athletics,Atlanta Braves,9.0,9.0,-102,-118
+825108,2026-03-30,Detroit Tigers,Arizona Diamondbacks,9.0,9.0,-118,-102
+822836,2026-03-31,Colorado Rockies,Toronto Blue Jays,8.5,8.0,-102,-118
+823077,2026-03-31,New York Mets,St. Louis Cardinals,8.5,8.5,-105,-115
+823158,2026-03-31,New York Yankees,Seattle Mariners,7.0,7.0,-112,-108
+823322,2026-03-31,San Francisco Giants,San Diego Padres,7.5,7.5,-118,-102
+823485,2026-03-31,Washington Nationals,Philadelphia Phillies,9.0,9.5,-111,-109
+823807,2026-03-31,Tampa Bay Rays,Milwaukee Brewers,7.5,7.5,102,-122
+823888,2026-03-31,Chicago White Sox,Miami Marlins,8.5,8.0,-115,-105
+823969,2026-03-31,Cleveland Guardians,Los Angeles Dodgers,8.0,8.0,-110,-110
+824212,2026-03-31,Boston Red Sox,Houston Astros,7.5,7.5,-110,-110
+824537,2026-03-31,Pittsburgh Pirates,Cincinnati Reds,8.5,9.0,-115,-105
+824699,2026-03-31,Los Angeles Angels,Chicago Cubs,7.0,6.5,-125,103
+824861,2026-03-31,Texas Rangers,Baltimore Orioles,8.5,8.5,-118,-102
+824942,2026-03-31,Athletics,Atlanta Braves,9.0,9.0,-115,-105
+825107,2026-03-31,Detroit Tigers,Arizona Diamondbacks,9.0,9.5,100,-121
+822835,2026-04-01,Colorado Rockies,Toronto Blue Jays,8.0,7.5,-105,-115
+823078,2026-04-01,New York Mets,St. Louis Cardinals,8.0,7.5,-112,-108
+823157,2026-04-01,New York Yankees,Seattle Mariners,7.5,7.0,102,-122
+823321,2026-04-01,San Francisco Giants,San Diego Padres,8.0,8.0,-102,-118
+823483,2026-04-01,Washington Nationals,Philadelphia Phillies,8.5,8.0,-112,-108
+823806,2026-04-01,Tampa Bay Rays,Milwaukee Brewers,7.5,7.0,-112,-108
+823889,2026-04-01,Chicago White Sox,Miami Marlins,7.5,7.5,-102,-118
+823970,2026-04-01,Cleveland Guardians,Los Angeles Dodgers,8.0,8.0,-108,-112
+824136,2026-04-01,Minnesota Twins,Kansas City Royals,8.5,8.0,-102,-118
+824211,2026-04-01,Boston Red Sox,Houston Astros,7.5,7.0,-112,-108
+824536,2026-04-01,Pittsburgh Pirates,Cincinnati Reds,7.5,7.5,-108,-112
+824698,2026-04-01,Los Angeles Angels,Chicago Cubs,6.5,6.0,-108,-112
+824860,2026-04-01,Texas Rangers,Baltimore Orioles,8.0,8.0,-112,-108
+824940,2026-04-01,Athletics,Atlanta Braves,8.5,7.5,-102,-118
+825106,2026-04-01,Detroit Tigers,Arizona Diamondbacks,7.5,7.5,-115,-105
+823242,2026-04-02,New York Mets,San Francisco Giants,7.5,8.0,-115,-105
+824133,2026-04-02,Minnesota Twins,Kansas City Royals,9.5,9.5,-102,-118
+825105,2026-04-02,Atlanta Braves,Arizona Diamondbacks,9.0,9.0,-112,-108
+822758,2026-04-03,Los Angeles Dodgers,Washington Nationals,10.5,9.5,-112,-108
+822919,2026-04-03,Cincinnati Reds,Texas Rangers,8.5,8.0,-117,-103
+823240,2026-04-03,New York Mets,San Francisco Giants,7.5,7.5,-115,-105
+823406,2026-04-03,Baltimore Orioles,Pittsburgh Pirates,7.5,8.5,-118,-102
+823568,2026-04-03,Miami Marlins,New York Yankees,8.5,8.0,-105,-115
+823732,2026-04-03,Tampa Bay Rays,Minnesota Twins,8.0,7.5,-112,-108
+824056,2026-04-03,Seattle Mariners,Los Angeles Angels,8.0,8.0,-105,-115
+824299,2026-04-03,St. Louis Cardinals,Detroit Tigers,8.0,8.0,-108,-112
+824377,2026-04-03,Philadelphia Phillies,Colorado Rockies,10.0,10.5,-104,-116
+824458,2026-04-03,Chicago Cubs,Cleveland Guardians,8.0,7.5,-108,-112
+824621,2026-04-03,Toronto Blue Jays,Chicago White Sox,8.0,7.5,102,-122
+824786,2026-04-03,San Diego Padres,Boston Red Sox,9.0,8.0,-117,-103
+825026,2026-04-03,Houston Astros,Athletics,10.0,9.5,-116,-104
+825103,2026-04-03,Atlanta Braves,Arizona Diamondbacks,9.0,9.0,-110,-110
+822757,2026-04-04,Los Angeles Dodgers,Washington Nationals,9.0,9.5,-115,-105
+822920,2026-04-04,Cincinnati Reds,Texas Rangers,8.0,8.5,-112,-108
+823239,2026-04-04,New York Mets,San Francisco Giants,7.5,7.5,-115,-105
+823404,2026-04-04,Baltimore Orioles,Pittsburgh Pirates,8.5,8.5,-102,-118
+823569,2026-04-04,Miami Marlins,New York Yankees,8.0,7.5,100,-121
+823730,2026-04-04,Tampa Bay Rays,Minnesota Twins,8.0,8.0,-108,-112
+824054,2026-04-04,Seattle Mariners,Los Angeles Angels,9.5,9.5,-108,-112
+824132,2026-04-04,Milwaukee Brewers,Kansas City Royals,9.0,8.5,-102,-118
+824134,2026-04-04,Milwaukee Brewers,Kansas City Royals,8.5,8.0,-115,-105
+824295,2026-04-04,St. Louis Cardinals,Detroit Tigers,8.0,7.5,-102,-118
+824378,2026-04-04,Philadelphia Phillies,Colorado Rockies,10.5,10.0,-108,-112
+824622,2026-04-04,Toronto Blue Jays,Chicago White Sox,8.0,8.5,-105,-115
+824782,2026-04-04,San Diego Padres,Boston Red Sox,8.5,7.5,-105,-115
+825027,2026-04-04,Houston Astros,Athletics,10.0,9.5,-108,-112
+825104,2026-04-04,Atlanta Braves,Arizona Diamondbacks,9.5,9.5,-110,-110
+822756,2026-04-05,Los Angeles Dodgers,Washington Nationals,9.0,9.0,100,-120
+822917,2026-04-05,Cincinnati Reds,Texas Rangers,8.0,7.5,-102,-118
+823238,2026-04-05,New York Mets,San Francisco Giants,7.5,7.0,-121,100
+823405,2026-04-05,Baltimore Orioles,Pittsburgh Pirates,8.5,8.0,-116,-104
+823566,2026-04-05,Miami Marlins,New York Yankees,8.0,8.5,-112,-108
+823729,2026-04-05,Tampa Bay Rays,Minnesota Twins,8.5,8.0,-112,-108
+824053,2026-04-05,Seattle Mariners,Los Angeles Angels,9.5,9.0,-122,102
+824131,2026-04-05,Milwaukee Brewers,Kansas City Royals,8.0,7.5,-112,-108
+824296,2026-04-05,St. Louis Cardinals,Detroit Tigers,8.0,8.0,-115,-105
+824379,2026-04-05,Philadelphia Phillies,Colorado Rockies,11.0,11.0,-120,100
+824620,2026-04-05,Toronto Blue Jays,Chicago White Sox,8.0,8.0,-105,-115
+824781,2026-04-05,San Diego Padres,Boston Red Sox,9.0,9.5,-102,-118
+825025,2026-04-05,Houston Astros,Athletics,10.0,10.0,-112,-108
+825102,2026-04-05,Atlanta Braves,Arizona Diamondbacks,9.0,9.0,-112,-108
+822755,2026-04-06,St. Louis Cardinals,Washington Nationals,8.5,8.0,-118,-102
+822832,2026-04-06,Los Angeles Dodgers,Toronto Blue Jays,8.5,9.0,-105,-115
+822918,2026-04-06,Seattle Mariners,Texas Rangers,7.5,8.0,-102,-118
+823002,2026-04-06,Chicago Cubs,Tampa Bay Rays,8.0,8.0,-103,-117
+823237,2026-04-06,Philadelphia Phillies,San Francisco Giants,8.0,8.5,-102,-118
+823401,2026-04-06,San Diego Padres,Pittsburgh Pirates,8.0,8.5,-110,-110
+823728,2026-04-06,Detroit Tigers,Minnesota Twins,7.5,7.0,-112,-108
+823886,2026-04-06,Cincinnati Reds,Miami Marlins,8.0,8.5,-101,-119
+824052,2026-04-06,Atlanta Braves,Los Angeles Angels,7.5,7.5,-118,-102
+824376,2026-04-06,Houston Astros,Colorado Rockies,10.0,10.5,-110,-110
+824456,2026-04-06,Kansas City Royals,Cleveland Guardians,7.5,7.0,-115,-105
+824619,2026-04-06,Baltimore Orioles,Chicago White Sox,8.5,8.5,-102,-118
+824783,2026-04-06,Milwaukee Brewers,Boston Red Sox,8.0,8.0,-110,-110
+822754,2026-04-07,St. Louis Cardinals,Washington Nationals,8.0,7.0,-123,102
+822831,2026-04-07,Los Angeles Dodgers,Toronto Blue Jays,7.5,7.5,-102,-118
+822916,2026-04-07,Seattle Mariners,Texas Rangers,8.0,8.0,-101,-119
+822999,2026-04-07,Chicago Cubs,Tampa Bay Rays,7.5,8.5,-108,-112
+823235,2026-04-07,Philadelphia Phillies,San Francisco Giants,7.0,7.5,102,-122
+823402,2026-04-07,San Diego Padres,Pittsburgh Pirates,7.0,6.0,-112,-108
+823567,2026-04-07,Athletics,New York Yankees,8.0,8.0,-105,-115
+823648,2026-04-07,Arizona Diamondbacks,New York Mets,7.0,7.0,-112,-108
+823727,2026-04-07,Detroit Tigers,Minnesota Twins,7.0,6.5,-120,100
+823887,2026-04-07,Cincinnati Reds,Miami Marlins,7.0,7.5,104,-125
+824051,2026-04-07,Atlanta Braves,Los Angeles Angels,8.5,8.5,-120,100
+824375,2026-04-07,Houston Astros,Colorado Rockies,10.5,11.0,-108,-112
+824457,2026-04-07,Kansas City Royals,Cleveland Guardians,7.0,6.0,-105,-115
+824618,2026-04-07,Baltimore Orioles,Chicago White Sox,7.0,6.5,-124,103
+824780,2026-04-07,Milwaukee Brewers,Boston Red Sox,7.0,6.0,-115,-105
+822753,2026-04-08,St. Louis Cardinals,Washington Nationals,8.5,8.5,-118,-102
+822833,2026-04-08,Los Angeles Dodgers,Toronto Blue Jays,8.0,7.5,-112,-108
+822915,2026-04-08,Seattle Mariners,Texas Rangers,8.0,7.5,-102,-118
+823000,2026-04-08,Chicago Cubs,Tampa Bay Rays,8.0,8.0,-115,-105
+823234,2026-04-08,Philadelphia Phillies,San Francisco Giants,8.0,8.5,-105,-115
+823403,2026-04-08,San Diego Padres,Pittsburgh Pirates,7.5,7.0,-115,-105
+823564,2026-04-08,Athletics,New York Yankees,8.5,8.0,-102,-118
+823646,2026-04-08,Arizona Diamondbacks,New York Mets,7.5,7.5,-105,-115
+823726,2026-04-08,Detroit Tigers,Minnesota Twins,8.0,8.0,-112,-108
+823885,2026-04-08,Cincinnati Reds,Miami Marlins,7.5,8.0,-108,-112
+824050,2026-04-08,Atlanta Braves,Los Angeles Angels,8.0,8.5,-118,-102
+824374,2026-04-08,Houston Astros,Colorado Rockies,12.0,11.0,-110,-110
+824455,2026-04-08,Kansas City Royals,Cleveland Guardians,8.0,7.0,102,-122
+824617,2026-04-08,Baltimore Orioles,Chicago White Sox,8.0,7.5,-110,-110
+824779,2026-04-08,Milwaukee Brewers,Boston Red Sox,8.0,7.5,102,-123
+823319,2026-04-09,Colorado Rockies,San Diego Padres,8.0,7.5,100,-120
+823565,2026-04-09,Athletics,New York Yankees,8.5,8.0,-108,-112
+823645,2026-04-09,Arizona Diamondbacks,New York Mets,7.5,6.5,-118,-102
+823724,2026-04-09,Detroit Tigers,Minnesota Twins,8.5,8.5,-101,-119
+823884,2026-04-09,Cincinnati Reds,Miami Marlins,7.5,8.5,-101,-119
+824130,2026-04-09,Chicago White Sox,Kansas City Royals,9.0,9.0,-120,100
+822829,2026-04-10,Minnesota Twins,Toronto Blue Jays,9.5,9.0,-105,-115
+822997,2026-04-10,New York Yankees,Tampa Bay Rays,8.5,8.5,-108,-112
+823076,2026-04-10,Boston Red Sox,St. Louis Cardinals,7.5,7.0,-123,102
+823156,2026-04-10,Houston Astros,Seattle Mariners,7.5,8.0,-105,-115
+823318,2026-04-10,Colorado Rockies,San Diego Padres,8.0,8.0,-112,-108
+823482,2026-04-10,Arizona Diamondbacks,Philadelphia Phillies,8.5,8.0,-112,-108
+823643,2026-04-10,Athletics,New York Mets,8.5,8.0,-102,-118
+823808,2026-04-10,Washington Nationals,Milwaukee Brewers,8.0,8.5,-115,-105
+823968,2026-04-10,Texas Rangers,Los Angeles Dodgers,9.5,8.5,-105,-115
+824128,2026-04-10,Chicago White Sox,Kansas City Royals,8.5,7.5,-103,-117
+824297,2026-04-10,Miami Marlins,Detroit Tigers,9.0,8.5,-112,-108
+824534,2026-04-10,Los Angeles Angels,Cincinnati Reds,9.5,9.0,100,-120
+824695,2026-04-10,Pittsburgh Pirates,Chicago Cubs,6.5,6.5,-122,102
+824858,2026-04-10,San Francisco Giants,Baltimore Orioles,9.0,8.5,-103,-117
+824941,2026-04-10,Cleveland Guardians,Atlanta Braves,9.0,8.5,-112,-108
+822830,2026-04-11,Minnesota Twins,Toronto Blue Jays,8.0,8.0,-112,-108
+822996,2026-04-11,New York Yankees,Tampa Bay Rays,7.5,7.5,-118,-102
+823074,2026-04-11,Boston Red Sox,St. Louis Cardinals,8.0,7.5,-112,-108
+823155,2026-04-11,Houston Astros,Seattle Mariners,7.5,7.5,102,-122
+823316,2026-04-11,Colorado Rockies,San Diego Padres,8.5,8.5,-105,-115
+823480,2026-04-11,Arizona Diamondbacks,Philadelphia Phillies,9.0,9.0,100,-120
+823644,2026-04-11,Athletics,New York Mets,8.0,7.5,-118,-102
+823805,2026-04-11,Washington Nationals,Milwaukee Brewers,8.0,8.0,-105,-115
+823967,2026-04-11,Texas Rangers,Los Angeles Dodgers,9.0,8.0,-117,-103
+824129,2026-04-11,Chicago White Sox,Kansas City Royals,9.0,9.0,-108,-112
+824294,2026-04-11,Miami Marlins,Detroit Tigers,7.5,7.0,-123,103
+824535,2026-04-11,Los Angeles Angels,Cincinnati Reds,9.0,9.0,-115,-105
+824697,2026-04-11,Pittsburgh Pirates,Chicago Cubs,6.5,6.5,-112,-108
+824857,2026-04-11,San Francisco Giants,Baltimore Orioles,8.0,7.5,100,-120
+824939,2026-04-11,Cleveland Guardians,Atlanta Braves,8.5,8.0,-118,-102
+822828,2026-04-12,Minnesota Twins,Toronto Blue Jays,8.0,8.0,-108,-112
+822998,2026-04-12,New York Yankees,Tampa Bay Rays,7.5,7.5,-105,-115
+823075,2026-04-12,Boston Red Sox,St. Louis Cardinals,9.0,9.0,-115,-105
+823154,2026-04-12,Houston Astros,Seattle Mariners,7.5,8.0,-103,-117
+823317,2026-04-12,Colorado Rockies,San Diego Padres,8.0,7.5,-115,-105
+823479,2026-04-12,Arizona Diamondbacks,Philadelphia Phillies,8.5,8.5,-110,-110
+823642,2026-04-12,Athletics,New York Mets,8.0,7.0,-115,-105
+823804,2026-04-12,Washington Nationals,Milwaukee Brewers,7.5,7.5,-118,-102
+823966,2026-04-12,Texas Rangers,Los Angeles Dodgers,8.5,8.5,-110,-110
+824126,2026-04-12,Chicago White Sox,Kansas City Royals,9.0,9.0,102,-122
+824293,2026-04-12,Miami Marlins,Detroit Tigers,6.5,6.0,-118,-102
+824533,2026-04-12,Los Angeles Angels,Cincinnati Reds,8.0,8.5,-108,-112
+824696,2026-04-12,Pittsburgh Pirates,Chicago Cubs,12.0,12.5,-105,-115
+824859,2026-04-12,San Francisco Giants,Baltimore Orioles,8.5,8.5,-110,-110
+824938,2026-04-12,Cleveland Guardians,Atlanta Braves,7.5,7.0,-118,-102
+823073,2026-04-13,Cleveland Guardians,St. Louis Cardinals,8.0,8.0,-112,-108
+823153,2026-04-13,Houston Astros,Seattle Mariners,7.5,7.5,-115,-105
+823400,2026-04-13,Washington Nationals,Pittsburgh Pirates,7.0,7.5,-115,-105
+823481,2026-04-13,Chicago Cubs,Philadelphia Phillies,8.0,8.5,-112,-108
+823563,2026-04-13,Los Angeles Angels,New York Yankees,9.0,9.5,-108,-112
+823725,2026-04-13,Boston Red Sox,Minnesota Twins,7.5,8.0,-108,-112
+823964,2026-04-13,New York Mets,Los Angeles Dodgers,9.0,8.5,-122,102
+824856,2026-04-13,Arizona Diamondbacks,Baltimore Orioles,8.5,9.0,-108,-112
+824937,2026-04-13,Miami Marlins,Atlanta Braves,8.5,8.0,-118,-102
+825024,2026-04-13,Texas Rangers,Athletics,9.0,8.5,-108,-112
+823072,2026-04-14,Cleveland Guardians,St. Louis Cardinals,8.5,9.0,-108,-112
+823315,2026-04-14,Seattle Mariners,San Diego Padres,7.0,7.0,-122,102
+823398,2026-04-14,Washington Nationals,Pittsburgh Pirates,9.0,10.0,-102,-118
+823478,2026-04-14,Chicago Cubs,Philadelphia Phillies,8.5,10.0,-110,-110
+823562,2026-04-14,Los Angeles Angels,New York Yankees,9.0,9.5,-108,-112
+823723,2026-04-14,Boston Red Sox,Minnesota Twins,8.0,8.0,-115,-105
+823802,2026-04-14,Toronto Blue Jays,Milwaukee Brewers,7.0,7.5,102,-123
+823965,2026-04-14,New York Mets,Los Angeles Dodgers,8.0,7.5,-108,-112
+824210,2026-04-14,Colorado Rockies,Houston Astros,8.5,8.5,-123,102
+824292,2026-04-14,Kansas City Royals,Detroit Tigers,7.5,8.0,-105,-114
+824531,2026-04-14,San Francisco Giants,Cincinnati Reds,9.0,9.0,-108,-112
+824616,2026-04-14,Tampa Bay Rays,Chicago White Sox,8.0,8.0,-110,-110
+824853,2026-04-14,Arizona Diamondbacks,Baltimore Orioles,8.0,8.5,-112,-108
+824935,2026-04-14,Miami Marlins,Atlanta Braves,8.0,8.5,-118,-102
+825022,2026-04-14,Texas Rangers,Athletics,8.5,8.5,-112,-108
+823071,2026-04-15,Cleveland Guardians,St. Louis Cardinals,8.0,9.0,-112,-108
+823314,2026-04-15,Seattle Mariners,San Diego Padres,8.0,8.0,-102,-118
+823399,2026-04-15,Washington Nationals,Pittsburgh Pirates,9.0,9.5,100,-120
+823477,2026-04-15,Chicago Cubs,Philadelphia Phillies,8.0,9.0,-105,-115
+823561,2026-04-15,Los Angeles Angels,New York Yankees,9.0,11.0,-104,-116
+823722,2026-04-15,Boston Red Sox,Minnesota Twins,8.0,8.5,-105,-115
+823803,2026-04-15,Toronto Blue Jays,Milwaukee Brewers,7.5,7.5,-117,-103
+823963,2026-04-15,New York Mets,Los Angeles Dodgers,8.0,7.5,-105,-115
+824209,2026-04-15,Colorado Rockies,Houston Astros,8.5,8.5,-121,100
+824291,2026-04-15,Kansas City Royals,Detroit Tigers,8.0,8.5,-115,-105
+824532,2026-04-15,San Francisco Giants,Cincinnati Reds,8.5,9.0,-122,102
+824615,2026-04-15,Tampa Bay Rays,Chicago White Sox,8.0,8.5,-102,-118
+824855,2026-04-15,Arizona Diamondbacks,Baltimore Orioles,9.0,9.0,-118,-102
+824936,2026-04-15,Miami Marlins,Atlanta Braves,9.0,9.0,-105,-115
+825021,2026-04-15,Texas Rangers,Athletics,9.5,10.0,-104,-115
+823313,2026-04-16,Seattle Mariners,San Diego Padres,8.0,8.5,-102,-118
+823396,2026-04-16,Washington Nationals,Pittsburgh Pirates,9.0,8.5,-105,-115
+823560,2026-04-16,Los Angeles Angels,New York Yankees,9.5,10.0,-105,-115
+823801,2026-04-16,Toronto Blue Jays,Milwaukee Brewers,8.5,8.5,-122,102
+824208,2026-04-16,Colorado Rockies,Houston Astros,8.5,8.5,-115,-105
+824289,2026-04-16,Kansas City Royals,Detroit Tigers,8.0,8.5,-115,-105
+824453,2026-04-16,Baltimore Orioles,Cleveland Guardians,8.0,8.0,-102,-118
+824530,2026-04-16,San Francisco Giants,Cincinnati Reds,8.5,8.0,-115,-105
+824614,2026-04-16,Tampa Bay Rays,Chicago White Sox,9.0,8.5,-102,-118
+825023,2026-04-16,Texas Rangers,Athletics,9.5,8.0,-105,-115
+822752,2026-04-17,San Francisco Giants,Washington Nationals,8.0,8.5,-105,-115
+823152,2026-04-17,Texas Rangers,Seattle Mariners,6.5,6.5,-112,-108
+823397,2026-04-17,Tampa Bay Rays,Pittsburgh Pirates,8.0,8.5,-120,100
+823476,2026-04-17,Atlanta Braves,Philadelphia Phillies,9.5,9.5,-108,-112
+823559,2026-04-17,Kansas City Royals,New York Yankees,8.5,8.0,-102,-118
+823720,2026-04-17,Cincinnati Reds,Minnesota Twins,7.5,8.5,-110,-110
+823883,2026-04-17,Milwaukee Brewers,Miami Marlins,8.5,8.0,-118,-102
+824048,2026-04-17,San Diego Padres,Los Angeles Angels,8.5,8.5,-106,-113
+824207,2026-04-17,St. Louis Cardinals,Houston Astros,8.5,9.0,-108,-112
+824373,2026-04-17,Los Angeles Dodgers,Colorado Rockies,9.5,9.5,-108,-112
+824454,2026-04-17,Baltimore Orioles,Cleveland Guardians,8.0,8.0,-112,-108
+824693,2026-04-17,New York Mets,Chicago Cubs,10.5,10.0,-113,-107
+824778,2026-04-17,Detroit Tigers,Boston Red Sox,8.0,8.0,-108,-112
+825019,2026-04-17,Chicago White Sox,Athletics,9.0,9.0,-105,-115
+825101,2026-04-17,Toronto Blue Jays,Arizona Diamondbacks,9.0,8.5,-122,102
+822751,2026-04-18,San Francisco Giants,Washington Nationals,9.0,9.5,-105,-115
+823151,2026-04-18,Texas Rangers,Seattle Mariners,7.0,7.5,104,-125
+823394,2026-04-18,Tampa Bay Rays,Pittsburgh Pirates,7.0,7.5,-102,-118
+823474,2026-04-18,Atlanta Braves,Philadelphia Phillies,7.0,7.0,-115,-105
+823558,2026-04-18,Kansas City Royals,New York Yankees,8.5,8.0,-107,-113
+823721,2026-04-18,Cincinnati Reds,Minnesota Twins,8.0,8.0,-118,-102
+823882,2026-04-18,Milwaukee Brewers,Miami Marlins,7.5,7.5,-102,-118
+824049,2026-04-18,San Diego Padres,Los Angeles Angels,9.0,9.5,102,-123
+824206,2026-04-18,St. Louis Cardinals,Houston Astros,8.5,9.0,-105,-115
+824372,2026-04-18,Los Angeles Dodgers,Colorado Rockies,11.0,10.5,-115,-105
+824451,2026-04-18,Baltimore Orioles,Cleveland Guardians,8.0,7.5,103,-124
+824694,2026-04-18,New York Mets,Chicago Cubs,8.0,8.5,-102,-118
+824775,2026-04-18,Detroit Tigers,Boston Red Sox,7.5,6.5,-118,-102
+825020,2026-04-18,Chicago White Sox,Athletics,10.0,9.0,-120,100
+825098,2026-04-18,Toronto Blue Jays,Arizona Diamondbacks,9.5,9.0,-115,-105
+822750,2026-04-19,San Francisco Giants,Washington Nationals,8.5,8.0,-115,-105
+823150,2026-04-19,Texas Rangers,Seattle Mariners,7.0,7.5,102,-122
+823393,2026-04-19,Tampa Bay Rays,Pittsburgh Pirates,7.5,8.0,-102,-118
+823475,2026-04-19,Atlanta Braves,Philadelphia Phillies,8.0,8.0,-105,-115
+823556,2026-04-19,Kansas City Royals,New York Yankees,8.0,8.0,-108,-112
+823718,2026-04-19,Cincinnati Reds,Minnesota Twins,8.0,8.0,-112,-108
+823881,2026-04-19,Milwaukee Brewers,Miami Marlins,8.0,7.5,-112,-108
+824047,2026-04-19,San Diego Padres,Los Angeles Angels,9.0,9.0,-118,-102
+824205,2026-04-19,St. Louis Cardinals,Houston Astros,8.5,9.0,101,-121
+824371,2026-04-19,Los Angeles Dodgers,Colorado Rockies,11.0,12.0,-110,-110
+824452,2026-04-19,Baltimore Orioles,Cleveland Guardians,7.5,6.5,-122,102
+824691,2026-04-19,New York Mets,Chicago Cubs,8.5,8.0,-105,-115
+824777,2026-04-19,Detroit Tigers,Boston Red Sox,7.0,7.0,-115,-105
+825018,2026-04-19,Chicago White Sox,Athletics,9.0,9.5,-102,-118
+825100,2026-04-19,Toronto Blue Jays,Arizona Diamondbacks,8.0,8.0,-108,-112
+822749,2026-04-20,Atlanta Braves,Washington Nationals,8.0,8.0,-112,-108
+822994,2026-04-20,Cincinnati Reds,Tampa Bay Rays,8.0,8.0,-115,-105
+823149,2026-04-20,Athletics,Seattle Mariners,8.0,8.0,-112,-108
+823879,2026-04-20,St. Louis Cardinals,Miami Marlins,8.5,8.5,-112,-108
+824046,2026-04-20,Toronto Blue Jays,Los Angeles Angels,7.5,7.5,-112,-108
+824125,2026-04-20,Baltimore Orioles,Kansas City Royals,8.5,9.0,-108,-112
+824370,2026-04-20,Los Angeles Dodgers,Colorado Rockies,11.5,12.0,-108,-112
+824450,2026-04-20,Houston Astros,Cleveland Guardians,8.0,7.0,-126,104
+824692,2026-04-20,Philadelphia Phillies,Chicago Cubs,8.0,7.5,-115,-105
+824776,2026-04-20,Detroit Tigers,Boston Red Sox,8.0,8.5,-102,-118
+822747,2026-04-21,Atlanta Braves,Washington Nationals,8.5,8.5,-115,-105
+822914,2026-04-21,Pittsburgh Pirates,Texas Rangers,8.5,8.0,-110,-110
+822995,2026-04-21,Cincinnati Reds,Tampa Bay Rays,7.5,7.5,-113,-107
+823148,2026-04-21,Athletics,Seattle Mariners,8.0,8.0,-105,-115
+823236,2026-04-21,Los Angeles Dodgers,San Francisco Giants,7.0,7.5,-112,-108
+823640,2026-04-21,Minnesota Twins,New York Mets,7.5,7.5,100,-120
+823880,2026-04-21,St. Louis Cardinals,Miami Marlins,8.5,8.5,-120,100
+824045,2026-04-21,Toronto Blue Jays,Los Angeles Angels,9.0,9.0,-102,-118
+824127,2026-04-21,Baltimore Orioles,Kansas City Royals,9.0,9.0,-105,-115
+824290,2026-04-21,Milwaukee Brewers,Detroit Tigers,8.0,8.0,-118,-102
+824369,2026-04-21,San Diego Padres,Colorado Rockies,11.0,11.0,-112,-108
+824448,2026-04-21,Houston Astros,Cleveland Guardians,8.0,9.0,101,-121
+824690,2026-04-21,Philadelphia Phillies,Chicago Cubs,8.5,8.5,-115,-105
+824773,2026-04-21,New York Yankees,Boston Red Sox,8.5,8.5,-105,-115
+825099,2026-04-21,Chicago White Sox,Arizona Diamondbacks,9.0,9.0,-116,-104
+822748,2026-04-22,Atlanta Braves,Washington Nationals,9.0,9.0,-122,102
+822913,2026-04-22,Pittsburgh Pirates,Texas Rangers,8.5,7.5,-117,-103
+822993,2026-04-22,Cincinnati Reds,Tampa Bay Rays,8.0,8.5,-105,-115
+823147,2026-04-22,Athletics,Seattle Mariners,7.5,7.5,-117,-103
+823231,2026-04-22,Los Angeles Dodgers,San Francisco Giants,7.5,7.5,-118,-102
+823641,2026-04-22,Minnesota Twins,New York Mets,8.0,7.5,-112,-108
+823878,2026-04-22,St. Louis Cardinals,Miami Marlins,8.5,8.5,-102,-118
+824044,2026-04-22,Toronto Blue Jays,Los Angeles Angels,8.0,8.5,-102,-118
+824123,2026-04-22,Baltimore Orioles,Kansas City Royals,9.0,9.5,-110,-110
+824286,2026-04-22,Milwaukee Brewers,Detroit Tigers,8.0,8.0,-105,-115
+824367,2026-04-22,San Diego Padres,Colorado Rockies,11.5,12.0,-115,-105
+824449,2026-04-22,Houston Astros,Cleveland Guardians,8.0,8.0,-112,-108
+824688,2026-04-22,Philadelphia Phillies,Chicago Cubs,8.0,7.5,-112,-108
+824774,2026-04-22,New York Yankees,Boston Red Sox,8.0,7.5,-102,-118
+825097,2026-04-22,Chicago White Sox,Arizona Diamondbacks,9.5,9.0,-108,-112
+822745,2026-04-23,Atlanta Braves,Washington Nationals,9.0,9.0,-115,-105
+822912,2026-04-23,Pittsburgh Pirates,Texas Rangers,8.0,7.5,-112,-108
+823233,2026-04-23,Los Angeles Dodgers,San Francisco Giants,7.0,7.5,-102,-118
+823639,2026-04-23,Minnesota Twins,New York Mets,7.5,7.5,-115,-105
+824288,2026-04-23,Milwaukee Brewers,Detroit Tigers,7.0,7.0,-117,-103
+824368,2026-04-23,San Diego Padres,Colorado Rockies,12.5,10.5,-112,-108
+824689,2026-04-23,Philadelphia Phillies,Chicago Cubs,9.0,9.5,-105,-115
+824770,2026-04-23,New York Yankees,Boston Red Sox,8.5,7.5,-108,-112
+825096,2026-04-23,Chicago White Sox,Arizona Diamondbacks,9.0,8.5,-102,-118
+822827,2026-04-24,Cleveland Guardians,Toronto Blue Jays,8.0,8.0,-118,-102
+822909,2026-04-24,Athletics,Texas Rangers,8.5,8.0,-110,-110
+822992,2026-04-24,Minnesota Twins,Tampa Bay Rays,7.5,7.5,100,-120
+823069,2026-04-24,Seattle Mariners,St. Louis Cardinals,8.0,8.0,-112,-108
+823232,2026-04-24,Miami Marlins,San Francisco Giants,7.5,7.5,-115,-105
+823638,2026-04-24,Colorado Rockies,New York Mets,8.0,7.0,-124,103
+823800,2026-04-24,Pittsburgh Pirates,Milwaukee Brewers,7.0,7.0,-110,-110
+823962,2026-04-24,Chicago Cubs,Los Angeles Dodgers,9.5,9.0,-115,-105
+824124,2026-04-24,Los Angeles Angels,Kansas City Royals,9.0,8.5,-105,-115
+824204,2026-04-24,New York Yankees,Houston Astros,9.5,9.0,-115,-105
+824529,2026-04-24,Detroit Tigers,Cincinnati Reds,8.5,9.0,-118,-102
+824611,2026-04-24,Washington Nationals,Chicago White Sox,9.5,9.5,100,-121
+824854,2026-04-24,Boston Red Sox,Baltimore Orioles,8.5,8.5,-118,-102
+824932,2026-04-24,Philadelphia Phillies,Atlanta Braves,9.0,9.0,-110,-110
+822826,2026-04-25,Cleveland Guardians,Toronto Blue Jays,8.0,7.0,-118,-102
+822910,2026-04-25,Athletics,Texas Rangers,7.5,8.0,-110,-110
+822989,2026-04-25,Minnesota Twins,Tampa Bay Rays,8.0,8.5,-105,-115
+823070,2026-04-25,Seattle Mariners,St. Louis Cardinals,8.0,7.5,-108,-112
+823229,2026-04-25,Miami Marlins,San Francisco Giants,7.5,7.5,-110,-110
+823799,2026-04-25,Pittsburgh Pirates,Milwaukee Brewers,8.0,8.0,-110,-110
+823960,2026-04-25,Chicago Cubs,Los Angeles Dodgers,9.5,9.5,-102,-118
+824121,2026-04-25,Los Angeles Angels,Kansas City Royals,8.5,9.0,100,-120
+824203,2026-04-25,New York Yankees,Houston Astros,9.0,9.5,100,-120
+824527,2026-04-25,Detroit Tigers,Cincinnati Reds,9.0,9.5,-105,-115
+824613,2026-04-25,Washington Nationals,Chicago White Sox,9.0,8.0,-118,-102
+824851,2026-04-25,Boston Red Sox,Baltimore Orioles,8.0,7.0,-123,102
+824933,2026-04-25,Philadelphia Phillies,Atlanta Braves,8.5,8.5,-118,-102
+825093,2026-04-25,San Diego Padres,Arizona Diamondbacks,15.5,16.0,-110,-110
+822824,2026-04-26,Cleveland Guardians,Toronto Blue Jays,8.5,8.0,-118,-102
+822911,2026-04-26,Athletics,Texas Rangers,8.5,8.5,-115,-105
+822991,2026-04-26,Minnesota Twins,Tampa Bay Rays,8.5,8.5,-115,-105
+823068,2026-04-26,Seattle Mariners,St. Louis Cardinals,8.0,8.5,-115,-105
+823230,2026-04-26,Miami Marlins,San Francisco Giants,7.5,7.5,-105,-115
+823797,2026-04-26,Pittsburgh Pirates,Milwaukee Brewers,8.0,7.5,-108,-112
+823959,2026-04-26,Chicago Cubs,Los Angeles Dodgers,9.0,8.5,-121,100
+824122,2026-04-26,Los Angeles Angels,Kansas City Royals,8.5,8.5,-115,-105
+824202,2026-04-26,New York Yankees,Houston Astros,9.0,9.5,-110,-110
+824528,2026-04-26,Detroit Tigers,Cincinnati Reds,9.0,9.0,-110,-110
+824612,2026-04-26,Washington Nationals,Chicago White Sox,8.5,7.5,-105,-115
+824852,2026-04-26,Boston Red Sox,Baltimore Orioles,8.0,7.5,-105,-115
+824934,2026-04-26,Philadelphia Phillies,Atlanta Braves,8.5,8.0,-115,-105
+825094,2026-04-26,San Diego Padres,Arizona Diamondbacks,16.0,14.5,-112,-108
+822825,2026-04-27,Boston Red Sox,Toronto Blue Jays,7.5,7.0,-118,-102
+822906,2026-04-27,New York Yankees,Texas Rangers,8.0,8.0,-102,-118
+823311,2026-04-27,Chicago Cubs,San Diego Padres,7.5,7.5,-115,-105
+823395,2026-04-27,St. Louis Cardinals,Pittsburgh Pirates,8.0,8.0,-110,-110
+823719,2026-04-27,Seattle Mariners,Minnesota Twins,8.5,9.0,-112,-108
+823961,2026-04-27,Miami Marlins,Los Angeles Dodgers,8.0,8.5,-108,-112
+824446,2026-04-27,Tampa Bay Rays,Cleveland Guardians,7.5,8.0,-118,-102
+824609,2026-04-27,Los Angeles Angels,Chicago White Sox,9.5,9.0,-108,-112
+822823,2026-04-28,Boston Red Sox,Toronto Blue Jays,8.0,7.5,-118,-102
+822908,2026-04-28,New York Yankees,Texas Rangers,7.5,7.0,-125,104
+823310,2026-04-28,Chicago Cubs,San Diego Padres,7.5,8.5,-105,-115
+823390,2026-04-28,St. Louis Cardinals,Pittsburgh Pirates,8.0,8.5,-105,-115
+823473,2026-04-28,San Francisco Giants,Philadelphia Phillies,8.5,8.0,-112,-108
+823636,2026-04-28,Washington Nationals,New York Mets,8.0,8.0,-117,-103
+823716,2026-04-28,Seattle Mariners,Minnesota Twins,7.5,8.0,-102,-118
+823798,2026-04-28,Arizona Diamondbacks,Milwaukee Brewers,8.0,8.0,-112,-108
+823956,2026-04-28,Miami Marlins,Los Angeles Dodgers,8.5,7.5,-105,-115
+824447,2026-04-28,Tampa Bay Rays,Cleveland Guardians,8.0,7.5,-115,-105
+824526,2026-04-28,Colorado Rockies,Cincinnati Reds,9.0,8.5,-105,-115
+824610,2026-04-28,Los Angeles Angels,Chicago White Sox,7.5,7.5,-102,-118
+824849,2026-04-28,Houston Astros,Baltimore Orioles,9.0,9.0,-115,-105
+824931,2026-04-28,Detroit Tigers,Atlanta Braves,8.5,8.5,-120,100
+825017,2026-04-28,Kansas City Royals,Athletics,9.5,9.5,-102,-118
+822821,2026-04-29,Boston Red Sox,Toronto Blue Jays,8.0,8.5,-118,-102
+822907,2026-04-29,New York Yankees,Texas Rangers,8.5,8.5,-115,-105
+823312,2026-04-29,Chicago Cubs,San Diego Padres,9.0,9.0,101,-122
+823392,2026-04-29,St. Louis Cardinals,Pittsburgh Pirates,8.5,8.5,-110,-110
+823633,2026-04-29,Washington Nationals,New York Mets,7.5,7.5,100,-121
+823717,2026-04-29,Seattle Mariners,Minnesota Twins,8.0,8.0,-115,-105
+823796,2026-04-29,Arizona Diamondbacks,Milwaukee Brewers,8.5,8.5,-102,-118
+823958,2026-04-29,Miami Marlins,Los Angeles Dodgers,8.5,8.5,-112,-108
+824445,2026-04-29,Tampa Bay Rays,Cleveland Guardians,6.5,6.5,-108,-112
+824525,2026-04-29,Colorado Rockies,Cincinnati Reds,9.5,9.5,100,-121
+824608,2026-04-29,Los Angeles Angels,Chicago White Sox,8.5,9.0,101,-122
+824930,2026-04-29,Detroit Tigers,Atlanta Braves,8.0,8.0,-116,-104
+825015,2026-04-29,Kansas City Royals,Athletics,10.0,9.5,-108,-112
+823391,2026-04-30,St. Louis Cardinals,Pittsburgh Pirates,7.5,7.0,-110,-110
+823471,2026-04-30,San Francisco Giants,Philadelphia Phillies,7.0,8.5,-105,-115
+823472,2026-04-30,San Francisco Giants,Philadelphia Phillies,9.0,7.0,-112,-108
+823634,2026-04-30,Washington Nationals,New York Mets,8.0,8.0,-102,-118
+823714,2026-04-30,Toronto Blue Jays,Minnesota Twins,8.0,8.0,-102,-118
+823795,2026-04-30,Arizona Diamondbacks,Milwaukee Brewers,7.5,7.5,105,-126
+824524,2026-04-30,Colorado Rockies,Cincinnati Reds,9.5,9.0,-108,-112
+824929,2026-04-30,Detroit Tigers,Atlanta Braves,8.0,8.5,-122,101
+825016,2026-04-30,Kansas City Royals,Athletics,10.0,9.0,-122,101
+822744,2026-05-01,Milwaukee Brewers,Washington Nationals,8.0,8.0,-105,-115
+822990,2026-05-01,San Francisco Giants,Tampa Bay Rays,7.5,7.5,-110,-110
+823066,2026-05-01,Los Angeles Dodgers,St. Louis Cardinals,8.5,8.5,-102,-118
+823146,2026-05-01,Kansas City Royals,Seattle Mariners,7.0,7.0,-112,-108
+823309,2026-05-01,Chicago White Sox,San Diego Padres,8.0,8.0,-117,-103
+823389,2026-05-01,Cincinnati Reds,Pittsburgh Pirates,8.5,8.0,-118,-102
+823557,2026-05-01,Baltimore Orioles,New York Yankees,8.5,9.0,101,-122
+823713,2026-05-01,Toronto Blue Jays,Minnesota Twins,8.5,8.5,-118,-102
+823877,2026-05-01,Philadelphia Phillies,Miami Marlins,8.0,7.5,-118,-102
+824041,2026-05-01,New York Mets,Los Angeles Angels,9.0,9.0,-112,-108
+824287,2026-05-01,Texas Rangers,Detroit Tigers,8.5,8.0,-112,-108
+824366,2026-05-01,Atlanta Braves,Colorado Rockies,10.5,11.0,-102,-119
+824686,2026-05-01,Arizona Diamondbacks,Chicago Cubs,7.0,7.0,-110,-110
+824772,2026-05-01,Houston Astros,Boston Red Sox,9.0,9.0,-112,-108
+825012,2026-05-01,Cleveland Guardians,Athletics,9.5,9.5,-105,-115
+822746,2026-05-02,Milwaukee Brewers,Washington Nationals,8.5,7.5,-115,-105
+822988,2026-05-02,San Francisco Giants,Tampa Bay Rays,8.0,7.5,-108,-112
+823067,2026-05-02,Los Angeles Dodgers,St. Louis Cardinals,9.0,9.0,100,-120
+823144,2026-05-02,Kansas City Royals,Seattle Mariners,7.5,8.0,-105,-115
+823308,2026-05-02,Chicago White Sox,San Diego Padres,7.5,8.0,-107,-113
+823388,2026-05-02,Cincinnati Reds,Pittsburgh Pirates,8.0,8.0,-115,-105
+823554,2026-05-02,Baltimore Orioles,New York Yankees,8.5,8.5,-115,-105
+823715,2026-05-02,Toronto Blue Jays,Minnesota Twins,8.0,8.0,-105,-115
+823876,2026-05-02,Philadelphia Phillies,Miami Marlins,8.5,8.5,-120,100
+824042,2026-05-02,New York Mets,Los Angeles Angels,8.0,7.5,-118,-102
+824284,2026-05-02,Texas Rangers,Detroit Tigers,8.5,8.0,-115,-105
+824365,2026-05-02,Atlanta Braves,Colorado Rockies,9.5,9.5,-110,-110
+824685,2026-05-02,Arizona Diamondbacks,Chicago Cubs,7.0,7.0,-122,102
+824771,2026-05-02,Houston Astros,Boston Red Sox,9.0,9.0,-105,-115
+825014,2026-05-02,Cleveland Guardians,Athletics,10.0,10.5,-108,-112
+822742,2026-05-03,Milwaukee Brewers,Washington Nationals,8.5,8.5,-112,-108
+822987,2026-05-03,San Francisco Giants,Tampa Bay Rays,8.5,8.0,-112,-108
+823065,2026-05-03,Los Angeles Dodgers,St. Louis Cardinals,9.0,10.0,-102,-118
+823145,2026-05-03,Kansas City Royals,Seattle Mariners,8.0,7.5,-117,-103
+823307,2026-05-03,Chicago White Sox,San Diego Padres,8.0,8.0,-116,-104
+823387,2026-05-03,Cincinnati Reds,Pittsburgh Pirates,7.5,7.5,-108,-112
+823555,2026-05-03,Baltimore Orioles,New York Yankees,8.5,9.0,-102,-118
+823711,2026-05-03,Toronto Blue Jays,Minnesota Twins,8.0,8.0,-112,-108
+823875,2026-05-03,Philadelphia Phillies,Miami Marlins,8.0,8.0,-115,-105
+824043,2026-05-03,New York Mets,Los Angeles Angels,8.5,9.0,-105,-115
+824285,2026-05-03,Texas Rangers,Detroit Tigers,8.0,8.5,-102,-118
+824364,2026-05-03,Atlanta Braves,Colorado Rockies,10.5,10.0,-105,-115
+824687,2026-05-03,Arizona Diamondbacks,Chicago Cubs,12.0,12.0,-109,-111
+824769,2026-05-03,Houston Astros,Boston Red Sox,8.5,8.5,-120,100
+825013,2026-05-03,Cleveland Guardians,Athletics,9.0,9.0,-122,101
+822984,2026-05-04,Toronto Blue Jays,Tampa Bay Rays,8.0,8.0,-110,-110
+823064,2026-05-04,Milwaukee Brewers,St. Louis Cardinals,8.5,9.0,-108,-112
+823143,2026-05-04,Atlanta Braves,Seattle Mariners,7.5,8.0,-108,-112
+823228,2026-05-04,San Diego Padres,San Francisco Giants,8.0,8.0,-108,-112
+823552,2026-05-04,Baltimore Orioles,New York Yankees,8.5,8.5,-105,-115
+823874,2026-05-04,Philadelphia Phillies,Miami Marlins,8.5,8.5,-112,-108
+824039,2026-05-04,Chicago White Sox,Los Angeles Angels,7.5,7.5,-118,-102
+824120,2026-05-04,Cleveland Guardians,Kansas City Royals,8.5,9.0,-115,-105
+824201,2026-05-04,Los Angeles Dodgers,Houston Astros,9.0,9.0,-115,-105
+824283,2026-05-04,Boston Red Sox,Detroit Tigers,7.0,8.0,-118,-102
+824363,2026-05-04,New York Mets,Colorado Rockies,10.5,10.5,-118,-102
+824684,2026-05-04,Cincinnati Reds,Chicago Cubs,11.5,11.5,-108,-112
+822743,2026-05-05,Minnesota Twins,Washington Nationals,9.0,9.5,-112,-108
+822986,2026-05-05,Toronto Blue Jays,Tampa Bay Rays,7.0,7.0,102,-122
+823142,2026-05-05,Atlanta Braves,Seattle Mariners,7.5,8.0,-105,-115
+823227,2026-05-05,San Diego Padres,San Francisco Giants,7.5,7.5,-108,-112
+823469,2026-05-05,Athletics,Philadelphia Phillies,8.5,9.0,-120,100
+823553,2026-05-05,Texas Rangers,New York Yankees,8.5,9.0,-102,-118
+823873,2026-05-05,Baltimore Orioles,Miami Marlins,8.5,8.5,-110,-110
+824040,2026-05-05,Chicago White Sox,Los Angeles Angels,9.0,9.0,-110,-110
+824119,2026-05-05,Cleveland Guardians,Kansas City Royals,8.0,7.5,-105,-115
+824200,2026-05-05,Los Angeles Dodgers,Houston Astros,8.5,8.5,-105,-115
+824281,2026-05-05,Boston Red Sox,Detroit Tigers,8.0,8.5,-105,-115
+824682,2026-05-05,Cincinnati Reds,Chicago Cubs,8.5,8.0,-115,-105
+825092,2026-05-05,Pittsburgh Pirates,Arizona Diamondbacks,9.0,9.0,-110,-110
+822740,2026-05-06,Minnesota Twins,Washington Nationals,9.5,9.5,-105,-115
+822985,2026-05-06,Toronto Blue Jays,Tampa Bay Rays,7.5,7.5,-115,-105
+823063,2026-05-06,Milwaukee Brewers,St. Louis Cardinals,8.0,7.5,-115,-105
+823141,2026-05-06,Atlanta Braves,Seattle Mariners,7.5,8.0,-115,-105
+823226,2026-05-06,San Diego Padres,San Francisco Giants,8.5,8.5,-105,-115
+823470,2026-05-06,Athletics,Philadelphia Phillies,8.0,8.0,-118,-102
+823550,2026-05-06,Texas Rangers,New York Yankees,8.0,8.5,-112,-108
+823872,2026-05-06,Baltimore Orioles,Miami Marlins,8.5,8.5,-105,-115
+824036,2026-05-06,Chicago White Sox,Los Angeles Angels,9.0,9.0,-105,-115
+824118,2026-05-06,Cleveland Guardians,Kansas City Royals,8.0,7.5,-102,-118
+824198,2026-05-06,Los Angeles Dodgers,Houston Astros,8.5,8.5,-115,-105
+824282,2026-05-06,Boston Red Sox,Detroit Tigers,8.0,8.5,-108,-112
+824361,2026-05-06,New York Mets,Colorado Rockies,9.5,9.5,-105,-115
+824683,2026-05-06,Cincinnati Reds,Chicago Cubs,8.0,8.0,-117,-103
+825091,2026-05-06,Pittsburgh Pirates,Arizona Diamondbacks,8.0,7.5,-115,-105
+822741,2026-05-07,Minnesota Twins,Washington Nationals,9.0,9.5,101,-121
+823306,2026-05-07,St. Louis Cardinals,San Diego Padres,8.0,8.0,-110,-110
+823467,2026-05-07,Athletics,Philadelphia Phillies,9.0,9.0,-118,-102
+823551,2026-05-07,Texas Rangers,New York Yankees,8.5,8.5,-115,-105
+823870,2026-05-07,Baltimore Orioles,Miami Marlins,8.5,8.5,-105,-115
+824117,2026-05-07,Cleveland Guardians,Kansas City Royals,9.0,9.5,-112,-108
+824362,2026-05-07,New York Mets,Colorado Rockies,11.0,11.0,-105,-115
+824681,2026-05-07,Cincinnati Reds,Chicago Cubs,8.5,9.0,100,-120
+824767,2026-05-07,Tampa Bay Rays,Boston Red Sox,8.5,8.5,-108,-112
+825090,2026-05-07,Pittsburgh Pirates,Arizona Diamondbacks,8.5,8.5,-120,100
+822822,2026-05-08,Los Angeles Angels,Toronto Blue Jays,8.0,7.5,-108,-112
+822904,2026-05-08,Chicago Cubs,Texas Rangers,8.5,8.5,-102,-118
+823225,2026-05-08,Pittsburgh Pirates,San Francisco Giants,7.5,8.0,-103,-117
+823303,2026-05-08,St. Louis Cardinals,San Diego Padres,7.5,8.0,-105,-115
+823466,2026-05-08,Colorado Rockies,Philadelphia Phillies,8.0,7.5,102,-123
+823794,2026-05-08,New York Yankees,Milwaukee Brewers,7.0,7.5,-105,-115
+823871,2026-05-08,Washington Nationals,Miami Marlins,8.0,8.5,-103,-117
+823957,2026-05-08,Atlanta Braves,Los Angeles Dodgers,8.5,8.0,-104,-116
+824116,2026-05-08,Detroit Tigers,Kansas City Royals,8.5,8.5,-108,-112
+824443,2026-05-08,Minnesota Twins,Cleveland Guardians,8.0,7.5,-102,-118
+824522,2026-05-08,Houston Astros,Cincinnati Reds,9.5,9.0,-108,-112
+824607,2026-05-08,Seattle Mariners,Chicago White Sox,7.5,8.0,-105,-115
+824768,2026-05-08,Tampa Bay Rays,Boston Red Sox,8.5,8.5,-110,-110
+824846,2026-05-08,Athletics,Baltimore Orioles,9.5,9.5,-102,-118
+825088,2026-05-08,New York Mets,Arizona Diamondbacks,8.5,9.0,100,-120
+822820,2026-05-09,Los Angeles Angels,Toronto Blue Jays,7.5,8.5,-110,-110
+822905,2026-05-09,Chicago Cubs,Texas Rangers,8.5,8.0,-118,-102
+823224,2026-05-09,Pittsburgh Pirates,San Francisco Giants,7.0,7.5,102,-123
+823304,2026-05-09,St. Louis Cardinals,San Diego Padres,8.0,8.0,-107,-113
+823468,2026-05-09,Colorado Rockies,Philadelphia Phillies,8.5,8.5,-121,100
+823792,2026-05-09,New York Yankees,Milwaukee Brewers,7.5,7.5,-113,-107
+823869,2026-05-09,Washington Nationals,Miami Marlins,8.5,8.5,-122,102
+823955,2026-05-09,Atlanta Braves,Los Angeles Dodgers,9.5,8.5,-112,-108
+824115,2026-05-09,Detroit Tigers,Kansas City Royals,9.0,9.0,-115,-105
+824444,2026-05-09,Minnesota Twins,Cleveland Guardians,7.5,8.0,-105,-115
+824523,2026-05-09,Houston Astros,Cincinnati Reds,8.0,9.0,-102,-119
+824606,2026-05-09,Seattle Mariners,Chicago White Sox,9.0,9.5,-110,-110
+824847,2026-05-09,Athletics,Baltimore Orioles,9.0,9.5,-113,-107
+825089,2026-05-09,New York Mets,Arizona Diamondbacks,8.5,9.5,-112,-108
+822819,2026-05-10,Los Angeles Angels,Toronto Blue Jays,8.0,8.0,-112,-108
+822902,2026-05-10,Chicago Cubs,Texas Rangers,8.0,7.5,-115,-105
+823221,2026-05-10,Pittsburgh Pirates,San Francisco Giants,8.0,8.0,-118,-102
+823305,2026-05-10,St. Louis Cardinals,San Diego Padres,8.5,8.5,-105,-114
+823463,2026-05-10,Colorado Rockies,Philadelphia Phillies,8.5,8.5,-105,-115
+823793,2026-05-10,New York Yankees,Milwaukee Brewers,8.0,8.0,-115,-105
+823868,2026-05-10,Washington Nationals,Miami Marlins,8.5,8.5,-102,-118
+823954,2026-05-10,Atlanta Braves,Los Angeles Dodgers,8.5,9.5,100,-120
+824113,2026-05-10,Detroit Tigers,Kansas City Royals,8.0,8.5,-112,-108
+824440,2026-05-10,Minnesota Twins,Cleveland Guardians,7.5,7.0,-123,102
+824520,2026-05-10,Houston Astros,Cincinnati Reds,9.0,9.5,101,-121
+824605,2026-05-10,Seattle Mariners,Chicago White Sox,7.5,8.0,-110,-110
+824765,2026-05-10,Tampa Bay Rays,Boston Red Sox,8.0,8.5,-102,-118
+824845,2026-05-10,Athletics,Baltimore Orioles,9.5,10.5,-105,-115
+825085,2026-05-10,New York Mets,Arizona Diamondbacks,8.0,8.5,-118,-102
+822818,2026-05-11,Tampa Bay Rays,Toronto Blue Jays,7.5,7.0,-115,-105
+822901,2026-05-11,Arizona Diamondbacks,Texas Rangers,8.0,8.0,-108,-112
+823953,2026-05-11,San Francisco Giants,Los Angeles Dodgers,9.5,9.0,-112,-108
+824199,2026-05-11,Seattle Mariners,Houston Astros,8.5,8.5,-120,100
+824441,2026-05-11,Los Angeles Angels,Cleveland Guardians,8.0,7.5,-110,-110
+824844,2026-05-11,New York Yankees,Baltimore Orioles,9.0,9.0,-110,-110
+822817,2026-05-12,Tampa Bay Rays,Toronto Blue Jays,8.0,8.0,-110,-110
+822903,2026-05-12,Arizona Diamondbacks,Texas Rangers,8.0,8.0,-110,-110
+823385,2026-05-12,Colorado Rockies,Pittsburgh Pirates,7.5,7.5,-112,-108
+823632,2026-05-12,Detroit Tigers,New York Mets,7.5,7.5,-102,-118
+823712,2026-05-12,Miami Marlins,Minnesota Twins,9.0,9.0,-118,-102
+823790,2026-05-12,San Diego Padres,Milwaukee Brewers,8.5,9.0,101,-122
+823951,2026-05-12,San Francisco Giants,Los Angeles Dodgers,9.0,8.5,-105,-115
+824197,2026-05-12,Seattle Mariners,Houston Astros,8.5,9.0,101,-121
+824442,2026-05-12,Los Angeles Angels,Cleveland Guardians,8.5,8.5,-112,-108
+824521,2026-05-12,Washington Nationals,Cincinnati Reds,9.5,9.5,-115,-105
+824604,2026-05-12,Kansas City Royals,Chicago White Sox,9.0,9.0,-119,-101
+824764,2026-05-12,Philadelphia Phillies,Boston Red Sox,8.5,8.0,-115,-105
+824843,2026-05-12,New York Yankees,Baltimore Orioles,9.0,9.0,100,-120
+824927,2026-05-12,Chicago Cubs,Atlanta Braves,9.0,8.5,-115,-105
+825011,2026-05-12,St. Louis Cardinals,Athletics,10.5,10.0,-110,-110
+822815,2026-05-13,Tampa Bay Rays,Toronto Blue Jays,8.0,7.5,-116,-104
+822900,2026-05-13,Arizona Diamondbacks,Texas Rangers,8.5,8.0,-112,-108
+823386,2026-05-13,Colorado Rockies,Pittsburgh Pirates,8.0,8.5,-101,-119
+823631,2026-05-13,Detroit Tigers,New York Mets,8.0,8.0,-106,-114
+823710,2026-05-13,Miami Marlins,Minnesota Twins,9.0,8.5,-122,101
+823791,2026-05-13,San Diego Padres,Milwaukee Brewers,7.0,7.0,102,-123
+823952,2026-05-13,San Francisco Giants,Los Angeles Dodgers,8.0,7.5,-114,-106
+824195,2026-05-13,Seattle Mariners,Houston Astros,9.0,9.0,-121,100
+824438,2026-05-13,Los Angeles Angels,Cleveland Guardians,7.0,7.0,-102,-118
+824519,2026-05-13,Washington Nationals,Cincinnati Reds,9.5,9.5,-107,-112
+824603,2026-05-13,Kansas City Royals,Chicago White Sox,8.0,8.0,-110,-110
+824763,2026-05-13,Philadelphia Phillies,Boston Red Sox,9.0,9.0,-110,-109
+824841,2026-05-13,New York Yankees,Baltimore Orioles,9.0,9.0,-101,-119
+824928,2026-05-13,Chicago Cubs,Atlanta Braves,8.5,8.5,-115,-105
+825010,2026-05-13,St. Louis Cardinals,Athletics,10.0,10.0,-108,-112
+823383,2026-05-14,Colorado Rockies,Pittsburgh Pirates,8.0,7.5,-118,-102
+823630,2026-05-14,Detroit Tigers,New York Mets,7.5,7.0,-120,-101
+823709,2026-05-14,Miami Marlins,Minnesota Twins,9.0,9.0,-105,-114
+823789,2026-05-14,San Diego Padres,Milwaukee Brewers,8.0,7.5,-115,-105
+823950,2026-05-14,San Francisco Giants,Los Angeles Dodgers,8.5,7.5,-119,-101
+824196,2026-05-14,Seattle Mariners,Houston Astros,9.5,9.0,-110,-109
+824517,2026-05-14,Washington Nationals,Cincinnati Reds,8.0,7.5,-114,-106
+824602,2026-05-14,Kansas City Royals,Chicago White Sox,8.5,7.5,-114,-106
+824762,2026-05-14,Philadelphia Phillies,Boston Red Sox,8.0,7.0,-111,-108
+824926,2026-05-14,Chicago Cubs,Atlanta Braves,7.5,7.5,-107,-113
+825008,2026-05-14,St. Louis Cardinals,Athletics,10.0,10.0,-103,-117
+822739,2026-05-15,Baltimore Orioles,Washington Nationals,9.5,9.5,-112,-107
+822983,2026-05-15,Miami Marlins,Tampa Bay Rays,8.0,8.0,-106,-114
+823061,2026-05-15,Kansas City Royals,St. Louis Cardinals,8.5,8.5,-112,-107
+823140,2026-05-15,San Diego Padres,Seattle Mariners,7.5,7.0,-121,100
+823384,2026-05-15,Philadelphia Phillies,Pittsburgh Pirates,8.0,8.5,-103,-117
+823629,2026-05-15,New York Yankees,New York Mets,7.0,7.0,-102,-119
+823707,2026-05-15,Milwaukee Brewers,Minnesota Twins,8.5,9.0,101,-121
+824037,2026-05-15,Los Angeles Dodgers,Los Angeles Angels,8.5,9.5,-103,-117
+824194,2026-05-15,Texas Rangers,Houston Astros,8.5,8.5,-112,-107
+824280,2026-05-15,Toronto Blue Jays,Detroit Tigers,8.0,8.0,-105,-114
+824360,2026-05-15,Arizona Diamondbacks,Colorado Rockies,11.5,12.0,-105,-114
+824439,2026-05-15,Cincinnati Reds,Cleveland Guardians,7.5,7.5,-111,-108
+824601,2026-05-15,Chicago Cubs,Chicago White Sox,8.5,8.5,-105,-114
+824925,2026-05-15,Boston Red Sox,Atlanta Braves,8.5,7.5,-107,-112
+825009,2026-05-15,San Francisco Giants,Athletics,9.5,10.0,-105,-114
+822737,2026-05-16,Baltimore Orioles,Washington Nationals,9.5,10.0,-111,-109
+822981,2026-05-16,Miami Marlins,Tampa Bay Rays,7.5,8.0,-105,-114
+823060,2026-05-16,Kansas City Royals,St. Louis Cardinals,9.0,9.0,-112,-108
+823139,2026-05-16,San Diego Padres,Seattle Mariners,7.0,7.0,-117,-103
+823382,2026-05-16,Philadelphia Phillies,Pittsburgh Pirates,8.5,8.5,-108,-112
+823627,2026-05-16,New York Yankees,New York Mets,8.5,8.5,-108,-112
+823706,2026-05-16,Milwaukee Brewers,Minnesota Twins,8.5,8.5,-103,-117
+824038,2026-05-16,Los Angeles Dodgers,Los Angeles Angels,8.5,8.5,-109,-110
+824193,2026-05-16,Texas Rangers,Houston Astros,8.0,7.5,-117,-103
+824278,2026-05-16,Toronto Blue Jays,Detroit Tigers,8.5,8.0,-115,-104
+824359,2026-05-16,Arizona Diamondbacks,Colorado Rockies,11.5,11.5,-107,-113
+824435,2026-05-16,Cincinnati Reds,Cleveland Guardians,8.0,8.5,-108,-112
+824600,2026-05-16,Chicago Cubs,Chicago White Sox,8.0,8.5,-112,-108
+824924,2026-05-16,Boston Red Sox,Atlanta Braves,8.0,7.5,-117,-103
+825007,2026-05-16,San Francisco Giants,Athletics,9.5,9.5,-107,-112
+822738,2026-05-17,Baltimore Orioles,Washington Nationals,10.0,10.0,-117,-103
+822982,2026-05-17,Miami Marlins,Tampa Bay Rays,7.5,7.5,-101,-119
+823058,2026-05-17,Kansas City Royals,St. Louis Cardinals,9.5,9.5,100,-120
+823138,2026-05-17,San Diego Padres,Seattle Mariners,7.5,7.0,-124,103
+823381,2026-05-17,Philadelphia Phillies,Pittsburgh Pirates,7.0,7.5,101,-122
+823628,2026-05-17,New York Yankees,New York Mets,8.0,9.0,-102,-119
+823708,2026-05-17,Milwaukee Brewers,Minnesota Twins,8.0,8.0,-105,-114
+824034,2026-05-17,Los Angeles Dodgers,Los Angeles Angels,9.5,9.5,-102,-119
+824192,2026-05-17,Texas Rangers,Houston Astros,8.5,8.0,-107,-112
+824279,2026-05-17,Toronto Blue Jays,Detroit Tigers,8.0,7.5,-112,-108
+824358,2026-05-17,Arizona Diamondbacks,Colorado Rockies,11.0,10.5,-105,-115
+824436,2026-05-17,Cincinnati Reds,Cleveland Guardians,8.5,8.5,-117,-103
+824599,2026-05-17,Chicago Cubs,Chicago White Sox,8.5,9.0,-111,-108
+824923,2026-05-17,Boston Red Sox,Atlanta Braves,8.5,8.5,-113,-106
+825006,2026-05-17,San Francisco Giants,Athletics,10.0,9.5,-102,-119
+822734,2026-05-18,New York Mets,Washington Nationals,9.5,10.0,-114,-105
+822980,2026-05-18,Baltimore Orioles,Tampa Bay Rays,7.5,7.5,102,-123
+823137,2026-05-18,Chicago White Sox,Seattle Mariners,7.0,7.0,-118,-102
+823301,2026-05-18,Los Angeles Dodgers,San Diego Padres,7.5,7.0,-122,102
+823465,2026-05-18,Cincinnati Reds,Philadelphia Phillies,9.0,10.0,-112,-107
+823549,2026-05-18,Toronto Blue Jays,New York Yankees,8.5,9.0,-106,-114
+823705,2026-05-18,Houston Astros,Minnesota Twins,9.5,9.0,-115,-104
+823867,2026-05-18,Atlanta Braves,Miami Marlins,8.5,8.5,-105,-114
+824035,2026-05-18,Athletics,Los Angeles Angels,9.0,9.0,-109,-111
+824114,2026-05-18,Boston Red Sox,Kansas City Royals,9.0,9.0,-113,-106
+824277,2026-05-18,Cleveland Guardians,Detroit Tigers,8.0,8.0,-111,-109
+824357,2026-05-18,Texas Rangers,Colorado Rockies,10.0,9.0,-119,-102
+824680,2026-05-18,Milwaukee Brewers,Chicago Cubs,10.5,10.5,-107,-112
+825087,2026-05-18,San Francisco Giants,Arizona Diamondbacks,9.0,9.0,-117,-103
+822736,2026-05-19,New York Mets,Washington Nationals,9.0,8.5,-121,101
+822979,2026-05-19,Baltimore Orioles,Tampa Bay Rays,7.5,7.5,-112,-107
+823059,2026-05-19,Pittsburgh Pirates,St. Louis Cardinals,8.0,8.0,-111,-109
+823136,2026-05-19,Chicago White Sox,Seattle Mariners,7.5,8.0,-102,-119
+823302,2026-05-19,Los Angeles Dodgers,San Diego Padres,8.5,8.0,-109,-110
+823464,2026-05-19,Cincinnati Reds,Philadelphia Phillies,8.5,8.5,-109,-111
+823548,2026-05-19,Toronto Blue Jays,New York Yankees,8.5,8.5,-121,100
+823704,2026-05-19,Houston Astros,Minnesota Twins,8.5,8.5,-114,-106
+823865,2026-05-19,Atlanta Braves,Miami Marlins,8.0,8.0,-115,-105
+824033,2026-05-19,Athletics,Los Angeles Angels,9.0,9.0,-111,-108
+824112,2026-05-19,Boston Red Sox,Kansas City Royals,7.5,7.5,100,-120
+824276,2026-05-19,Cleveland Guardians,Detroit Tigers,8.0,8.0,-108,-112
+824356,2026-05-19,Texas Rangers,Colorado Rockies,10.5,10.0,-107,-112
+824677,2026-05-19,Milwaukee Brewers,Chicago Cubs,8.5,7.0,-125,104
+825086,2026-05-19,San Francisco Giants,Arizona Diamondbacks,8.5,8.5,-107,-112
+822735,2026-05-20,New York Mets,Washington Nationals,9.5,9.5,-105,-114
+822977,2026-05-20,Baltimore Orioles,Tampa Bay Rays,8.5,8.5,-105,-114
+823057,2026-05-20,Pittsburgh Pirates,St. Louis Cardinals,7.5,7.5,-109,-110
+823134,2026-05-20,Chicago White Sox,Seattle Mariners,7.5,7.5,100,-121
+823299,2026-05-20,Los Angeles Dodgers,San Diego Padres,7.0,7.5,-103,-117
+823462,2026-05-20,Cincinnati Reds,Philadelphia Phillies,9.5,9.5,-117,-103
+823547,2026-05-20,Toronto Blue Jays,New York Yankees,8.0,7.5,-119,-101
+823703,2026-05-20,Houston Astros,Minnesota Twins,8.0,7.5,-114,-105
+823866,2026-05-20,Atlanta Braves,Miami Marlins,7.5,7.0,-114,-105
+824032,2026-05-20,Athletics,Los Angeles Angels,9.5,9.5,-112,-108
+824111,2026-05-20,Boston Red Sox,Kansas City Royals,8.0,7.5,-108,-111
+824273,2026-05-20,Cleveland Guardians,Detroit Tigers,7.5,7.5,-101,-120
+824355,2026-05-20,Texas Rangers,Colorado Rockies,11.0,10.0,-110,-110
+824678,2026-05-20,Milwaukee Brewers,Chicago Cubs,6.5,6.5,-101,-120
+825084,2026-05-20,San Francisco Giants,Arizona Diamondbacks,9.0,8.5,-112,-107
+822733,2026-05-21,New York Mets,Washington Nationals,8.0,8.0,-102,-119
+823056,2026-05-21,Pittsburgh Pirates,St. Louis Cardinals,7.5,7.0,-112,-107
+823545,2026-05-21,Toronto Blue Jays,New York Yankees,8.5,8.5,-103,-117
+823864,2026-05-21,Atlanta Braves,Miami Marlins,7.5,7.5,-106,-114
+824031,2026-05-21,Athletics,Los Angeles Angels,8.0,8.5,-103,-117
+824274,2026-05-21,Cleveland Guardians,Detroit Tigers,7.5,7.5,102,-122
+825083,2026-05-21,Colorado Rockies,Arizona Diamondbacks,9.0,9.5,-103,-117
+822816,2026-05-22,Pittsburgh Pirates,Toronto Blue Jays,8.0,8.0,-108,-111
+823223,2026-05-22,Chicago White Sox,San Francisco Giants,7.0,7.5,100,-120
+823298,2026-05-22,Athletics,San Diego Padres,8.0,7.5,-115,-104
+823461,2026-05-22,Cleveland Guardians,Philadelphia Phillies,7.0,6.5,-118,-102
+823546,2026-05-22,Tampa Bay Rays,New York Yankees,8.0,7.5,-108,-112
+823788,2026-05-22,Los Angeles Dodgers,Milwaukee Brewers,8.0,8.0,-114,-105
+823863,2026-05-22,New York Mets,Miami Marlins,8.0,8.0,-106,-114
+824029,2026-05-22,Texas Rangers,Los Angeles Angels,8.0,7.5,-113,-106
+824110,2026-05-22,Seattle Mariners,Kansas City Royals,8.0,8.0,-114,-105
+824679,2026-05-22,Houston Astros,Chicago Cubs,7.0,7.0,101,-121
+824761,2026-05-22,Minnesota Twins,Boston Red Sox,8.0,7.0,-123,102
+824842,2026-05-22,Detroit Tigers,Baltimore Orioles,9.0,8.0,-112,-107
+824922,2026-05-22,Washington Nationals,Atlanta Braves,9.0,8.5,-109,-110
+825082,2026-05-22,Colorado Rockies,Arizona Diamondbacks,8.5,9.0,-119,-102
+822814,2026-05-23,Pittsburgh Pirates,Toronto Blue Jays,7.5,7.5,102,-122
+823222,2026-05-23,Chicago White Sox,San Francisco Giants,8.5,9.0,-102,-119
+823300,2026-05-23,Athletics,San Diego Padres,7.5,8.0,-105,-115
+823458,2026-05-23,Cleveland Guardians,Philadelphia Phillies,7.5,7.0,-102,-118
+823787,2026-05-23,Los Angeles Dodgers,Milwaukee Brewers,9.0,8.5,-115,-104
+823862,2026-05-23,New York Mets,Miami Marlins,7.5,8.0,-104,-116
+824030,2026-05-23,Texas Rangers,Los Angeles Angels,8.0,7.5,-105,-114
+824109,2026-05-23,Seattle Mariners,Kansas City Royals,8.5,8.0,-118,-102
+824516,2026-05-23,St. Louis Cardinals,Cincinnati Reds,9.5,10.0,-107,-113
+824518,2026-05-23,St. Louis Cardinals,Cincinnati Reds,9.5,10.0,-105,-115
+824674,2026-05-23,Houston Astros,Chicago Cubs,7.5,7.0,-112,-107
+824760,2026-05-23,Minnesota Twins,Boston Red Sox,8.5,7.5,-117,-103
+824920,2026-05-23,Washington Nationals,Atlanta Braves,9.0,8.5,-113,-107
+825080,2026-05-23,Colorado Rockies,Arizona Diamondbacks,9.5,9.5,-103,-117
+822813,2026-05-24,Pittsburgh Pirates,Toronto Blue Jays,7.5,7.5,-114,-106
+823220,2026-05-24,Chicago White Sox,San Francisco Giants,8.5,8.0,-108,-112
+823297,2026-05-24,Athletics,San Diego Padres,8.0,7.5,-104,-115
+823459,2026-05-24,Cleveland Guardians,Philadelphia Phillies,8.0,7.0,-120,100
+823544,2026-05-24,Tampa Bay Rays,New York Yankees,7.5,7.0,-114,-106
+823786,2026-05-24,Los Angeles Dodgers,Milwaukee Brewers,8.5,8.0,-112,-107
+823861,2026-05-24,New York Mets,Miami Marlins,8.5,7.5,-114,-105
+824028,2026-05-24,Texas Rangers,Los Angeles Angels,8.0,7.5,-119,-102
+824108,2026-05-24,Seattle Mariners,Kansas City Royals,8.5,8.5,-103,-117
+824676,2026-05-24,Houston Astros,Chicago Cubs,7.5,7.0,-106,-113
+824759,2026-05-24,Minnesota Twins,Boston Red Sox,8.0,7.0,-114,-105
+824839,2026-05-24,Detroit Tigers,Baltimore Orioles,8.0,8.0,-105,-114
+824840,2026-05-24,Detroit Tigers,Baltimore Orioles,8.5,8.0,-113,-107
+824921,2026-05-24,Washington Nationals,Atlanta Braves,8.5,8.0,-118,-102
+825081,2026-05-24,Colorado Rockies,Arizona Diamondbacks,9.5,9.0,100,-120
+822812,2026-05-25,Miami Marlins,Toronto Blue Jays,7.5,7.5,101,-122
+822899,2026-05-25,Houston Astros,Texas Rangers,9.0,8.0,-102,-119
+823219,2026-05-25,Arizona Diamondbacks,San Francisco Giants,7.5,8.0,-107,-113
+823296,2026-05-25,Philadelphia Phillies,San Diego Padres,7.5,7.0,-121,101
+823380,2026-05-25,Chicago Cubs,Pittsburgh Pirates,8.0,8.5,-103,-117
+823625,2026-05-25,Cincinnati Reds,New York Mets,7.5,7.5,-114,-105
+823784,2026-05-25,St. Louis Cardinals,Milwaukee Brewers,7.5,7.5,-102,-119
+823948,2026-05-25,Colorado Rockies,Los Angeles Dodgers,9.0,9.0,102,-123
+824107,2026-05-25,New York Yankees,Kansas City Royals,9.0,8.5,-122,101
+824437,2026-05-25,Washington Nationals,Cleveland Guardians,8.0,8.5,-105,-114
+824598,2026-05-25,Minnesota Twins,Chicago White Sox,8.5,8.0,-117,-103
+824838,2026-05-25,Tampa Bay Rays,Baltimore Orioles,7.5,7.5,-114,-105
+825005,2026-05-25,Seattle Mariners,Athletics,10.0,10.5,-115,-104
+822811,2026-05-26,Miami Marlins,Toronto Blue Jays,8.0,7.5,-113,-107
+822898,2026-05-26,Houston Astros,Texas Rangers,8.5,8.0,-109,-110
+823216,2026-05-26,Arizona Diamondbacks,San Francisco Giants,8.0,8.0,-108,-112
+823294,2026-05-26,Philadelphia Phillies,San Diego Padres,8.0,7.5,-102,-118
+823379,2026-05-26,Chicago Cubs,Pittsburgh Pirates,8.0,8.0,-118,-102
+823624,2026-05-26,Cincinnati Reds,New York Mets,7.0,7.5,-105,-115
+823785,2026-05-26,St. Louis Cardinals,Milwaukee Brewers,7.5,8.0,-107,-112
+823949,2026-05-26,Colorado Rockies,Los Angeles Dodgers,9.0,9.0,-111,-109
+824106,2026-05-26,New York Yankees,Kansas City Royals,8.5,8.5,-114,-105
+824275,2026-05-26,Los Angeles Angels,Detroit Tigers,8.5,9.0,-105,-114
+824434,2026-05-26,Washington Nationals,Cleveland Guardians,8.0,7.5,-104,-115
+824597,2026-05-26,Minnesota Twins,Chicago White Sox,8.0,7.5,-117,-103
+824758,2026-05-26,Atlanta Braves,Boston Red Sox,8.0,8.0,-112,-107
+824837,2026-05-26,Tampa Bay Rays,Baltimore Orioles,9.0,8.5,-114,-105
+825004,2026-05-26,Seattle Mariners,Athletics,9.0,9.5,-106,-114
+822809,2026-05-27,Miami Marlins,Toronto Blue Jays,7.5,7.5,-103,-117
+822897,2026-05-27,Houston Astros,Texas Rangers,8.0,7.0,-118,-102
+823217,2026-05-27,Arizona Diamondbacks,San Francisco Giants,7.5,7.5,-109,-111
+823295,2026-05-27,Philadelphia Phillies,San Diego Padres,7.5,7.0,-103,-117
+823376,2026-05-27,Chicago Cubs,Pittsburgh Pirates,8.5,8.5,-122,101
+823626,2026-05-27,Cincinnati Reds,New York Mets,8.5,8.5,-105,-114
+823783,2026-05-27,St. Louis Cardinals,Milwaukee Brewers,8.5,8.0,-114,-105
+823947,2026-05-27,Colorado Rockies,Los Angeles Dodgers,8.0,8.0,-110,-109
+824104,2026-05-27,New York Yankees,Kansas City Royals,8.5,8.5,-120,-101
+824270,2026-05-27,Los Angeles Angels,Detroit Tigers,7.5,7.5,-108,-111
+824432,2026-05-27,Washington Nationals,Cleveland Guardians,8.5,7.5,-118,-102
+824596,2026-05-27,Minnesota Twins,Chicago White Sox,9.0,8.0,-112,-107
+824756,2026-05-27,Atlanta Braves,Boston Red Sox,8.0,8.0,-119,-102
+824836,2026-05-27,Tampa Bay Rays,Baltimore Orioles,9.0,9.5,-104,-115
+825003,2026-05-27,Seattle Mariners,Athletics,9.5,9.0,-105,-114
+822896,2026-05-28,Houston Astros,Texas Rangers,8.0,7.0,-116,-104
+823378,2026-05-28,Chicago Cubs,Pittsburgh Pirates,7.5,7.5,-117,-103
+824272,2026-05-28,Los Angeles Angels,Detroit Tigers,9.5,8.5,-109,-110
+824595,2026-05-28,Minnesota Twins,Chicago White Sox,7.5,8.0,-105,-114
+824757,2026-05-28,Atlanta Braves,Boston Red Sox,7.0,6.5,-118,-102
+824834,2026-05-28,Toronto Blue Jays,Baltimore Orioles,8.5,8.5,-112,-107
+822732,2026-05-29,San Diego Padres,Washington Nationals,9.0,9.5,101,-122
+822894,2026-05-29,Kansas City Royals,Texas Rangers,8.0,7.5,-103,-117
+822978,2026-05-29,Los Angeles Angels,Tampa Bay Rays,8.0,8.0,-103,-117
+823055,2026-05-29,Chicago Cubs,St. Louis Cardinals,8.0,7.5,-118,-102
+823135,2026-05-29,Arizona Diamondbacks,Seattle Mariners,7.0,7.0,-107,-112
+823377,2026-05-29,Minnesota Twins,Pittsburgh Pirates,8.0,8.0,-114,-106
+823623,2026-05-29,Miami Marlins,New York Mets,7.0,7.5,-114,-105
+823946,2026-05-29,Philadelphia Phillies,Los Angeles Dodgers,8.0,8.0,-112,-107
+824191,2026-05-29,Milwaukee Brewers,Houston Astros,8.5,8.5,-110,-109
+824353,2026-05-29,San Francisco Giants,Colorado Rockies,10.5,10.5,-110,-110
+824433,2026-05-29,Boston Red Sox,Cleveland Guardians,8.0,8.0,-110,-109
+824515,2026-05-29,Atlanta Braves,Cincinnati Reds,9.5,9.5,-107,-112
+824594,2026-05-29,Detroit Tigers,Chicago White Sox,8.5,8.5,-122,101
+824835,2026-05-29,Toronto Blue Jays,Baltimore Orioles,8.5,9.5,-102,-118
+825002,2026-05-29,New York Yankees,Athletics,10.0,9.5,-106,-113
+822731,2026-05-30,San Diego Padres,Washington Nationals,7.5,7.5,-114,-106
+822893,2026-05-30,Kansas City Royals,Texas Rangers,8.0,8.0,-101,-119
+822975,2026-05-30,Los Angeles Angels,Tampa Bay Rays,7.5,7.0,-112,-108
+823054,2026-05-30,Chicago Cubs,St. Louis Cardinals,8.0,8.0,-105,-114
+823132,2026-05-30,Arizona Diamondbacks,Seattle Mariners,7.0,7.0,-102,-119
+823375,2026-05-30,Minnesota Twins,Pittsburgh Pirates,8.5,8.5,-106,-114
+823622,2026-05-30,Miami Marlins,New York Mets,7.5,7.0,-120,100
+823945,2026-05-30,Philadelphia Phillies,Los Angeles Dodgers,8.5,8.5,-114,-106
+824190,2026-05-30,Milwaukee Brewers,Houston Astros,9.0,9.0,100,-121
+824352,2026-05-30,San Francisco Giants,Colorado Rockies,11.0,11.0,-114,-106
+824431,2026-05-30,Boston Red Sox,Cleveland Guardians,7.0,6.5,100,-120
+824513,2026-05-30,Atlanta Braves,Cincinnati Reds,9.5,9.5,-108,-111
+824593,2026-05-30,Detroit Tigers,Chicago White Sox,8.0,7.5,-113,-107
+824833,2026-05-30,Toronto Blue Jays,Baltimore Orioles,8.5,7.5,-109,-110
+825000,2026-05-30,New York Yankees,Athletics,9.0,9.5,-112,-107
+822729,2026-05-31,San Diego Padres,Washington Nationals,9.0,9.5,-113,-106
+822895,2026-05-31,Kansas City Royals,Texas Rangers,7.5,7.5,-107,-112
+822976,2026-05-31,Los Angeles Angels,Tampa Bay Rays,8.0,8.0,-112,-107
+823053,2026-05-31,Chicago Cubs,St. Louis Cardinals,9.0,8.5,-115,-104
+823133,2026-05-31,Arizona Diamondbacks,Seattle Mariners,7.5,7.5,-101,-120
+823373,2026-05-31,Minnesota Twins,Pittsburgh Pirates,7.5,7.5,-105,-114
+823621,2026-05-31,Miami Marlins,New York Mets,7.5,7.5,-109,-111
+823944,2026-05-31,Philadelphia Phillies,Los Angeles Dodgers,9.0,9.0,-105,-114
+824187,2026-05-31,Milwaukee Brewers,Houston Astros,8.0,7.5,-109,-111
+824354,2026-05-31,San Francisco Giants,Colorado Rockies,11.0,11.0,-113,-107
+824430,2026-05-31,Boston Red Sox,Cleveland Guardians,7.5,7.0,-101,-120
+824512,2026-05-31,Atlanta Braves,Cincinnati Reds,8.5,8.5,-120,100
+824592,2026-05-31,Detroit Tigers,Chicago White Sox,8.0,8.0,-105,-114
+824832,2026-05-31,Toronto Blue Jays,Baltimore Orioles,8.0,8.0,-107,-112
+825001,2026-05-31,New York Yankees,Athletics,10.5,10.0,-105,-115
+822730,2026-06-01,Miami Marlins,Washington Nationals,8.0,8.0,-118,-102
+822974,2026-06-01,Detroit Tigers,Tampa Bay Rays,8.0,8.5,-103,-117
+823050,2026-06-01,Texas Rangers,St. Louis Cardinals,8.0,7.5,101,-122
+823131,2026-06-01,New York Mets,Seattle Mariners,7.0,7.0,-120,100
+823702,2026-06-01,Chicago White Sox,Minnesota Twins,8.0,8.0,-106,-114
+823781,2026-06-01,San Francisco Giants,Milwaukee Brewers,7.5,7.0,-126,104
+824027,2026-06-01,Colorado Rockies,Los Angeles Angels,8.5,8.0,-114,-105
+824510,2026-06-01,Kansas City Royals,Cincinnati Reds,9.0,9.5,-111,-109
+825078,2026-06-01,Los Angeles Dodgers,Arizona Diamondbacks,9.0,8.5,-119,-101
+822728,2026-06-02,Miami Marlins,Washington Nationals,9.0,9.0,-108,-112
+822971,2026-06-02,Detroit Tigers,Tampa Bay Rays,8.5,8.0,-119,-101
+823052,2026-06-02,Texas Rangers,St. Louis Cardinals,7.5,7.0,-107,-112
+823129,2026-06-02,New York Mets,Seattle Mariners,7.5,7.5,-112,-108
+823460,2026-06-02,San Diego Padres,Philadelphia Phillies,8.0,8.0,-115,-105
+823541,2026-06-02,Cleveland Guardians,New York Yankees,7.5,7.5,101,-122
+823700,2026-06-02,Chicago White Sox,Minnesota Twins,8.0,8.0,-105,-114
+823782,2026-06-02,San Francisco Giants,Milwaukee Brewers,7.5,7.0,-114,-105
+824026,2026-06-02,Colorado Rockies,Los Angeles Angels,9.0,8.5,-107,-112
+824189,2026-06-02,Pittsburgh Pirates,Houston Astros,9.0,9.0,-111,-108
+824511,2026-06-02,Kansas City Royals,Cincinnati Reds,9.0,9.0,-106,-114
+824675,2026-06-02,Athletics,Chicago Cubs,8.0,7.5,-103,-117
+824754,2026-06-02,Baltimore Orioles,Boston Red Sox,8.5,8.5,-115,-104
+824918,2026-06-02,Toronto Blue Jays,Atlanta Braves,7.5,7.5,-105,-114
+825079,2026-06-02,Los Angeles Dodgers,Arizona Diamondbacks,9.0,9.0,-115,-104
+822727,2026-06-03,Miami Marlins,Washington Nationals,8.5,8.0,-114,-105
+822973,2026-06-03,Detroit Tigers,Tampa Bay Rays,8.0,8.5,-102,-119
+823051,2026-06-03,Texas Rangers,St. Louis Cardinals,8.0,8.0,-102,-118
+823130,2026-06-03,New York Mets,Seattle Mariners,7.5,7.0,-124,103
+823456,2026-06-03,San Diego Padres,Philadelphia Phillies,7.0,8.0,-107,-113
+823540,2026-06-03,Cleveland Guardians,New York Yankees,7.5,7.5,101,-122
+823701,2026-06-03,Chicago White Sox,Minnesota Twins,8.5,9.0,-108,-111
+823780,2026-06-03,San Francisco Giants,Milwaukee Brewers,8.0,8.5,-102,-119
+824024,2026-06-03,Colorado Rockies,Los Angeles Angels,9.0,8.5,-118,-102
+824188,2026-06-03,Pittsburgh Pirates,Houston Astros,7.5,8.0,-103,-117
+824509,2026-06-03,Kansas City Royals,Cincinnati Reds,9.0,8.0,-112,-108
+824671,2026-06-03,Athletics,Chicago Cubs,9.0,8.5,-114,-105
+824755,2026-06-03,Baltimore Orioles,Boston Red Sox,8.0,8.5,-120,100
+824917,2026-06-03,Toronto Blue Jays,Atlanta Braves,9.0,8.0,-115,-104
+825077,2026-06-03,Los Angeles Dodgers,Arizona Diamondbacks,9.0,8.5,-102,-119
+823457,2026-06-04,San Diego Padres,Philadelphia Phillies,8.0,8.5,-111,-109
+823542,2026-06-04,Cleveland Guardians,New York Yankees,8.5,9.0,-105,-114
+823698,2026-06-04,Kansas City Royals,Minnesota Twins,9.0,9.0,100,-120
+823779,2026-06-04,San Francisco Giants,Milwaukee Brewers,9.5,9.0,-120,100
+824185,2026-06-04,Pittsburgh Pirates,Houston Astros,8.5,8.5,-112,-107
+824672,2026-06-04,Athletics,Chicago Cubs,9.5,10.0,-116,-104
+824753,2026-06-04,Baltimore Orioles,Boston Red Sox,10.0,10.5,-110,-110
+824919,2026-06-04,Toronto Blue Jays,Atlanta Braves,7.0,7.5,-105,-115
+825076,2026-06-04,Los Angeles Dodgers,Arizona Diamondbacks,9.5,9.0,-107,-113
+822810,2026-06-05,Baltimore Orioles,Toronto Blue Jays,8.0,8.5,-113,-107
+822892,2026-06-05,Cleveland Guardians,Texas Rangers,7.5,7.5,-109,-110
+823049,2026-06-05,Cincinnati Reds,St. Louis Cardinals,9.0,9.0,-121,100
+823293,2026-06-05,New York Mets,San Diego Padres,7.0,7.0,-120,100
+823455,2026-06-05,Chicago White Sox,Philadelphia Phillies,8.5,8.5,-110,-110
+823538,2026-06-05,Boston Red Sox,New York Yankees,8.0,8.0,-113,-106
+823699,2026-06-05,Kansas City Royals,Minnesota Twins,8.5,8.5,-111,-109
+823860,2026-06-05,Tampa Bay Rays,Miami Marlins,7.5,8.0,-102,-118
+823943,2026-06-05,Los Angeles Angels,Los Angeles Dodgers,8.5,8.5,-114,-105
+824186,2026-06-05,Athletics,Houston Astros,9.0,9.0,-102,-118
+824271,2026-06-05,Seattle Mariners,Detroit Tigers,8.0,7.5,-114,-106
+824350,2026-06-05,Milwaukee Brewers,Colorado Rockies,11.5,12.0,-111,-109
+824673,2026-06-05,San Francisco Giants,Chicago Cubs,11.0,10.5,-120,100
+824914,2026-06-05,Pittsburgh Pirates,Atlanta Braves,8.5,8.5,-102,-118
+825073,2026-06-05,Washington Nationals,Arizona Diamondbacks,9.0,9.0,-102,-118
+822808,2026-06-06,Baltimore Orioles,Toronto Blue Jays,8.0,8.5,-110,-110
+822891,2026-06-06,Cleveland Guardians,Texas Rangers,8.0,7.5,-112,-107
+823048,2026-06-06,Cincinnati Reds,St. Louis Cardinals,9.5,9.0,-114,-105
+823292,2026-06-06,New York Mets,San Diego Padres,8.0,7.5,-107,-112
+823454,2026-06-06,Chicago White Sox,Philadelphia Phillies,10.0,10.0,-111,-109
+823697,2026-06-06,Kansas City Royals,Minnesota Twins,8.0,8.5,-109,-111
+823859,2026-06-06,Tampa Bay Rays,Miami Marlins,8.0,7.5,-112,-107
+823942,2026-06-06,Los Angeles Angels,Los Angeles Dodgers,8.5,8.5,-117,-103
+824184,2026-06-06,Athletics,Houston Astros,9.0,9.5,-107,-113
+824269,2026-06-06,Seattle Mariners,Detroit Tigers,8.5,9.0,-103,-117
+824351,2026-06-06,Milwaukee Brewers,Colorado Rockies,10.5,11.0,-105,-114
+824669,2026-06-06,San Francisco Giants,Chicago Cubs,8.5,7.5,-108,-111
+824915,2026-06-06,Pittsburgh Pirates,Atlanta Braves,8.5,8.0,-106,-114
+825075,2026-06-06,Washington Nationals,Arizona Diamondbacks,9.0,9.0,-102,-119
+822807,2026-06-07,Baltimore Orioles,Toronto Blue Jays,8.0,8.0,-118,-102
+822890,2026-06-07,Cleveland Guardians,Texas Rangers,7.5,7.0,-114,-105
+823047,2026-06-07,Cincinnati Reds,St. Louis Cardinals,8.5,9.5,100,-120
+823291,2026-06-07,New York Mets,San Diego Padres,7.5,7.5,-112,-107
+823453,2026-06-07,Chicago White Sox,Philadelphia Phillies,9.5,9.0,-114,-106
+823537,2026-06-07,Boston Red Sox,New York Yankees,8.0,8.0,-103,-117
+823696,2026-06-07,Kansas City Royals,Minnesota Twins,9.0,8.5,-114,-105
+823857,2026-06-07,Tampa Bay Rays,Miami Marlins,8.0,7.5,-117,-103
+823941,2026-06-07,Los Angeles Angels,Los Angeles Dodgers,8.5,8.5,-103,-117
+824183,2026-06-07,Athletics,Houston Astros,9.0,9.0,-114,-105
+824268,2026-06-07,Seattle Mariners,Detroit Tigers,8.5,8.5,-122,102
+824349,2026-06-07,Milwaukee Brewers,Colorado Rockies,12.5,11.5,-114,-105
+824670,2026-06-07,San Francisco Giants,Chicago Cubs,8.0,8.5,-102,-118
+824916,2026-06-07,Pittsburgh Pirates,Atlanta Braves,8.5,8.5,-112,-108
+825074,2026-06-07,Washington Nationals,Arizona Diamondbacks,8.5,8.0,-118,-102
+822806,2026-06-08,Philadelphia Phillies,Toronto Blue Jays,7.5,7.0,-125,104
+822972,2026-06-08,Boston Red Sox,Tampa Bay Rays,7.5,8.0,-106,-114
+823218,2026-06-08,Washington Nationals,San Francisco Giants,8.0,8.0,-114,-105
+823289,2026-06-08,Cincinnati Reds,San Diego Padres,8.0,7.5,-113,-106
+824025,2026-06-08,Houston Astros,Los Angeles Angels,9.0,9.5,100,-120
+824427,2026-06-08,New York Yankees,Cleveland Guardians,7.5,7.5,-118,-102
+824829,2026-06-08,Seattle Mariners,Baltimore Orioles,8.5,9.5,-102,-118
+824998,2026-06-08,Milwaukee Brewers,Athletics,10.5,11.0,-108,-112
+822805,2026-06-09,Philadelphia Phillies,Toronto Blue Jays,7.5,7.0,-114,-105
+822969,2026-06-09,Boston Red Sox,Tampa Bay Rays,7.5,7.5,-102,-118
+823214,2026-06-09,Washington Nationals,San Francisco Giants,8.0,8.5,-121,100
+823290,2026-06-09,Cincinnati Reds,San Diego Padres,7.5,7.0,-124,103
+823374,2026-06-09,Los Angeles Dodgers,Pittsburgh Pirates,7.5,8.5,-108,-111
+823620,2026-06-09,St. Louis Cardinals,New York Mets,7.5,8.0,-102,-118
+823858,2026-06-09,Arizona Diamondbacks,Miami Marlins,7.5,8.0,-102,-118
+824023,2026-06-09,Houston Astros,Los Angeles Angels,8.5,8.5,-121,100
+824105,2026-06-09,Texas Rangers,Kansas City Royals,9.0,9.5,-114,-105
+824267,2026-06-09,Minnesota Twins,Detroit Tigers,8.0,8.5,-122,101
+824347,2026-06-09,Chicago Cubs,Colorado Rockies,11.5,12.5,-114,-106
+824429,2026-06-09,New York Yankees,Cleveland Guardians,7.5,8.5,-120,-101
+824591,2026-06-09,Atlanta Braves,Chicago White Sox,9.0,9.0,-120,-101
+824830,2026-06-09,Seattle Mariners,Baltimore Orioles,8.5,8.5,-118,-102
+824999,2026-06-09,Milwaukee Brewers,Athletics,11.5,13.5,-109,-111
+822804,2026-06-10,Philadelphia Phillies,Toronto Blue Jays,8.5,9.0,-112,-107
+822970,2026-06-10,Boston Red Sox,Tampa Bay Rays,7.5,7.5,102,-123
+823215,2026-06-10,Washington Nationals,San Francisco Giants,8.5,8.5,-108,-112
+823287,2026-06-10,Cincinnati Reds,San Diego Padres,8.0,8.5,-108,-112
+823372,2026-06-10,Los Angeles Dodgers,Pittsburgh Pirates,7.5,8.5,-112,-107
+823618,2026-06-10,St. Louis Cardinals,New York Mets,8.5,8.5,-110,-110
+823856,2026-06-10,Arizona Diamondbacks,Miami Marlins,8.0,8.5,-111,-108
+824022,2026-06-10,Houston Astros,Los Angeles Angels,8.5,9.0,102,-122
+824103,2026-06-10,Texas Rangers,Kansas City Royals,10.0,10.0,-112,-108
+824266,2026-06-10,Minnesota Twins,Detroit Tigers,9.0,9.5,-109,-110
+824348,2026-06-10,Chicago Cubs,Colorado Rockies,12.0,12.0,-108,-112
+824428,2026-06-10,New York Yankees,Cleveland Guardians,7.5,7.5,-117,-103
+824590,2026-06-10,Atlanta Braves,Chicago White Sox,7.5,7.0,-124,103
+824831,2026-06-10,Seattle Mariners,Baltimore Orioles,9.0,9.0,-110,-110
+824996,2026-06-10,Milwaukee Brewers,Athletics,14.5,15.0,-105,-114
+823371,2026-06-11,Los Angeles Dodgers,Pittsburgh Pirates,8.5,9.5,-115,-104
+823619,2026-06-11,St. Louis Cardinals,New York Mets,9.0,9.0,-103,-117
+823855,2026-06-11,Arizona Diamondbacks,Miami Marlins,8.0,8.5,-103,-117
+824101,2026-06-11,Texas Rangers,Kansas City Royals,9.5,10.5,-106,-114
+824265,2026-06-11,Minnesota Twins,Detroit Tigers,9.0,9.5,-114,-105
+824346,2026-06-11,Chicago Cubs,Colorado Rockies,11.5,11.0,-114,-106
+824827,2026-06-11,Seattle Mariners,Baltimore Orioles,9.0,8.5,-119,-101
+822726,2026-06-12,Seattle Mariners,Washington Nationals,9.0,9.5,-105,-115
+822803,2026-06-12,New York Yankees,Toronto Blue Jays,8.0,8.0,-108,-111
+823211,2026-06-12,Chicago Cubs,San Francisco Giants,8.0,8.5,-107,-112
+823370,2026-06-12,Miami Marlins,Pittsburgh Pirates,8.0,8.5,-121,100
+823617,2026-06-12,Atlanta Braves,New York Mets,7.5,8.0,-112,-108
+823695,2026-06-12,St. Louis Cardinals,Minnesota Twins,8.5,9.0,-114,-105
+823778,2026-06-12,Philadelphia Phillies,Milwaukee Brewers,8.0,7.5,-119,-102
+824020,2026-06-12,Tampa Bay Rays,Los Angeles Angels,8.5,9.0,-109,-111
+824102,2026-06-12,Houston Astros,Kansas City Royals,9.0,9.5,-113,-106
+824425,2026-06-12,Detroit Tigers,Cleveland Guardians,8.0,8.5,-114,-105
+824507,2026-06-12,Arizona Diamondbacks,Cincinnati Reds,9.5,10.0,-105,-114
+824588,2026-06-12,Los Angeles Dodgers,Chicago White Sox,9.0,9.0,-101,-120
+824752,2026-06-12,Texas Rangers,Boston Red Sox,8.0,8.5,-108,-112
+824826,2026-06-12,San Diego Padres,Baltimore Orioles,8.5,9.5,-112,-107
+824997,2026-06-12,Colorado Rockies,Athletics,13.5,13.5,-114,-105
+822725,2026-06-13,Seattle Mariners,Washington Nationals,9.0,9.0,-111,-109
+822802,2026-06-13,New York Yankees,Toronto Blue Jays,7.5,7.5,-112,-107
+823213,2026-06-13,Chicago Cubs,San Francisco Giants,7.5,8.0,-109,-110
+823369,2026-06-13,Miami Marlins,Pittsburgh Pirates,9.0,9.5,-102,-119
+823616,2026-06-13,Atlanta Braves,New York Mets,8.5,8.5,-110,-109
+823694,2026-06-13,St. Louis Cardinals,Minnesota Twins,9.0,9.5,100,-120
+823776,2026-06-13,Philadelphia Phillies,Milwaukee Brewers,8.0,8.5,-105,-115
+824019,2026-06-13,Tampa Bay Rays,Los Angeles Angels,8.0,8.5,-107,-112
+824100,2026-06-13,Houston Astros,Kansas City Royals,9.0,9.5,-101,-120
+824426,2026-06-13,Detroit Tigers,Cleveland Guardians,8.0,7.5,-114,-106
+824508,2026-06-13,Arizona Diamondbacks,Cincinnati Reds,9.0,9.5,-111,-109
+824587,2026-06-13,Los Angeles Dodgers,Chicago White Sox,8.0,8.5,-114,-105
+824749,2026-06-13,Texas Rangers,Boston Red Sox,8.0,7.5,-118,-102
+824828,2026-06-13,San Diego Padres,Baltimore Orioles,10.0,10.5,-102,-118
+824995,2026-06-13,Colorado Rockies,Athletics,13.5,14.5,-112,-108
+822722,2026-06-14,Seattle Mariners,Washington Nationals,9.5,10.5,-105,-114
+822801,2026-06-14,New York Yankees,Toronto Blue Jays,8.5,8.5,-105,-114
+823212,2026-06-14,Chicago Cubs,San Francisco Giants,8.0,8.0,-119,-102
+823368,2026-06-14,Miami Marlins,Pittsburgh Pirates,7.5,7.0,-120,-101
+823615,2026-06-14,Atlanta Braves,New York Mets,8.5,8.5,-112,-107
+823693,2026-06-14,St. Louis Cardinals,Minnesota Twins,8.5,9.5,-103,-117
+823777,2026-06-14,Philadelphia Phillies,Milwaukee Brewers,7.0,6.5,-122,102
+824021,2026-06-14,Tampa Bay Rays,Los Angeles Angels,9.0,9.0,-114,-105
+824099,2026-06-14,Houston Astros,Kansas City Royals,8.5,8.5,-119,-102
+824506,2026-06-14,Arizona Diamondbacks,Cincinnati Reds,9.5,10.0,-111,-109
+824586,2026-06-14,Los Angeles Dodgers,Chicago White Sox,10.5,9.5,101,-122
+824751,2026-06-14,Texas Rangers,Boston Red Sox,9.0,9.5,-101,-119
+824823,2026-06-14,San Diego Padres,Baltimore Orioles,9.5,10.5,-104,-116
+824994,2026-06-14,Colorado Rockies,Athletics,14.0,14.0,-108,-112
+822724,2026-06-15,Kansas City Royals,Washington Nationals,9.0,9.5,-111,-109
+822887,2026-06-15,Minnesota Twins,Texas Rangers,8.0,8.5,-108,-111
+823046,2026-06-15,San Diego Padres,St. Louis Cardinals,8.5,8.5,-109,-111
+823452,2026-06-15,Miami Marlins,Philadelphia Phillies,7.5,8.0,-108,-111
+823938,2026-06-15,Tampa Bay Rays,Los Angeles Dodgers,8.5,9.5,-104,-115
+824181,2026-06-15,Detroit Tigers,Houston Astros,8.5,9.0,-110,-109
+824505,2026-06-15,New York Mets,Cincinnati Reds,8.5,9.0,101,-121
+824666,2026-06-15,Colorado Rockies,Chicago Cubs,9.0,9.5,-105,-115
+824993,2026-06-15,Pittsburgh Pirates,Athletics,10.5,10.0,-115,-104
+825071,2026-06-15,Los Angeles Angels,Arizona Diamondbacks,8.5,9.0,-109,-111
+822723,2026-06-16,Kansas City Royals,Washington Nationals,8.5,8.5,-120,-101
+822888,2026-06-16,Minnesota Twins,Texas Rangers,8.5,8.5,-103,-117
+823045,2026-06-16,San Diego Padres,St. Louis Cardinals,8.0,8.0,-112,-108
+823128,2026-06-16,Baltimore Orioles,Seattle Mariners,7.5,7.5,-112,-108
+823451,2026-06-16,Miami Marlins,Philadelphia Phillies,8.0,8.5,-106,-114
+823535,2026-06-16,Chicago White Sox,New York Yankees,7.5,8.0,-106,-113
+823775,2026-06-16,Cleveland Guardians,Milwaukee Brewers,8.5,8.0,-115,-104
+823939,2026-06-16,Tampa Bay Rays,Los Angeles Dodgers,8.0,8.0,-112,-107
+824182,2026-06-16,Detroit Tigers,Houston Astros,7.5,8.5,-106,-114
+824504,2026-06-16,New York Mets,Cincinnati Reds,9.0,10.0,-108,-111
+824667,2026-06-16,Colorado Rockies,Chicago Cubs,9.0,10.0,-112,-107
+824750,2026-06-16,Toronto Blue Jays,Boston Red Sox,7.5,7.5,-105,-114
+824991,2026-06-16,Pittsburgh Pirates,Athletics,10.5,11.0,-106,-113
+825070,2026-06-16,Los Angeles Angels,Arizona Diamondbacks,8.5,8.5,-114,-106
+822721,2026-06-17,Kansas City Royals,Washington Nationals,9.5,10.5,-110,-109
+823044,2026-06-17,San Diego Padres,St. Louis Cardinals,10.5,10.0,-118,-102
+823127,2026-06-17,Baltimore Orioles,Seattle Mariners,7.5,7.5,-108,-112
+823450,2026-06-17,Miami Marlins,Philadelphia Phillies,9.0,9.5,101,-122
+823536,2026-06-17,Chicago White Sox,New York Yankees,8.5,8.5,-106,-114
+823774,2026-06-17,Cleveland Guardians,Milwaukee Brewers,7.5,7.5,-110,-109
+823940,2026-06-17,Tampa Bay Rays,Los Angeles Dodgers,7.5,7.0,-120,100
+824178,2026-06-17,Detroit Tigers,Houston Astros,8.0,8.5,-106,-113
+824503,2026-06-17,New York Mets,Cincinnati Reds,9.0,9.0,-102,-118
+824668,2026-06-17,Colorado Rockies,Chicago Cubs,10.0,10.0,-112,-108
+824746,2026-06-17,Toronto Blue Jays,Boston Red Sox,9.5,10.0,-113,-106
+824913,2026-06-17,San Francisco Giants,Atlanta Braves,9.0,9.0,-118,-102
+824992,2026-06-17,Pittsburgh Pirates,Athletics,10.0,10.5,-105,-115
+825072,2026-06-17,Los Angeles Angels,Arizona Diamondbacks,9.0,9.0,-112,-107
+822889,2026-06-18,Minnesota Twins,Texas Rangers,7.5,7.5,-113,-106
+823125,2026-06-18,Baltimore Orioles,Seattle Mariners,8.0,7.5,-119,-101
+823448,2026-06-18,New York Mets,Philadelphia Phillies,9.5,10.0,-108,-112
+823533,2026-06-18,Chicago White Sox,New York Yankees,9.5,9.5,-117,-103
+823772,2026-06-18,Cleveland Guardians,Milwaukee Brewers,7.5,7.5,-102,-118
+824098,2026-06-18,St. Louis Cardinals,Kansas City Royals,8.5,9.0,-101,-119
+824748,2026-06-18,Toronto Blue Jays,Boston Red Sox,8.5,9.5,-110,-110
+824989,2026-06-18,Los Angeles Angels,Athletics,9.5,10.0,-119,-102
+822886,2026-06-19,San Diego Padres,Texas Rangers,7.0,7.0,-121,100
+822966,2026-06-19,Washington Nationals,Tampa Bay Rays,8.0,8.5,-105,-114
+823124,2026-06-19,Boston Red Sox,Seattle Mariners,7.0,6.5,-118,-102
+823534,2026-06-19,Cincinnati Reds,New York Yankees,9.0,9.0,-107,-112
+823853,2026-06-19,San Francisco Giants,Miami Marlins,8.0,8.0,-117,-103
+823936,2026-06-19,Baltimore Orioles,Los Angeles Dodgers,9.5,9.0,-120,100
+824097,2026-06-19,St. Louis Cardinals,Kansas City Royals,9.0,9.0,-120,-101
+824179,2026-06-19,Cleveland Guardians,Houston Astros,8.5,8.5,-108,-111
+824264,2026-06-19,Chicago White Sox,Detroit Tigers,8.0,8.0,-118,-102
+824345,2026-06-19,Pittsburgh Pirates,Colorado Rockies,12.0,11.5,-107,-112
+824663,2026-06-19,Toronto Blue Jays,Chicago Cubs,7.5,7.0,-121,100
+824910,2026-06-19,Milwaukee Brewers,Atlanta Braves,7.5,7.5,103,-124
+824990,2026-06-19,Los Angeles Angels,Athletics,10.0,10.0,-110,-110
+825069,2026-06-19,Minnesota Twins,Arizona Diamondbacks,8.5,8.5,-118,-102
+822885,2026-06-20,San Diego Padres,Texas Rangers,7.5,7.5,-117,-103
+822967,2026-06-20,Washington Nationals,Tampa Bay Rays,9.0,8.0,-111,-109
+823126,2026-06-20,Boston Red Sox,Seattle Mariners,7.0,7.0,-121,100
+823447,2026-06-20,New York Mets,Philadelphia Phillies,7.5,7.5,-112,-107
+823532,2026-06-20,Cincinnati Reds,New York Yankees,9.0,9.5,-111,-109
+823854,2026-06-20,San Francisco Giants,Miami Marlins,7.5,8.0,-110,-109
+823937,2026-06-20,Baltimore Orioles,Los Angeles Dodgers,8.5,8.0,-119,-102
+824180,2026-06-20,Cleveland Guardians,Houston Astros,8.5,8.5,-103,-117
+824263,2026-06-20,Chicago White Sox,Detroit Tigers,8.5,9.0,-105,-115
+824342,2026-06-20,Pittsburgh Pirates,Colorado Rockies,10.0,10.5,-115,-105
+824665,2026-06-20,Toronto Blue Jays,Chicago Cubs,8.5,9.0,-119,-102
+824909,2026-06-20,Milwaukee Brewers,Atlanta Braves,7.5,7.0,-117,-103
+824988,2026-06-20,Los Angeles Angels,Athletics,9.5,10.0,-104,-116
+825068,2026-06-20,Minnesota Twins,Arizona Diamondbacks,9.0,9.5,100,-121
+822883,2026-06-21,San Diego Padres,Texas Rangers,7.5,8.0,-112,-108
+822968,2026-06-21,Washington Nationals,Tampa Bay Rays,8.0,8.5,-103,-117
+823123,2026-06-21,Boston Red Sox,Seattle Mariners,7.0,6.5,-114,-106
+823449,2026-06-21,New York Mets,Philadelphia Phillies,8.0,8.0,-115,-104
+823531,2026-06-21,Cincinnati Reds,New York Yankees,8.0,9.0,-102,-118
+823852,2026-06-21,San Francisco Giants,Miami Marlins,8.0,8.5,-104,-115
+823934,2026-06-21,Baltimore Orioles,Los Angeles Dodgers,9.0,9.0,-115,-104
+824095,2026-06-21,St. Louis Cardinals,Kansas City Royals,9.0,9.0,-108,-112
+824177,2026-06-21,Cleveland Guardians,Houston Astros,9.0,8.5,-106,-113
+824260,2026-06-21,Chicago White Sox,Detroit Tigers,8.0,8.5,-103,-117
+824343,2026-06-21,Pittsburgh Pirates,Colorado Rockies,12.0,11.5,-103,-117
+824908,2026-06-21,Milwaukee Brewers,Atlanta Braves,9.0,9.0,-103,-117
+824987,2026-06-21,Los Angeles Angels,Athletics,9.5,9.0,-119,-102
+825067,2026-06-21,Minnesota Twins,Arizona Diamondbacks,9.0,9.5,-106,-114
+822720,2026-06-22,Philadelphia Phillies,Washington Nationals,10.0,9.5,-112,-108
+822800,2026-06-22,Houston Astros,Toronto Blue Jays,7.0,7.0,-112,-107
+822964,2026-06-22,Kansas City Royals,Tampa Bay Rays,7.5,7.5,-102,-118
+823040,2026-06-22,Arizona Diamondbacks,St. Louis Cardinals,8.5,8.5,-117,-103
+823288,2026-06-22,Atlanta Braves,San Diego Padres,7.0,7.5,104,-125
+823692,2026-06-22,Los Angeles Dodgers,Minnesota Twins,9.0,10.0,-111,-109
+823851,2026-06-22,Texas Rangers,Miami Marlins,8.0,8.5,-109,-111
+824016,2026-06-22,Baltimore Orioles,Los Angeles Angels,9.0,9.0,-106,-114
+824261,2026-06-22,New York Yankees,Detroit Tigers,8.0,8.5,-112,-108
+824344,2026-06-22,Boston Red Sox,Colorado Rockies,12.0,12.0,-103,-116
+824502,2026-06-22,Milwaukee Brewers,Cincinnati Reds,9.0,9.5,-106,-114
+824585,2026-06-22,Cleveland Guardians,Chicago White Sox,8.0,7.5,101,-122
+822718,2026-06-23,Philadelphia Phillies,Washington Nationals,8.5,8.5,-108,-112
+822799,2026-06-23,Houston Astros,Toronto Blue Jays,8.5,9.0,101,-122
+822963,2026-06-23,Kansas City Royals,Tampa Bay Rays,8.0,7.5,-114,-105
+823043,2026-06-23,Arizona Diamondbacks,St. Louis Cardinals,8.5,8.5,-105,-114
+823210,2026-06-23,Athletics,San Francisco Giants,8.5,9.0,-107,-113
+823286,2026-06-23,Atlanta Braves,San Diego Padres,8.0,8.5,-104,-116
+823365,2026-06-23,Seattle Mariners,Pittsburgh Pirates,8.0,9.0,-102,-118
+823614,2026-06-23,Chicago Cubs,New York Mets,7.5,8.5,-110,-109
+823690,2026-06-23,Los Angeles Dodgers,Minnesota Twins,8.5,9.0,-106,-114
+823849,2026-06-23,Texas Rangers,Miami Marlins,8.5,8.5,-105,-114
+824017,2026-06-23,Baltimore Orioles,Los Angeles Angels,9.0,9.0,-105,-114
+824262,2026-06-23,New York Yankees,Detroit Tigers,7.5,8.0,-107,-113
+824340,2026-06-23,Boston Red Sox,Colorado Rockies,10.5,10.5,-117,-103
+824501,2026-06-23,Milwaukee Brewers,Cincinnati Reds,9.5,9.5,-103,-117
+824584,2026-06-23,Cleveland Guardians,Chicago White Sox,7.0,7.0,-114,-105
+822719,2026-06-24,Philadelphia Phillies,Washington Nationals,9.0,9.5,-105,-114
+822798,2026-06-24,Houston Astros,Toronto Blue Jays,8.0,8.5,-114,-105
+822965,2026-06-24,Kansas City Royals,Tampa Bay Rays,8.0,7.5,-107,-112
+823041,2026-06-24,Arizona Diamondbacks,St. Louis Cardinals,9.0,9.0,-117,-103
+823208,2026-06-24,Athletics,San Francisco Giants,8.0,8.5,-110,-109
+823284,2026-06-24,Atlanta Braves,San Diego Padres,7.5,8.0,-119,-102
+823367,2026-06-24,Seattle Mariners,Pittsburgh Pirates,7.0,8.0,-105,-115
+823611,2026-06-24,Chicago Cubs,New York Mets,8.5,8.0,-105,-114
+823613,2026-06-24,Chicago Cubs,New York Mets,8.5,8.5,-103,-117
+823691,2026-06-24,Los Angeles Dodgers,Minnesota Twins,7.5,8.5,-102,-118
+823850,2026-06-24,Texas Rangers,Miami Marlins,7.5,7.5,-103,-117
+824018,2026-06-24,Baltimore Orioles,Los Angeles Angels,9.5,9.0,-113,-107
+824259,2026-06-24,New York Yankees,Detroit Tigers,7.5,7.0,-120,-101
+824341,2026-06-24,Boston Red Sox,Colorado Rockies,11.5,10.5,-114,-106
+824500,2026-06-24,Milwaukee Brewers,Cincinnati Reds,9.0,9.5,-106,-113
+824583,2026-06-24,Cleveland Guardians,Chicago White Sox,9.0,8.0,-115,-105
+822717,2026-06-25,Philadelphia Phillies,Washington Nationals,8.0,8.5,-111,-109
+822797,2026-06-25,Texas Rangers,Toronto Blue Jays,7.5,8.0,-105,-114
+822961,2026-06-25,Kansas City Royals,Tampa Bay Rays,8.0,8.0,-112,-107
+823209,2026-06-25,Athletics,San Francisco Giants,8.5,8.5,-102,-119
+823366,2026-06-25,Seattle Mariners,Pittsburgh Pirates,8.5,8.5,-105,-115
+823612,2026-06-25,Chicago Cubs,New York Mets,8.0,8.5,-120,-101
+824258,2026-06-25,Houston Astros,Detroit Tigers,8.5,9.0,-113,-107
+824747,2026-06-25,New York Yankees,Boston Red Sox,8.0,8.0,-110,-109
+822796,2026-06-26,Texas Rangers,Toronto Blue Jays,8.5,8.5,-103,-117
+822962,2026-06-26,Arizona Diamondbacks,Tampa Bay Rays,8.0,8.5,-109,-110
+823039,2026-06-26,Miami Marlins,St. Louis Cardinals,8.0,8.5,-101,-120
+823206,2026-06-26,Atlanta Braves,San Francisco Giants,7.5,8.5,-110,-109
+823285,2026-06-26,Los Angeles Dodgers,San Diego Padres,8.0,7.5,-114,-105
+823363,2026-06-26,Cincinnati Reds,Pittsburgh Pirates,7.5,7.5,-114,-105
+823610,2026-06-26,Philadelphia Phillies,New York Mets,8.0,8.5,-105,-114
+823688,2026-06-26,Colorado Rockies,Minnesota Twins,8.5,9.0,-123,102
+823773,2026-06-26,Chicago Cubs,Milwaukee Brewers,7.5,7.0,-119,-101
+824014,2026-06-26,Athletics,Los Angeles Angels,8.5,8.5,-107,-112
+824255,2026-06-26,Houston Astros,Detroit Tigers,8.0,9.0,-112,-107
+824423,2026-06-26,Seattle Mariners,Cleveland Guardians,8.0,7.5,-114,-105
+824582,2026-06-26,Kansas City Royals,Chicago White Sox,8.5,9.0,101,-122
+824743,2026-06-26,New York Yankees,Boston Red Sox,8.5,8.5,-120,-101
+824824,2026-06-26,Washington Nationals,Baltimore Orioles,9.0,9.0,-114,-106
+822794,2026-06-27,Texas Rangers,Toronto Blue Jays,7.5,8.0,-103,-117
+822960,2026-06-27,Arizona Diamondbacks,Tampa Bay Rays,8.0,8.5,-105,-115
+823038,2026-06-27,Miami Marlins,St. Louis Cardinals,8.5,8.5,-116,-104
+823207,2026-06-27,Atlanta Braves,San Francisco Giants,7.5,8.0,-102,-119
+823283,2026-06-27,Los Angeles Dodgers,San Diego Padres,8.0,8.0,-105,-114
+823364,2026-06-27,Cincinnati Reds,Pittsburgh Pirates,8.0,8.0,-108,-112
+823609,2026-06-27,Philadelphia Phillies,New York Mets,8.5,9.0,-105,-115
+823689,2026-06-27,Colorado Rockies,Minnesota Twins,9.0,9.5,-113,-106
+823770,2026-06-27,Chicago Cubs,Milwaukee Brewers,8.0,7.5,-115,-104
+824015,2026-06-27,Athletics,Los Angeles Angels,8.5,8.5,-108,-111
+824257,2026-06-27,Houston Astros,Detroit Tigers,8.5,8.5,-111,-109
+824421,2026-06-27,Seattle Mariners,Cleveland Guardians,8.0,7.5,-101,-120
+824581,2026-06-27,Kansas City Royals,Chicago White Sox,8.0,8.0,-109,-111
+824745,2026-06-27,New York Yankees,Boston Red Sox,8.5,8.0,-117,-103
+824825,2026-06-27,Washington Nationals,Baltimore Orioles,9.0,9.0,-107,-113
+822795,2026-06-28,Texas Rangers,Toronto Blue Jays,8.5,9.0,-103,-117
+822959,2026-06-28,Arizona Diamondbacks,Tampa Bay Rays,7.5,8.0,-104,-116
+823037,2026-06-28,Miami Marlins,St. Louis Cardinals,9.5,9.5,101,-122
+823204,2026-06-28,Atlanta Braves,San Francisco Giants,7.5,7.5,-108,-111
+823281,2026-06-28,Los Angeles Dodgers,San Diego Padres,8.0,8.0,-107,-112
+823362,2026-06-28,Cincinnati Reds,Pittsburgh Pirates,9.5,9.0,-111,-109
+823608,2026-06-28,Philadelphia Phillies,New York Mets,8.0,8.5,-102,-118
+823686,2026-06-28,Colorado Rockies,Minnesota Twins,8.5,9.0,-116,-104
+823769,2026-06-28,Chicago Cubs,Milwaukee Brewers,8.0,8.0,-120,-101
+824011,2026-06-28,Athletics,Los Angeles Angels,9.5,9.0,-123,102
+824256,2026-06-28,Houston Astros,Detroit Tigers,8.0,8.0,-115,-105
+824422,2026-06-28,Seattle Mariners,Cleveland Guardians,7.5,7.5,-107,-113
+824580,2026-06-28,Kansas City Royals,Chicago White Sox,9.0,8.5,-114,-105
+824744,2026-06-28,New York Yankees,Boston Red Sox,8.0,8.0,-107,-112
+824821,2026-06-28,Washington Nationals,Baltimore Orioles,9.0,9.5,-107,-112
+822792,2026-06-29,New York Mets,Toronto Blue Jays,8.5,8.5,-117,-103
+823121,2026-06-29,Los Angeles Angels,Seattle Mariners,7.5,7.5,-115,-104
+823444,2026-06-29,Pittsburgh Pirates,Philadelphia Phillies,8.5,9.0,-105,-114
+823529,2026-06-29,Detroit Tigers,New York Yankees,8.0,8.0,-106,-114
+823771,2026-06-29,Cincinnati Reds,Milwaukee Brewers,8.0,9.0,-114,-106
+824176,2026-06-29,Minnesota Twins,Houston Astros,8.5,9.0,-101,-120
+824339,2026-06-29,Miami Marlins,Colorado Rockies,11.0,12.0,-103,-117
+824420,2026-06-29,Texas Rangers,Cleveland Guardians,8.0,7.5,-108,-111
+824662,2026-06-29,San Diego Padres,Chicago Cubs,12.0,11.5,-104,-116
+824741,2026-06-29,Washington Nationals,Boston Red Sox,8.5,8.5,-111,-109
+824822,2026-06-29,Chicago White Sox,Baltimore Orioles,9.0,9.5,100,-121
+824986,2026-06-29,Los Angeles Dodgers,Athletics,9.5,10.5,-112,-108
+825065,2026-06-29,San Francisco Giants,Arizona Diamondbacks,8.5,9.0,-110,-109
+822793,2026-06-30,New York Mets,Toronto Blue Jays,7.5,8.0,-103,-117
+823122,2026-06-30,Los Angeles Angels,Seattle Mariners,7.5,7.0,-108,-111
+823445,2026-06-30,Pittsburgh Pirates,Philadelphia Phillies,8.0,8.5,-118,-102
+823528,2026-06-30,Detroit Tigers,New York Yankees,7.5,7.0,-109,-111
+823768,2026-06-30,Cincinnati Reds,Milwaukee Brewers,8.5,9.5,-101,-119
+824096,2026-06-30,Tampa Bay Rays,Kansas City Royals,10.5,9.5,-115,-104
+824175,2026-06-30,Minnesota Twins,Houston Astros,8.5,8.5,-102,-118
+824338,2026-06-30,Miami Marlins,Colorado Rockies,11.5,11.0,-113,-107
+824418,2026-06-30,Texas Rangers,Cleveland Guardians,7.5,7.5,-114,-105
+824661,2026-06-30,San Diego Padres,Chicago Cubs,11.5,11.0,-114,-105
+824742,2026-06-30,Washington Nationals,Boston Red Sox,10.0,9.0,-117,-103
+824819,2026-06-30,Chicago White Sox,Baltimore Orioles,10.0,10.5,-111,-108
+824907,2026-06-30,St. Louis Cardinals,Atlanta Braves,9.0,9.0,-120,-101
+824984,2026-06-30,Los Angeles Dodgers,Athletics,10.5,11.0,-120,-101
+825066,2026-06-30,San Francisco Giants,Arizona Diamondbacks,9.0,9.0,-106,-114
+822791,2026-07-01,New York Mets,Toronto Blue Jays,8.5,8.5,-122,102
+823446,2026-07-01,Pittsburgh Pirates,Philadelphia Phillies,8.0,8.0,-114,-106
+823530,2026-07-01,Detroit Tigers,New York Yankees,10.0,9.5,-109,-111
+823767,2026-07-01,Cincinnati Reds,Milwaukee Brewers,8.0,9.0,-113,-107
+824094,2026-07-01,Tampa Bay Rays,Kansas City Royals,10.5,10.5,-113,-106
+824174,2026-07-01,Minnesota Twins,Houston Astros,8.0,8.5,-114,-105
+824337,2026-07-01,Miami Marlins,Colorado Rockies,11.0,11.0,-117,-103
+824419,2026-07-01,Texas Rangers,Cleveland Guardians,9.0,7.5,-110,-109
+824660,2026-07-01,San Diego Padres,Chicago Cubs,11.5,12.0,-111,-109
+824740,2026-07-01,Washington Nationals,Boston Red Sox,10.5,9.5,-111,-109
+824818,2026-07-01,Chicago White Sox,Baltimore Orioles,10.0,10.0,-114,-105
+824905,2026-07-01,St. Louis Cardinals,Atlanta Braves,9.0,9.0,-116,-104
+824985,2026-07-01,Los Angeles Dodgers,Athletics,8.5,11.0,-103,-117
+825064,2026-07-01,San Francisco Giants,Arizona Diamondbacks,9.5,9.5,-106,-114
+822884,2026-07-02,Detroit Tigers,Texas Rangers,7.5,7.5,100,-120
+823119,2026-07-02,Los Angeles Angels,Seattle Mariners,7.0,7.0,-119,-102
+823442,2026-07-02,Pittsburgh Pirates,Philadelphia Phillies,10.5,10.5,-112,-107
+823765,2026-07-02,Cincinnati Reds,Milwaukee Brewers,6.5,7.0,101,-122
+823935,2026-07-02,San Diego Padres,Los Angeles Dodgers,8.5,9.5,-103,-117
+824093,2026-07-02,Tampa Bay Rays,Kansas City Royals,10.5,10.0,-113,-107
+824335,2026-07-02,Miami Marlins,Colorado Rockies,12.0,12.5,-104,-115
+824416,2026-07-02,Chicago White Sox,Cleveland Guardians,8.5,8.5,-109,-110
+824906,2026-07-02,St. Louis Cardinals,Atlanta Braves,9.0,9.0,-106,-114
+822714,2026-07-03,Pittsburgh Pirates,Washington Nationals,9.5,9.5,-116,-104
+823120,2026-07-03,Toronto Blue Jays,Seattle Mariners,7.0,7.0,-108,-111
+823527,2026-07-03,Minnesota Twins,New York Yankees,9.5,10.0,-103,-117
+823933,2026-07-03,San Diego Padres,Los Angeles Dodgers,8.0,8.0,-108,-111
+824013,2026-07-03,Boston Red Sox,Los Angeles Angels,8.0,7.5,-110,-109
+824173,2026-07-03,Tampa Bay Rays,Houston Astros,8.0,9.0,-110,-109
+824336,2026-07-03,San Francisco Giants,Colorado Rockies,11.0,11.5,-108,-112
+824417,2026-07-03,Chicago White Sox,Cleveland Guardians,9.0,8.0,-114,-106
+824498,2026-07-03,Baltimore Orioles,Cincinnati Reds,10.5,10.5,-114,-106
+824659,2026-07-03,St. Louis Cardinals,Chicago Cubs,10.5,10.5,-121,100
+824904,2026-07-03,New York Mets,Atlanta Braves,9.5,9.0,-106,-114
+824982,2026-07-03,Miami Marlins,Athletics,10.0,11.0,-107,-113
+825062,2026-07-03,Milwaukee Brewers,Arizona Diamondbacks,8.5,8.5,-112,-107
+822716,2026-07-04,Pittsburgh Pirates,Washington Nationals,10.0,10.5,-107,-112
+822882,2026-07-04,Detroit Tigers,Texas Rangers,8.0,8.5,-110,-110
+823118,2026-07-04,Toronto Blue Jays,Seattle Mariners,7.5,7.5,-112,-108
+823526,2026-07-04,Minnesota Twins,New York Yankees,10.0,10.5,-112,-107
+823932,2026-07-04,San Diego Padres,Los Angeles Dodgers,8.5,8.5,-114,-105
+824012,2026-07-04,Boston Red Sox,Los Angeles Angels,8.5,8.5,-109,-110
+824092,2026-07-04,Philadelphia Phillies,Kansas City Royals,8.5,9.0,-110,-110
+824171,2026-07-04,Tampa Bay Rays,Houston Astros,7.0,7.0,-118,-102
+824334,2026-07-04,San Francisco Giants,Colorado Rockies,11.5,12.5,-105,-115
+824415,2026-07-04,Chicago White Sox,Cleveland Guardians,7.5,7.5,-102,-118
+824499,2026-07-04,Baltimore Orioles,Cincinnati Reds,9.0,9.0,-121,100
+824658,2026-07-04,St. Louis Cardinals,Chicago Cubs,8.5,8.0,-110,-110
+824903,2026-07-04,New York Mets,Atlanta Braves,7.5,8.0,-104,-115
+824983,2026-07-04,Miami Marlins,Athletics,10.5,11.5,-107,-112
+825063,2026-07-04,Milwaukee Brewers,Arizona Diamondbacks,9.0,9.5,-102,-119
+822715,2026-07-05,Pittsburgh Pirates,Washington Nationals,9.5,10.0,-109,-111
+822879,2026-07-05,Detroit Tigers,Texas Rangers,8.0,8.0,-102,-118
+823117,2026-07-05,Toronto Blue Jays,Seattle Mariners,7.5,7.5,101,-122
+823525,2026-07-05,Minnesota Twins,New York Yankees,9.0,8.0,-104,-116
+823931,2026-07-05,San Diego Padres,Los Angeles Dodgers,9.5,10.0,-112,-107
+824010,2026-07-05,Boston Red Sox,Los Angeles Angels,8.5,8.0,-110,-109
+824091,2026-07-05,Philadelphia Phillies,Kansas City Royals,9.5,10.0,-111,-108
+824172,2026-07-05,Tampa Bay Rays,Houston Astros,8.5,9.0,-103,-117
+824333,2026-07-05,San Francisco Giants,Colorado Rockies,13.0,13.0,-106,-114
+824413,2026-07-05,Chicago White Sox,Cleveland Guardians,8.5,8.0,-115,-105
+824497,2026-07-05,Baltimore Orioles,Cincinnati Reds,9.5,10.0,-106,-113
+824656,2026-07-05,St. Louis Cardinals,Chicago Cubs,8.0,8.0,-110,-109
+824902,2026-07-05,New York Mets,Atlanta Braves,9.0,8.5,-102,-118
+824980,2026-07-05,Miami Marlins,Athletics,9.5,10.0,-111,-109
+825061,2026-07-05,Milwaukee Brewers,Arizona Diamondbacks,9.0,9.0,101,-122
+822712,2026-07-06,Houston Astros,Washington Nationals,9.5,10.0,-102,-118
+822958,2026-07-06,New York Yankees,Tampa Bay Rays,7.5,7.5,101,-122
+823036,2026-07-06,Milwaukee Brewers,St. Louis Cardinals,8.0,8.0,-112,-108
+823205,2026-07-06,Toronto Blue Jays,San Francisco Giants,8.0,7.5,-110,-109
+823282,2026-07-06,Arizona Diamondbacks,San Diego Padres,9.0,8.5,-103,-117
+823930,2026-07-06,Colorado Rockies,Los Angeles Dodgers,10.5,9.5,-117,-103
+824089,2026-07-06,Philadelphia Phillies,Kansas City Royals,8.5,8.5,-112,-107
+824900,2026-07-06,New York Mets,Atlanta Braves,8.5,9.0,-109,-110
+822713,2026-07-07,Houston Astros,Washington Nationals,9.0,9.5,100,-121
+822881,2026-07-07,Los Angeles Angels,Texas Rangers,7.0,7.0,-117,-103
+822956,2026-07-07,New York Yankees,Tampa Bay Rays,8.0,7.5,-119,-102
+823035,2026-07-07,Milwaukee Brewers,St. Louis Cardinals,8.5,8.5,-108,-112
+823062,2026-07-07,Milwaukee Brewers,St. Louis Cardinals,7.5,7.5,-114,-106
+823203,2026-07-07,Toronto Blue Jays,San Francisco Giants,7.5,8.0,-105,-114
+823280,2026-07-07,Arizona Diamondbacks,San Diego Padres,8.5,9.0,-114,-105
+823361,2026-07-07,Atlanta Braves,Pittsburgh Pirates,8.0,8.5,-107,-112
+823607,2026-07-07,Kansas City Royals,New York Mets,8.0,8.5,-110,-109
+823687,2026-07-07,Cleveland Guardians,Minnesota Twins,8.5,8.5,-112,-107
+823847,2026-07-07,Seattle Mariners,Miami Marlins,8.0,8.0,-103,-117
+823929,2026-07-07,Colorado Rockies,Los Angeles Dodgers,9.0,9.5,-105,-114
+824254,2026-07-07,Athletics,Detroit Tigers,7.5,8.5,-105,-114
+824495,2026-07-07,Philadelphia Phillies,Cincinnati Reds,8.5,9.0,-104,-116
+824579,2026-07-07,Boston Red Sox,Chicago White Sox,8.0,8.5,-108,-111
+824820,2026-07-07,Chicago Cubs,Baltimore Orioles,9.0,9.5,-102,-118
+822710,2026-07-08,Houston Astros,Washington Nationals,8.5,10.0,-102,-118
+822880,2026-07-08,Los Angeles Angels,Texas Rangers,7.5,8.0,-106,-113
+822957,2026-07-08,New York Yankees,Tampa Bay Rays,7.0,7.0,-125,104
+823032,2026-07-08,Milwaukee Brewers,St. Louis Cardinals,8.0,8.5,-104,-116
+823202,2026-07-08,Toronto Blue Jays,San Francisco Giants,7.0,7.0,-112,-108
+823279,2026-07-08,Arizona Diamondbacks,San Diego Padres,7.5,8.5,-105,-114
+823360,2026-07-08,Atlanta Braves,Pittsburgh Pirates,8.5,9.5,-101,-120
+823605,2026-07-08,Kansas City Royals,New York Mets,9.0,9.5,-110,-109
+823684,2026-07-08,Cleveland Guardians,Minnesota Twins,8.5,8.5,-112,-107
+823848,2026-07-08,Seattle Mariners,Miami Marlins,8.5,9.0,-101,-119
+823928,2026-07-08,Colorado Rockies,Los Angeles Dodgers,10.0,10.0,-103,-117
+824253,2026-07-08,Athletics,Detroit Tigers,8.5,9.5,-105,-114
+824496,2026-07-08,Philadelphia Phillies,Cincinnati Reds,9.0,9.0,101,-121
+824578,2026-07-08,Boston Red Sox,Chicago White Sox,8.0,8.0,-114,-106
+824815,2026-07-08,Chicago Cubs,Baltimore Orioles,9.0,10.0,-114,-106
+822877,2026-07-09,Los Angeles Angels,Texas Rangers,7.5,7.5,-105,-115
+822954,2026-07-09,New York Yankees,Tampa Bay Rays,7.5,7.5,-110,-109
+823034,2026-07-09,Milwaukee Brewers,St. Louis Cardinals,8.5,8.5,-105,-114
+823201,2026-07-09,Colorado Rockies,San Francisco Giants,8.0,9.0,-111,-109
+823277,2026-07-09,Arizona Diamondbacks,San Diego Padres,8.5,9.0,-106,-113
+823359,2026-07-09,Atlanta Braves,Pittsburgh Pirates,9.0,10.0,-104,-116
+823606,2026-07-09,Kansas City Royals,New York Mets,9.0,9.0,-120,-101
+823683,2026-07-09,Cleveland Guardians,Minnesota Twins,9.0,8.5,-118,-102
+823846,2026-07-09,Seattle Mariners,Miami Marlins,8.0,8.0,-114,-105
+824251,2026-07-09,Athletics,Detroit Tigers,9.0,9.0,-110,-109
+824494,2026-07-09,Philadelphia Phillies,Cincinnati Reds,9.0,9.5,101,-121
+824577,2026-07-09,Boston Red Sox,Chicago White Sox,9.0,9.0,-111,-108
+824816,2026-07-09,Chicago Cubs,Baltimore Orioles,9.5,10.0,-105,-114
+822709,2026-07-10,New York Yankees,Washington Nationals,9.5,10.0,-108,-112
+822878,2026-07-10,Houston Astros,Texas Rangers,8.0,8.5,-116,-104
+822955,2026-07-10,Seattle Mariners,Tampa Bay Rays,8.0,8.5,-117,-103
+823033,2026-07-10,Atlanta Braves,St. Louis Cardinals,8.0,8.0,-109,-111
+823200,2026-07-10,Colorado Rockies,San Francisco Giants,8.5,8.5,-103,-117
+823278,2026-07-10,Toronto Blue Jays,San Diego Padres,7.5,8.5,-111,-109
+823604,2026-07-10,Boston Red Sox,New York Mets,7.5,7.5,-110,-110
+823685,2026-07-10,Los Angeles Angels,Minnesota Twins,9.0,9.5,-103,-117
+823845,2026-07-10,Cleveland Guardians,Miami Marlins,7.5,7.0,-126,104
+823927,2026-07-10,Arizona Diamondbacks,Los Angeles Dodgers,8.5,9.0,-119,-102
+824252,2026-07-10,Philadelphia Phillies,Detroit Tigers,8.5,9.0,-108,-111
+824493,2026-07-10,Chicago Cubs,Cincinnati Reds,9.0,9.5,-103,-117
+824575,2026-07-10,Athletics,Chicago White Sox,8.5,8.5,-118,-102
+824817,2026-07-10,Kansas City Royals,Baltimore Orioles,10.0,10.5,-104,-116
+822711,2026-07-11,New York Yankees,Washington Nationals,8.5,9.0,-112,-107
+822875,2026-07-11,Houston Astros,Texas Rangers,8.5,9.0,100,-121
+822953,2026-07-11,Seattle Mariners,Tampa Bay Rays,7.5,7.0,-119,-102
+823030,2026-07-11,Atlanta Braves,St. Louis Cardinals,9.0,8.5,-105,-114
+823198,2026-07-11,Colorado Rockies,San Francisco Giants,8.5,8.5,-122,101
+823276,2026-07-11,Toronto Blue Jays,San Diego Padres,7.5,8.0,-102,-117
+823356,2026-07-11,Milwaukee Brewers,Pittsburgh Pirates,8.5,9.0,-114,-105
+823357,2026-07-11,Milwaukee Brewers,Pittsburgh Pirates,8.0,8.5,-110,-109
+823603,2026-07-11,Boston Red Sox,New York Mets,8.5,7.5,-119,-101
+823682,2026-07-11,Los Angeles Angels,Minnesota Twins,9.0,9.0,-112,-108
+823844,2026-07-11,Cleveland Guardians,Miami Marlins,7.5,7.5,-119,-102
+823926,2026-07-11,Arizona Diamondbacks,Los Angeles Dodgers,8.5,8.5,-110,-109
+824249,2026-07-11,Philadelphia Phillies,Detroit Tigers,7.0,7.5,-118,-102
+824492,2026-07-11,Chicago Cubs,Cincinnati Reds,10.0,9.5,-118,-102
+824576,2026-07-11,Athletics,Chicago White Sox,9.5,8.5,-120,-101
+824813,2026-07-11,Kansas City Royals,Baltimore Orioles,9.0,9.0,-104,-115
+822708,2026-07-12,New York Yankees,Washington Nationals,9.5,9.5,101,-122
+822876,2026-07-12,Houston Astros,Texas Rangers,8.5,9.0,-109,-110
+822951,2026-07-12,Seattle Mariners,Tampa Bay Rays,7.5,8.0,-105,-114
+823029,2026-07-12,Atlanta Braves,St. Louis Cardinals,8.5,7.5,-112,-107
+823199,2026-07-12,Colorado Rockies,San Francisco Giants,8.5,9.0,-121,100
+823274,2026-07-12,Toronto Blue Jays,San Diego Padres,8.0,8.5,-122,101
+823358,2026-07-12,Milwaukee Brewers,Pittsburgh Pirates,6.5,8.5,-103,-117
+823602,2026-07-12,Boston Red Sox,New York Mets,8.5,8.0,-108,-111
+823681,2026-07-12,Los Angeles Angels,Minnesota Twins,8.5,9.0,-121,101
+823842,2026-07-12,Cleveland Guardians,Miami Marlins,8.0,7.5,-118,-102
+823925,2026-07-12,Arizona Diamondbacks,Los Angeles Dodgers,9.5,9.5,-105,-114
+824250,2026-07-12,Philadelphia Phillies,Detroit Tigers,7.5,7.0,-117,-103
+824491,2026-07-12,Chicago Cubs,Cincinnati Reds,9.5,9.0,-118,-102
+824574,2026-07-12,Athletics,Chicago White Sox,8.5,9.0,-108,-111
+824814,2026-07-12,Kansas City Royals,Baltimore Orioles,9.5,9.5,-112,-107
+823440,2026-07-16,New York Mets,Philadelphia Phillies,9.5,9.5,-108,-112
+822789,2026-07-17,Chicago White Sox,Toronto Blue Jays,8.5,8.5,-121,100
+823115,2026-07-17,San Francisco Giants,Seattle Mariners,7.0,7.0,-123,102
+823524,2026-07-17,Los Angeles Dodgers,New York Yankees,9.0,9.0,-118,-102
+823766,2026-07-17,Miami Marlins,Milwaukee Brewers,8.0,8.5,-105,-115
+824009,2026-07-17,Detroit Tigers,Los Angeles Angels,8.5,8.5,-102,-118
+824090,2026-07-17,San Diego Padres,Kansas City Royals,10.0,10.0,-110,-110
+824170,2026-07-17,Baltimore Orioles,Houston Astros,8.5,8.5,-122,101
+824332,2026-07-17,Cincinnati Reds,Colorado Rockies,12.0,12.0,-111,-109
+824655,2026-07-17,Minnesota Twins,Chicago Cubs,10.0,11.0,-119,-102
+824737,2026-07-17,Tampa Bay Rays,Boston Red Sox,9.0,9.0,-105,-115
+824766,2026-07-17,Tampa Bay Rays,Boston Red Sox,8.5,8.5,-102,-118
+824901,2026-07-17,Texas Rangers,Atlanta Braves,8.5,8.0,-104,-115
+824981,2026-07-17,Washington Nationals,Athletics,10.0,10.5,-105,-115
+825060,2026-07-17,St. Louis Cardinals,Arizona Diamondbacks,9.0,9.0,-109,-111
+822790,2026-07-18,Chicago White Sox,Toronto Blue Jays,8.5,9.0,-118,-102
+823116,2026-07-18,San Francisco Giants,Seattle Mariners,7.0,7.0,-109,-111
+823441,2026-07-18,New York Mets,Philadelphia Phillies,9.0,9.0,-105,-114
+823763,2026-07-18,Miami Marlins,Milwaukee Brewers,8.0,8.0,-114,-105
+824008,2026-07-18,Detroit Tigers,Los Angeles Angels,8.0,8.0,-117,-103
+824088,2026-07-18,San Diego Padres,Kansas City Royals,10.5,11.0,-104,-116
+824169,2026-07-18,Baltimore Orioles,Houston Astros,8.5,9.0,-101,-119
+824331,2026-07-18,Cincinnati Reds,Colorado Rockies,13.0,12.5,-107,-112
+824412,2026-07-18,Pittsburgh Pirates,Cleveland Guardians,8.0,8.5,-108,-112
+824414,2026-07-18,Pittsburgh Pirates,Cleveland Guardians,7.5,7.5,-111,-109
+824657,2026-07-18,Minnesota Twins,Chicago Cubs,9.0,8.0,-118,-102
+824738,2026-07-18,Tampa Bay Rays,Boston Red Sox,9.5,9.5,-114,-106
+824899,2026-07-18,Texas Rangers,Atlanta Braves,9.5,9.0,-112,-108
+824979,2026-07-18,Washington Nationals,Athletics,10.0,11.5,-113,-107
+825059,2026-07-18,St. Louis Cardinals,Arizona Diamondbacks,9.0,9.0,102,-122
+822786,2026-07-19,Chicago White Sox,Toronto Blue Jays,8.0,8.0,-104,-116
+823113,2026-07-19,San Francisco Giants,Seattle Mariners,7.0,7.0,-115,-104
+823439,2026-07-19,New York Mets,Philadelphia Phillies,8.5,8.5,-118,-102
+823521,2026-07-19,Los Angeles Dodgers,New York Yankees,7.5,9.0,-116,-104
+823523,2026-07-19,Los Angeles Dodgers,New York Yankees,7.5,7.5,-116,-104
+823764,2026-07-19,Miami Marlins,Milwaukee Brewers,8.0,8.0,-108,-112
+824007,2026-07-19,Detroit Tigers,Los Angeles Angels,8.5,9.5,100,-120
+824086,2026-07-19,San Diego Padres,Kansas City Royals,10.0,9.5,-112,-107
+824168,2026-07-19,Baltimore Orioles,Houston Astros,8.0,8.5,-108,-112
+824330,2026-07-19,Cincinnati Reds,Colorado Rockies,11.0,11.0,-112,-108
+824411,2026-07-19,Pittsburgh Pirates,Cleveland Guardians,7.5,7.0,100,-121
+824653,2026-07-19,Minnesota Twins,Chicago Cubs,7.5,7.5,-112,-107
+824739,2026-07-19,Tampa Bay Rays,Boston Red Sox,7.5,8.5,-102,-118
+824897,2026-07-19,Texas Rangers,Atlanta Braves,9.0,8.5,-120,100
+824978,2026-07-19,Washington Nationals,Athletics,11.0,10.5,-121,100
+825057,2026-07-19,St. Louis Cardinals,Arizona Diamondbacks,8.5,9.0,-112,-108
+822788,2026-07-20,Tampa Bay Rays,Toronto Blue Jays,7.5,7.5,101,-121
+822874,2026-07-20,Chicago White Sox,Texas Rangers,7.5,8.0,-102,-118
+823112,2026-07-20,Cincinnati Reds,Seattle Mariners,7.5,7.5,-112,-107
+823436,2026-07-20,Los Angeles Dodgers,Philadelphia Phillies,8.0,8.5,-112,-107
+823522,2026-07-20,Pittsburgh Pirates,New York Yankees,7.5,8.0,-102,-118
+823762,2026-07-20,New York Mets,Milwaukee Brewers,7.0,7.5,-114,-106
+824006,2026-07-20,St. Louis Cardinals,Los Angeles Angels,8.5,9.0,-105,-115
+824087,2026-07-20,San Francisco Giants,Kansas City Royals,10.5,10.0,-118,-102
+824167,2026-07-20,Miami Marlins,Houston Astros,9.0,9.0,101,-121
+824328,2026-07-20,Washington Nationals,Colorado Rockies,11.5,12.0,-112,-108
+824410,2026-07-20,Minnesota Twins,Cleveland Guardians,7.5,7.5,-109,-111
+824654,2026-07-20,Detroit Tigers,Chicago Cubs,11.5,11.5,-105,-115
+824736,2026-07-20,Baltimore Orioles,Boston Red Sox,8.5,9.0,101,-122
+824898,2026-07-20,San Diego Padres,Atlanta Braves,9.0,9.0,-122,102
+825058,2026-07-20,Athletics,Arizona Diamondbacks,9.0,9.5,101,-121
+822787,2026-07-21,Tampa Bay Rays,Toronto Blue Jays,7.5,7.5,-102,-118
+822871,2026-07-21,Chicago White Sox,Texas Rangers,8.5,8.5,-121,100
+823114,2026-07-21,Cincinnati Reds,Seattle Mariners,7.5,7.5,-108,-112
+823437,2026-07-21,Los Angeles Dodgers,Philadelphia Phillies,8.5,9.0,-101,-119
+823760,2026-07-21,New York Mets,Milwaukee Brewers,8.5,8.5,-123,102
+824005,2026-07-21,St. Louis Cardinals,Los Angeles Angels,8.5,9.0,-120,100
+824085,2026-07-21,San Francisco Giants,Kansas City Royals,9.0,9.0,-115,-105
+824165,2026-07-21,Miami Marlins,Houston Astros,8.5,9.0,-122,101
+824329,2026-07-21,Washington Nationals,Colorado Rockies,12.5,13.0,-118,-102
+824409,2026-07-21,Minnesota Twins,Cleveland Guardians,8.0,8.0,-102,-118
+824652,2026-07-21,Detroit Tigers,Chicago Cubs,8.5,7.5,-109,-111
+824895,2026-07-21,San Diego Padres,Atlanta Braves,9.5,9.0,-112,-108
+825056,2026-07-21,Athletics,Arizona Diamondbacks,9.5,9.5,-102,-118
+822784,2026-07-22,Tampa Bay Rays,Toronto Blue Jays,8.5,7.5,-112,-107
+822873,2026-07-22,Chicago White Sox,Texas Rangers,8.5,8.5,-121,100
+823110,2026-07-22,Cincinnati Reds,Seattle Mariners,7.5,8.5,-105,-115
+823438,2026-07-22,Los Angeles Dodgers,Philadelphia Phillies,10.0,9.5,-118,-102
+823518,2026-07-22,Pittsburgh Pirates,New York Yankees,9.5,9.5,-107,-112
+823519,2026-07-22,Pittsburgh Pirates,New York Yankees,8.5,9.0,-117,-103
+823761,2026-07-22,New York Mets,Milwaukee Brewers,7.5,7.5,-110,-110
+824004,2026-07-22,St. Louis Cardinals,Los Angeles Angels,9.0,8.5,-119,-101
+824083,2026-07-22,San Francisco Giants,Kansas City Royals,9.0,8.5,-119,-101
+824166,2026-07-22,Miami Marlins,Houston Astros,7.5,8.0,-111,-108
+824327,2026-07-22,Washington Nationals,Colorado Rockies,11.5,11.5,-116,-104
+824408,2026-07-22,Minnesota Twins,Cleveland Guardians,8.0,8.0,-109,-111
+824650,2026-07-22,Detroit Tigers,Chicago Cubs,8.0,8.0,-108,-112
+824732,2026-07-22,Baltimore Orioles,Boston Red Sox,8.5,9.0,-110,-110
+824735,2026-07-22,Baltimore Orioles,Boston Red Sox,9.0,9.5,-106,-114
+824896,2026-07-22,San Diego Padres,Atlanta Braves,8.5,8.5,-120,100
+825055,2026-07-22,Athletics,Arizona Diamondbacks,9.0,9.0,100,-120
+822785,2026-07-23,Tampa Bay Rays,Toronto Blue Jays,8.5,8.5,-113,-107
+823042,2026-07-23,Arizona Diamondbacks,St. Louis Cardinals,8.0,8.0,-104,-116
+824247,2026-07-23,Kansas City Royals,Detroit Tigers,8.5,8.5,-105,-114
+824406,2026-07-23,Minnesota Twins,Cleveland Guardians,7.5,7.0,-119,-102
+824893,2026-07-23,San Diego Padres,Atlanta Braves,8.0,8.0,-111,-108
+822707,2026-07-24,Arizona Diamondbacks,Washington Nationals,9.5,9.5,-104,-116
+822872,2026-07-24,Seattle Mariners,Texas Rangers,7.5,7.5,-109,-110
+822952,2026-07-24,Cleveland Guardians,Tampa Bay Rays,7.5,7.0,-125,104
+823031,2026-07-24,Cincinnati Reds,St. Louis Cardinals,8.5,8.0,-114,-106
+823196,2026-07-24,Los Angeles Angels,San Francisco Giants,8.0,8.0,-113,-106
+823352,2026-07-24,Chicago Cubs,Pittsburgh Pirates,8.0,8.0,-107,-112
+823434,2026-07-24,New York Yankees,Philadelphia Phillies,8.5,7.5,104,-125
+823601,2026-07-24,Los Angeles Dodgers,New York Mets,8.5,9.0,-103,-117
+823680,2026-07-24,Athletics,Minnesota Twins,9.5,10.0,-103,-117
+823759,2026-07-24,Colorado Rockies,Milwaukee Brewers,8.5,8.5,-120,-101
+823843,2026-07-24,San Diego Padres,Miami Marlins,9.0,9.0,-112,-107
+824248,2026-07-24,Kansas City Royals,Detroit Tigers,8.0,7.5,-104,-115
+824573,2026-07-24,Houston Astros,Chicago White Sox,8.5,9.0,-103,-117
+824733,2026-07-24,Toronto Blue Jays,Boston Red Sox,8.5,8.5,-122,102
+824812,2026-07-24,Atlanta Braves,Baltimore Orioles,9.0,8.5,-120,-101
+822704,2026-07-25,Arizona Diamondbacks,Washington Nationals,9.0,9.0,-117,-103
+822869,2026-07-25,Seattle Mariners,Texas Rangers,7.5,7.0,-124,103
+822948,2026-07-25,Cleveland Guardians,Tampa Bay Rays,8.0,8.0,-108,-112
+823027,2026-07-25,Cincinnati Reds,St. Louis Cardinals,8.0,8.0,-104,-116
+823197,2026-07-25,Los Angeles Angels,San Francisco Giants,8.5,9.0,-111,-109
+823355,2026-07-25,Chicago Cubs,Pittsburgh Pirates,8.0,7.5,-114,-106
+823435,2026-07-25,New York Yankees,Philadelphia Phillies,8.5,9.0,-110,-110
+823600,2026-07-25,Los Angeles Dodgers,New York Mets,8.0,7.0,-119,-102
+823679,2026-07-25,Athletics,Minnesota Twins,10.5,10.0,-109,-110
+823758,2026-07-25,Colorado Rockies,Milwaukee Brewers,8.5,9.0,-110,-110
+823841,2026-07-25,San Diego Padres,Miami Marlins,8.0,8.0,-110,-110
+824244,2026-07-25,Kansas City Royals,Detroit Tigers,8.0,8.0,-105,-115
+824571,2026-07-25,Houston Astros,Chicago White Sox,8.0,8.5,-115,-105
+824734,2026-07-25,Toronto Blue Jays,Boston Red Sox,7.5,7.0,-123,102
+824811,2026-07-25,Atlanta Braves,Baltimore Orioles,9.0,9.0,-110,-110
+822706,2026-07-26,Arizona Diamondbacks,Washington Nationals,10.0,10.0,-115,-105
+822870,2026-07-26,Seattle Mariners,Texas Rangers,7.0,7.0,-123,102
+822950,2026-07-26,Cleveland Guardians,Tampa Bay Rays,7.0,6.5,-122,101
+823028,2026-07-26,Cincinnati Reds,St. Louis Cardinals,8.5,8.5,-114,-105
+823194,2026-07-26,Los Angeles Angels,San Francisco Giants,8.5,8.5,-106,-113
+823354,2026-07-26,Chicago Cubs,Pittsburgh Pirates,8.5,9.0,-108,-112
+823433,2026-07-26,New York Yankees,Philadelphia Phillies,8.0,8.5,-102,-118
+823599,2026-07-26,Los Angeles Dodgers,New York Mets,9.0,8.5,-114,-105
+823678,2026-07-26,Athletics,Minnesota Twins,10.0,10.0,-105,-114
+823755,2026-07-26,Colorado Rockies,Milwaukee Brewers,7.5,8.0,-108,-112
+823840,2026-07-26,San Diego Padres,Miami Marlins,8.5,8.5,-114,-105
+824246,2026-07-26,Kansas City Royals,Detroit Tigers,9.0,9.0,-109,-111
+824572,2026-07-26,Houston Astros,Chicago White Sox,9.5,9.0,-111,-109
+824730,2026-07-26,Toronto Blue Jays,Boston Red Sox,8.5,7.5,-112,-108
+824810,2026-07-26,Atlanta Braves,Baltimore Orioles,9.0,9.0,101,-122
+822705,2026-07-27,Toronto Blue Jays,Washington Nationals,10.0,10.0,-106,-113
+822868,2026-07-27,Seattle Mariners,Texas Rangers,8.0,8.0,-117,-103
+823025,2026-07-27,Chicago Cubs,St. Louis Cardinals,9.5,9.5,-102,-118
+823195,2026-07-27,Milwaukee Brewers,San Francisco Giants,8.5,8.5,-109,-110
+823353,2026-07-27,Arizona Diamondbacks,Pittsburgh Pirates,8.5,9.5,-112,-107
+823597,2026-07-27,Atlanta Braves,New York Mets,8.0,8.5,-123,102
+823839,2026-07-27,Philadelphia Phillies,Miami Marlins,7.5,8.0,100,-120
+824001,2026-07-27,Houston Astros,Los Angeles Angels,8.5,8.5,-115,-105
+824245,2026-07-27,Baltimore Orioles,Detroit Tigers,8.5,8.5,-102,-118
+824570,2026-07-27,New York Yankees,Chicago White Sox,8.0,8.5,-102,-118
+824977,2026-07-27,Boston Red Sox,Athletics,9.5,10.0,-107,-112
+822703,2026-07-28,Toronto Blue Jays,Washington Nationals,8.5,9.0,100,-120
+822949,2026-07-28,Texas Rangers,Tampa Bay Rays,8.0,8.0,-120,-101
+823026,2026-07-28,Chicago Cubs,St. Louis Cardinals,9.0,8.5,-119,-101
+823193,2026-07-28,Milwaukee Brewers,San Francisco Giants,7.5,7.5,102,-123
+823275,2026-07-28,Colorado Rockies,San Diego Padres,7.5,8.0,-112,-107
+823350,2026-07-28,Arizona Diamondbacks,Pittsburgh Pirates,9.0,9.0,-120,100
+823676,2026-07-28,Kansas City Royals,Minnesota Twins,8.0,9.0,-112,-108
+823838,2026-07-28,Philadelphia Phillies,Miami Marlins,8.0,8.0,-106,-114
+823923,2026-07-28,Seattle Mariners,Los Angeles Dodgers,9.5,9.5,100,-121
+824003,2026-07-28,Houston Astros,Los Angeles Angels,8.5,8.5,-105,-114
+824243,2026-07-28,Baltimore Orioles,Detroit Tigers,9.0,9.0,-112,-107
+824489,2026-07-28,Cleveland Guardians,Cincinnati Reds,9.0,9.0,-103,-117
+824490,2026-07-28,Cleveland Guardians,Cincinnati Reds,9.0,9.0,-108,-112
+824569,2026-07-28,New York Yankees,Chicago White Sox,8.0,8.0,-102,-118
+824976,2026-07-28,Boston Red Sox,Athletics,9.0,10.5,-111,-108
+822702,2026-07-29,Toronto Blue Jays,Washington Nationals,9.5,9.0,-123,102
+822947,2026-07-29,Texas Rangers,Tampa Bay Rays,8.0,7.5,-113,-107
+823022,2026-07-29,Chicago Cubs,St. Louis Cardinals,7.5,7.5,-115,-105
+823192,2026-07-29,Milwaukee Brewers,San Francisco Giants,7.5,7.5,-118,-102
+823273,2026-07-29,Colorado Rockies,San Diego Padres,8.5,8.5,-105,-114
+823351,2026-07-29,Arizona Diamondbacks,Pittsburgh Pirates,8.5,8.5,-119,-102
+823596,2026-07-29,Atlanta Braves,New York Mets,8.5,8.5,-113,-107
+823598,2026-07-29,Atlanta Braves,New York Mets,7.5,7.0,-120,100
+823677,2026-07-29,Kansas City Royals,Minnesota Twins,8.5,9.0,-106,-113
+823837,2026-07-29,Philadelphia Phillies,Miami Marlins,8.0,7.0,-119,-102
+823924,2026-07-29,Seattle Mariners,Los Angeles Dodgers,9.0,9.5,-114,-105
+824002,2026-07-29,Houston Astros,Los Angeles Angels,9.5,9.5,-112,-108
+824242,2026-07-29,Baltimore Orioles,Detroit Tigers,8.0,7.5,-105,-114
+824487,2026-07-29,Cleveland Guardians,Cincinnati Reds,9.0,8.5,-119,-102
+824567,2026-07-29,New York Yankees,Chicago White Sox,7.5,7.5,-108,-112
+824973,2026-07-29,Boston Red Sox,Athletics,10.0,11.0,-102,-118
+822946,2026-07-30,Texas Rangers,Tampa Bay Rays,7.5,8.0,-105,-115
+823023,2026-07-30,Chicago Cubs,St. Louis Cardinals,8.5,8.5,-101,-119
+823271,2026-07-30,San Francisco Giants,San Diego Padres,8.5,8.0,-118,-102
+823595,2026-07-30,Miami Marlins,New York Mets,7.0,7.0,-114,-106
+823674,2026-07-30,Kansas City Royals,Minnesota Twins,9.5,9.0,-114,-105
+823921,2026-07-30,Seattle Mariners,Los Angeles Dodgers,8.5,8.5,-118,-102
+824488,2026-07-30,Pittsburgh Pirates,Cincinnati Reds,10.0,10.0,-103,-117
+824568,2026-07-30,New York Yankees,Chicago White Sox,8.0,7.5,-101,-120
+824894,2026-07-30,Washington Nationals,Atlanta Braves,9.5,10.0,-113,-107
+824974,2026-07-30,Boston Red Sox,Athletics,10.5,10.0,-110,-110
+822782,2026-07-31,St. Louis Cardinals,Toronto Blue Jays,7.5,7.5,-102,-118
+822945,2026-07-31,Chicago White Sox,Tampa Bay Rays,8.0,8.5,-101,-119
+823111,2026-07-31,Minnesota Twins,Seattle Mariners,7.5,7.5,-112,-107
+823272,2026-07-31,San Francisco Giants,San Diego Padres,8.5,8.5,-110,-109
+823593,2026-07-31,Miami Marlins,New York Mets,8.5,8.5,-105,-114
+823922,2026-07-31,Boston Red Sox,Los Angeles Dodgers,8.5,8.0,-109,-111
+823999,2026-07-31,Milwaukee Brewers,Los Angeles Angels,9.5,9.0,-108,-112
+824164,2026-07-31,Texas Rangers,Houston Astros,8.0,7.5,-108,-111
+824325,2026-07-31,Kansas City Royals,Colorado Rockies,10.5,11.0,-110,-110
+824407,2026-07-31,Arizona Diamondbacks,Cleveland Guardians,8.5,8.5,-118,-102
+824486,2026-07-31,Pittsburgh Pirates,Cincinnati Reds,7.5,8.0,-104,-115
+824651,2026-07-31,New York Yankees,Chicago Cubs,9.0,9.0,101,-121
+824809,2026-07-31,Philadelphia Phillies,Baltimore Orioles,9.0,9.0,-105,-114
+824892,2026-07-31,Washington Nationals,Atlanta Braves,8.5,9.0,-114,-106
+824975,2026-07-31,Detroit Tigers,Athletics,10.0,11.0,-105,-115
+822781,2026-08-01,St. Louis Cardinals,Toronto Blue Jays,8.5,8.0,-112,-108
+822944,2026-08-01,Chicago White Sox,Tampa Bay Rays,8.0,7.5,-102,-118
+823109,2026-08-01,Minnesota Twins,Seattle Mariners,8.0,7.0,-115,-105
+823269,2026-08-01,San Francisco Giants,San Diego Padres,8.5,8.5,-101,-120
+823594,2026-08-01,Miami Marlins,New York Mets,9.0,9.0,100,-120
+823920,2026-08-01,Boston Red Sox,Los Angeles Dodgers,8.0,7.0,-115,-105
+824000,2026-08-01,Milwaukee Brewers,Los Angeles Angels,9.0,9.0,-108,-112
+824162,2026-08-01,Texas Rangers,Houston Astros,8.5,8.0,-112,-107
+824326,2026-08-01,Kansas City Royals,Colorado Rockies,12.5,11.5,-107,-113
+824405,2026-08-01,Arizona Diamondbacks,Cleveland Guardians,8.0,8.0,-115,-105
+824485,2026-08-01,Pittsburgh Pirates,Cincinnati Reds,8.5,8.0,-115,-104
+824649,2026-08-01,New York Yankees,Chicago Cubs,7.0,6.0,-117,-103
+824808,2026-08-01,Philadelphia Phillies,Baltimore Orioles,8.0,8.0,-115,-105
+824890,2026-08-01,Washington Nationals,Atlanta Braves,9.5,9.5,-113,-106
+824972,2026-08-01,Detroit Tigers,Athletics,10.5,10.5,-108,-112
+822783,2026-08-02,St. Louis Cardinals,Toronto Blue Jays,9.0,8.5,-119,-102
+822943,2026-08-02,Chicago White Sox,Tampa Bay Rays,8.0,7.5,-105,-115
+823107,2026-08-02,Minnesota Twins,Seattle Mariners,7.0,7.0,-113,-107
+823270,2026-08-02,San Francisco Giants,San Diego Padres,8.0,8.0,-106,-114
+823592,2026-08-02,Miami Marlins,New York Mets,9.0,8.5,-114,-105
+823919,2026-08-02,Boston Red Sox,Los Angeles Dodgers,9.0,8.5,-108,-112
+823996,2026-08-02,Milwaukee Brewers,Los Angeles Angels,8.0,7.5,-102,-118
+824163,2026-08-02,Texas Rangers,Houston Astros,8.5,8.5,-112,-107
+824323,2026-08-02,Kansas City Royals,Colorado Rockies,12.5,11.5,-108,-112
+824404,2026-08-02,Arizona Diamondbacks,Cleveland Guardians,8.0,8.0,-102,-118
+824483,2026-08-02,Pittsburgh Pirates,Cincinnati Reds,8.5,8.5,-120,100
+824648,2026-08-02,New York Yankees,Chicago Cubs,6.5,6.5,-123,102
+824807,2026-08-02,Philadelphia Phillies,Baltimore Orioles,8.0,8.0,-108,-112
+824891,2026-08-02,Washington Nationals,Atlanta Braves,9.0,9.0,-106,-114
+824971,2026-08-02,Detroit Tigers,Athletics,11.0,10.0,-108,-111
+822867,2026-08-03,San Francisco Giants,Texas Rangers,8.0,8.0,-112,-107
+823431,2026-08-03,Washington Nationals,Philadelphia Phillies,9.5,9.0,-122,102
+823520,2026-08-03,St. Louis Cardinals,New York Yankees,8.0,8.0,-103,-117
+823757,2026-08-03,Pittsburgh Pirates,Milwaukee Brewers,9.0,8.5,-103,-117
+824160,2026-08-03,Toronto Blue Jays,Houston Astros,9.0,9.0,-122,101
+824324,2026-08-03,Tampa Bay Rays,Colorado Rockies,11.5,11.5,-103,-117
+824647,2026-08-03,Los Angeles Dodgers,Chicago Cubs,8.5,7.5,-113,-106
+825095,2026-08-03,San Diego Padres,Arizona Diamondbacks,8.0,8.5,-119,-101
+822865,2026-08-04,San Francisco Giants,Texas Rangers,8.0,8.0,-108,-112
+823108,2026-08-04,Detroit Tigers,Seattle Mariners,8.5,7.5,-118,-102
+823432,2026-08-04,Washington Nationals,Philadelphia Phillies,9.0,9.0,100,-121
+823517,2026-08-04,St. Louis Cardinals,New York Yankees,8.0,8.0,-112,-107
+823756,2026-08-04,Pittsburgh Pirates,Milwaukee Brewers,8.0,7.5,100,-120
+824084,2026-08-04,Minnesota Twins,Kansas City Royals,9.0,9.0,-118,-102
+824161,2026-08-04,Toronto Blue Jays,Houston Astros,8.5,8.5,-104,-115
+824321,2026-08-04,Tampa Bay Rays,Colorado Rockies,11.0,10.5,-119,-102
+824403,2026-08-04,New York Mets,Cleveland Guardians,7.5,7.5,102,-122
+824484,2026-08-04,Athletics,Cincinnati Reds,9.0,9.0,-114,-105
+824645,2026-08-04,Los Angeles Dodgers,Chicago Cubs,9.0,9.0,-113,-107
+824731,2026-08-04,Chicago White Sox,Boston Red Sox,9.0,9.0,-105,-114
+824805,2026-08-04,Los Angeles Angels,Baltimore Orioles,8.5,9.0,-114,-106
+824888,2026-08-04,Miami Marlins,Atlanta Braves,9.0,9.0,-112,-107
+825054,2026-08-04,San Diego Padres,Arizona Diamondbacks,8.5,9.0,-102,-118
+822866,2026-08-05,San Francisco Giants,Texas Rangers,8.5,8.5,-104,-116
+823106,2026-08-05,Detroit Tigers,Seattle Mariners,8.0,7.5,-108,-112
+823429,2026-08-05,Washington Nationals,Philadelphia Phillies,9.5,9.5,-111,-109
+823516,2026-08-05,St. Louis Cardinals,New York Yankees,8.5,8.5,-105,-115
+823753,2026-08-05,Pittsburgh Pirates,Milwaukee Brewers,7.5,7.0,-106,-113
+824082,2026-08-05,Minnesota Twins,Kansas City Royals,9.0,8.5,-118,-102
+824158,2026-08-05,Toronto Blue Jays,Houston Astros,7.5,8.0,-113,-107
+824322,2026-08-05,Tampa Bay Rays,Colorado Rockies,11.5,11.0,-114,-105
+824402,2026-08-05,New York Mets,Cleveland Guardians,8.0,7.5,-109,-111
+824482,2026-08-05,Athletics,Cincinnati Reds,9.5,9.5,-105,-114
+824646,2026-08-05,Los Angeles Dodgers,Chicago Cubs,9.5,10.0,-106,-114
+824728,2026-08-05,Chicago White Sox,Boston Red Sox,8.5,8.0,-117,-103
+824806,2026-08-05,Los Angeles Angels,Baltimore Orioles,8.5,8.0,-105,-115
+824889,2026-08-05,Miami Marlins,Atlanta Braves,8.5,8.5,-103,-117
+825052,2026-08-05,San Diego Padres,Arizona Diamondbacks,9.0,8.5,-111,-109
+823105,2026-08-06,Detroit Tigers,Seattle Mariners,7.5,8.0,-102,-118
+823430,2026-08-06,Washington Nationals,Philadelphia Phillies,8.5,9.0,-106,-113
+823754,2026-08-06,Pittsburgh Pirates,Milwaukee Brewers,7.5,7.5,-106,-114
+824080,2026-08-06,Minnesota Twins,Kansas City Royals,8.5,9.0,-101,-119
+824401,2026-08-06,New York Mets,Cleveland Guardians,7.5,7.0,-109,-110
+824481,2026-08-06,Athletics,Cincinnati Reds,9.0,9.0,-104,-115
+824664,2026-08-06,Toronto Blue Jays,Chicago Cubs,7.5,7.5,-103,-117
+824729,2026-08-06,Chicago White Sox,Boston Red Sox,9.0,8.5,-110,-110
+824804,2026-08-06,Los Angeles Angels,Baltimore Orioles,9.5,9.5,-114,-106
+824885,2026-08-06,Miami Marlins,Atlanta Braves,8.5,9.0,100,-120
+825053,2026-08-06,San Diego Padres,Arizona Diamondbacks,8.5,9.0,-111,-108
+822699,2026-08-07,Cincinnati Reds,Washington Nationals,9.0,8.5,-116,-104
+822863,2026-08-07,Baltimore Orioles,Texas Rangers,8.0,7.5,100,-120
+823024,2026-08-07,Colorado Rockies,St. Louis Cardinals,8.5,8.5,-122,101
+823103,2026-08-07,Tampa Bay Rays,Seattle Mariners,7.0,6.5,-120,100
+823191,2026-08-07,Detroit Tigers,San Francisco Giants,8.5,8.5,-105,-115
+823266,2026-08-07,Houston Astros,San Diego Padres,8.0,8.5,-116,-104
+823349,2026-08-07,New York Mets,Pittsburgh Pirates,8.0,8.5,-103,-116
+823428,2026-08-07,Toronto Blue Jays,Philadelphia Phillies,8.0,7.5,-118,-102
+823515,2026-08-07,Atlanta Braves,New York Yankees,7.0,8.0,-115,-105
+823750,2026-08-07,Minnesota Twins,Milwaukee Brewers,8.0,8.0,-112,-107
+823836,2026-08-07,Los Angeles Angels,Miami Marlins,9.0,9.0,101,-122
+824081,2026-08-07,Chicago Cubs,Kansas City Royals,9.5,9.0,-117,-103
+824566,2026-08-07,Cleveland Guardians,Chicago White Sox,8.0,7.5,-115,-105
+824727,2026-08-07,Athletics,Boston Red Sox,9.0,8.5,-105,-115
+825051,2026-08-07,Los Angeles Dodgers,Arizona Diamondbacks,9.0,9.0,-113,-107
+822701,2026-08-08,Cincinnati Reds,Washington Nationals,8.5,8.5,-114,-105
+822864,2026-08-08,Baltimore Orioles,Texas Rangers,7.0,7.5,-102,-119
+823021,2026-08-08,Colorado Rockies,St. Louis Cardinals,9.0,8.5,-112,-108
+823102,2026-08-08,Tampa Bay Rays,Seattle Mariners,7.5,7.0,-115,-105
+823188,2026-08-08,Detroit Tigers,San Francisco Giants,8.5,8.0,-114,-105
+823267,2026-08-08,Houston Astros,San Diego Padres,7.5,8.0,-105,-115
+823348,2026-08-08,New York Mets,Pittsburgh Pirates,8.5,9.0,-121,101
+823426,2026-08-08,Toronto Blue Jays,Philadelphia Phillies,10.0,9.5,100,-120
+823514,2026-08-08,Atlanta Braves,New York Yankees,7.5,7.5,-115,-105
+823752,2026-08-08,Minnesota Twins,Milwaukee Brewers,8.0,8.0,-113,-107
+823834,2026-08-08,Los Angeles Angels,Miami Marlins,7.5,7.5,103,-125
+824079,2026-08-08,Chicago Cubs,Kansas City Royals,9.5,9.0,-115,-105
+824565,2026-08-08,Cleveland Guardians,Chicago White Sox,8.0,7.0,-108,-112
+824726,2026-08-08,Athletics,Boston Red Sox,9.5,9.0,-105,-115
+825049,2026-08-08,Los Angeles Dodgers,Arizona Diamondbacks,8.5,8.5,-106,-114
+822700,2026-08-09,Cincinnati Reds,Washington Nationals,9.0,9.5,-101,-119
+822862,2026-08-09,Baltimore Orioles,Texas Rangers,8.5,8.0,-116,-104
+823020,2026-08-09,Colorado Rockies,St. Louis Cardinals,9.5,9.0,-119,-101
+823104,2026-08-09,Tampa Bay Rays,Seattle Mariners,7.5,7.5,104,-126
+823190,2026-08-09,Detroit Tigers,San Francisco Giants,7.5,7.5,-108,-112
+823268,2026-08-09,Houston Astros,San Diego Padres,8.5,9.0,-113,-107
+823345,2026-08-09,New York Mets,Pittsburgh Pirates,8.5,8.0,-115,-105
+823425,2026-08-09,Toronto Blue Jays,Philadelphia Phillies,8.5,8.5,-109,-110
+823513,2026-08-09,Atlanta Braves,New York Yankees,8.5,8.5,-108,-112
+823751,2026-08-09,Minnesota Twins,Milwaukee Brewers,7.5,7.0,-121,100
+823835,2026-08-09,Los Angeles Angels,Miami Marlins,8.5,8.5,-104,-116
+824078,2026-08-09,Chicago Cubs,Kansas City Royals,10.0,10.5,-103,-117
+824564,2026-08-09,Cleveland Guardians,Chicago White Sox,8.5,8.5,-107,-112
+824724,2026-08-09,Athletics,Boston Red Sox,10.5,9.0,-117,-103
+825050,2026-08-09,Los Angeles Dodgers,Arizona Diamondbacks,8.5,8.5,-118,-102
+822780,2026-08-10,Boston Red Sox,Toronto Blue Jays,8.0,8.0,-115,-105
+823018,2026-08-10,Philadelphia Phillies,St. Louis Cardinals,9.0,9.0,-110,-110
+823189,2026-08-10,Houston Astros,San Francisco Giants,8.0,8.0,-119,-102
+823265,2026-08-10,Milwaukee Brewers,San Diego Padres,7.5,7.0,-112,-108
+823675,2026-08-10,Baltimore Orioles,Minnesota Twins,8.5,8.5,-112,-107
+823918,2026-08-10,Kansas City Royals,Los Angeles Dodgers,7.5,7.5,104,-125
+823998,2026-08-10,Texas Rangers,Los Angeles Angels,8.5,7.5,-110,-110
+824887,2026-08-10,New York Mets,Atlanta Braves,8.0,8.5,-108,-112
+824969,2026-08-10,Tampa Bay Rays,Athletics,10.0,10.0,-105,-114
+825048,2026-08-10,Colorado Rockies,Arizona Diamondbacks,8.5,8.5,-114,-105
+822697,2026-08-11,Chicago Cubs,Washington Nationals,9.0,9.0,-112,-108
+822778,2026-08-11,Boston Red Sox,Toronto Blue Jays,7.5,6.5,-125,104
+823019,2026-08-11,Philadelphia Phillies,St. Louis Cardinals,8.0,7.5,-114,-106
+823186,2026-08-11,Houston Astros,San Francisco Giants,8.0,8.0,-107,-112
+823264,2026-08-11,Milwaukee Brewers,San Diego Padres,8.0,7.5,-105,-115
+823512,2026-08-11,Seattle Mariners,New York Yankees,8.5,8.0,-106,-114
+823673,2026-08-11,Baltimore Orioles,Minnesota Twins,9.0,9.0,-111,-108
+823832,2026-08-11,Pittsburgh Pirates,Miami Marlins,7.5,7.0,-105,-115
+823917,2026-08-11,Kansas City Royals,Los Angeles Dodgers,8.0,8.0,-114,-105
+823997,2026-08-11,Texas Rangers,Los Angeles Angels,9.0,9.0,-115,-105
+824240,2026-08-11,Cleveland Guardians,Detroit Tigers,8.5,8.5,-105,-115
+824563,2026-08-11,Cincinnati Reds,Chicago White Sox,7.5,7.5,-112,-108
+824886,2026-08-11,New York Mets,Atlanta Braves,8.0,8.5,-108,-112
+824970,2026-08-11,Tampa Bay Rays,Athletics,10.0,10.5,-107,-113
+825046,2026-08-11,Colorado Rockies,Arizona Diamondbacks,9.0,9.5,101,-122
+822698,2026-08-12,Chicago Cubs,Washington Nationals,9.5,9.5,-115,-105
+822779,2026-08-12,Boston Red Sox,Toronto Blue Jays,7.5,7.0,-120,-101
+823017,2026-08-12,Philadelphia Phillies,St. Louis Cardinals,8.5,8.0,-103,-117
+823187,2026-08-12,Houston Astros,San Francisco Giants,8.5,8.5,-102,-118
+823263,2026-08-12,Milwaukee Brewers,San Diego Padres,8.0,8.0,-113,-107
+823511,2026-08-12,Seattle Mariners,New York Yankees,8.5,8.5,-105,-114
+823672,2026-08-12,Baltimore Orioles,Minnesota Twins,8.5,9.0,-101,-119
+823833,2026-08-12,Pittsburgh Pirates,Miami Marlins,8.5,8.0,-112,-108
+823916,2026-08-12,Kansas City Royals,Los Angeles Dodgers,9.5,9.0,-110,-110
+823994,2026-08-12,Texas Rangers,Los Angeles Angels,9.0,9.0,102,-122
+824241,2026-08-12,Cleveland Guardians,Detroit Tigers,7.5,8.0,-113,-106
+824562,2026-08-12,Cincinnati Reds,Chicago White Sox,9.5,8.5,-123,102
+824883,2026-08-12,New York Mets,Atlanta Braves,8.5,8.5,-120,-101
+824967,2026-08-12,Tampa Bay Rays,Athletics,9.5,9.0,-113,-107
+825047,2026-08-12,Colorado Rockies,Arizona Diamondbacks,9.5,9.0,-118,-102
+822696,2026-08-13,Chicago Cubs,Washington Nationals,8.5,8.5,-112,-107
+822776,2026-08-13,Boston Red Sox,Toronto Blue Jays,8.5,7.5,-112,-107
+823508,2026-08-13,Seattle Mariners,New York Yankees,7.5,7.5,-107,-112
+823669,2026-08-13,Philadelphia Phillies,Minnesota Twins,8.5,9.0,-101,-119
+823829,2026-08-13,Pittsburgh Pirates,Miami Marlins,8.0,8.0,-107,-112
+823915,2026-08-13,Milwaukee Brewers,Los Angeles Dodgers,8.5,8.0,-108,-112
+823995,2026-08-13,Texas Rangers,Los Angeles Angels,8.0,7.0,-123,102
+824238,2026-08-13,Cleveland Guardians,Detroit Tigers,8.0,8.0,-107,-112
+824561,2026-08-13,Cincinnati Reds,Chicago White Sox,8.5,8.5,-105,-115
+822777,2026-08-14,New York Yankees,Toronto Blue Jays,8.0,7.5,-119,-101
+822942,2026-08-14,Baltimore Orioles,Tampa Bay Rays,8.0,8.0,-116,-104
+823185,2026-08-14,Colorado Rockies,San Francisco Giants,8.0,7.5,-108,-112
+823346,2026-08-14,Boston Red Sox,Pittsburgh Pirates,8.5,8.0,-102,-118
+823591,2026-08-14,Washington Nationals,New York Mets,9.0,8.5,-116,-104
+823913,2026-08-14,Milwaukee Brewers,Los Angeles Dodgers,8.0,7.5,-112,-108
+823993,2026-08-14,Kansas City Royals,Los Angeles Angels,9.0,8.5,-108,-112
+824159,2026-08-14,Seattle Mariners,Houston Astros,8.0,8.0,-112,-107
+824237,2026-08-14,Chicago White Sox,Detroit Tigers,8.5,8.5,-108,-112
+824399,2026-08-14,San Diego Padres,Cleveland Guardians,7.5,7.0,-118,-102
+824479,2026-08-14,Miami Marlins,Cincinnati Reds,7.5,7.5,-118,-102
+824643,2026-08-14,St. Louis Cardinals,Chicago Cubs,8.0,8.0,-106,-114
+824882,2026-08-14,Arizona Diamondbacks,Atlanta Braves,7.5,8.0,-110,-110
+824968,2026-08-14,Texas Rangers,Athletics,9.5,9.5,-110,-110
+822775,2026-08-15,New York Yankees,Toronto Blue Jays,7.5,7.0,-114,-105
+822941,2026-08-15,Baltimore Orioles,Tampa Bay Rays,8.0,7.5,102,-123
+823184,2026-08-15,Colorado Rockies,San Francisco Giants,8.0,7.5,-114,-106
+823347,2026-08-15,Boston Red Sox,Pittsburgh Pirates,8.0,7.5,-115,-105
+823588,2026-08-15,Washington Nationals,New York Mets,8.5,7.5,-117,-103
+823671,2026-08-15,Philadelphia Phillies,Minnesota Twins,8.0,8.0,-115,-105
+823914,2026-08-15,Milwaukee Brewers,Los Angeles Dodgers,7.5,7.5,-105,-115
+823990,2026-08-15,Kansas City Royals,Los Angeles Angels,8.5,8.0,-102,-118
+824157,2026-08-15,Seattle Mariners,Houston Astros,8.5,8.5,-108,-112
+824239,2026-08-15,Chicago White Sox,Detroit Tigers,8.0,8.0,-103,-117
+824400,2026-08-15,San Diego Padres,Cleveland Guardians,8.0,8.5,-112,-107
+824480,2026-08-15,Miami Marlins,Cincinnati Reds,9.0,9.0,-110,-110
+824644,2026-08-15,St. Louis Cardinals,Chicago Cubs,9.0,9.0,-110,-109
+824884,2026-08-15,Arizona Diamondbacks,Atlanta Braves,8.5,9.0,-109,-111
+824966,2026-08-15,Texas Rangers,Athletics,9.5,9.5,101,-122
+822774,2026-08-16,New York Yankees,Toronto Blue Jays,7.5,6.5,-121,101
+822940,2026-08-16,Baltimore Orioles,Tampa Bay Rays,7.5,7.0,-119,-102
+823182,2026-08-16,Colorado Rockies,San Francisco Giants,8.5,8.0,-106,-114
+823344,2026-08-16,Boston Red Sox,Pittsburgh Pirates,8.0,8.0,-115,-105
+823590,2026-08-16,Washington Nationals,New York Mets,8.5,8.5,-113,-107
+823670,2026-08-16,Philadelphia Phillies,Minnesota Twins,9.5,9.5,-102,-118
+823912,2026-08-16,Milwaukee Brewers,Los Angeles Dodgers,7.5,7.5,101,-122
+823991,2026-08-16,Kansas City Royals,Los Angeles Angels,10.0,8.5,-110,-110
+824156,2026-08-16,Seattle Mariners,Houston Astros,8.0,8.0,-102,-118
+824236,2026-08-16,Chicago White Sox,Detroit Tigers,8.0,8.0,-108,-111
+824397,2026-08-16,San Diego Padres,Cleveland Guardians,8.0,8.0,-114,-106
+824477,2026-08-16,Miami Marlins,Cincinnati Reds,9.0,8.5,-102,-119
+824642,2026-08-16,St. Louis Cardinals,Chicago Cubs,9.0,9.0,-104,-115
+824880,2026-08-16,Arizona Diamondbacks,Atlanta Braves,8.5,9.0,-114,-105
+824965,2026-08-16,Texas Rangers,Athletics,10.5,9.5,101,-121
+822939,2026-08-17,Baltimore Orioles,Tampa Bay Rays,8.0,7.5,-117,-103
+823343,2026-08-17,Detroit Tigers,Pittsburgh Pirates,8.0,8.5,-110,-110
+823427,2026-08-17,Miami Marlins,Philadelphia Phillies,8.0,8.5,-105,-115
+823589,2026-08-17,San Diego Padres,New York Mets,8.0,7.5,-112,-108
+823668,2026-08-17,Atlanta Braves,Minnesota Twins,8.5,9.0,-118,-102
+824077,2026-08-17,Athletics,Kansas City Royals,9.0,9.0,-105,-115
+824320,2026-08-17,Los Angeles Dodgers,Colorado Rockies,11.0,11.0,-101,-119
+824478,2026-08-17,St. Louis Cardinals,Cincinnati Reds,9.0,9.0,-109,-111
+824514,2026-08-17,St. Louis Cardinals,Cincinnati Reds,9.5,9.5,-102,-118
+824641,2026-08-17,Chicago White Sox,Chicago Cubs,8.0,8.0,-114,-106
+824725,2026-08-17,Arizona Diamondbacks,Boston Red Sox,9.0,9.0,102,-122
+822859,2026-08-18,Washington Nationals,Texas Rangers,9.0,7.5,-115,-104
+822938,2026-08-18,Toronto Blue Jays,Tampa Bay Rays,7.5,7.5,-103,-117
+823341,2026-08-18,Detroit Tigers,Pittsburgh Pirates,8.0,8.0,-114,-105
+823423,2026-08-18,Miami Marlins,Philadelphia Phillies,8.5,8.0,-116,-104
+823586,2026-08-18,San Diego Padres,New York Mets,8.5,8.5,-112,-108
+823667,2026-08-18,Atlanta Braves,Minnesota Twins,8.5,9.0,-111,-108
+823749,2026-08-18,Seattle Mariners,Milwaukee Brewers,8.0,7.5,-115,-105
+824075,2026-08-18,Athletics,Kansas City Royals,10.0,9.0,-110,-110
+824154,2026-08-18,Los Angeles Angels,Houston Astros,9.0,9.0,-119,-101
+824319,2026-08-18,Los Angeles Dodgers,Colorado Rockies,12.0,11.5,-115,-105
+824398,2026-08-18,San Francisco Giants,Cleveland Guardians,8.0,8.0,-112,-107
+824475,2026-08-18,St. Louis Cardinals,Cincinnati Reds,8.5,9.0,-102,-119
+824639,2026-08-18,Chicago White Sox,Chicago Cubs,8.0,9.5,100,-120
+824723,2026-08-18,Arizona Diamondbacks,Boston Red Sox,8.5,7.5,-113,-107
+824803,2026-08-18,New York Yankees,Baltimore Orioles,8.5,8.5,-112,-107
+822860,2026-08-19,Washington Nationals,Texas Rangers,7.5,7.5,-112,-107
+822937,2026-08-19,Toronto Blue Jays,Tampa Bay Rays,8.0,7.0,-114,-105
+823342,2026-08-19,Detroit Tigers,Pittsburgh Pirates,8.0,8.5,-107,-112
+823424,2026-08-19,Miami Marlins,Philadelphia Phillies,8.5,9.0,-105,-115
+823587,2026-08-19,San Diego Padres,New York Mets,8.5,8.5,-114,-106
+823664,2026-08-19,Atlanta Braves,Minnesota Twins,8.5,9.0,-107,-112
+823748,2026-08-19,Seattle Mariners,Milwaukee Brewers,7.5,7.5,-107,-112
+824076,2026-08-19,Athletics,Kansas City Royals,9.0,8.5,-120,-101
+824155,2026-08-19,Los Angeles Angels,Houston Astros,8.5,8.5,-109,-110
+824318,2026-08-19,Los Angeles Dodgers,Colorado Rockies,11.5,11.5,-102,-118
+824394,2026-08-19,San Francisco Giants,Cleveland Guardians,7.0,7.0,-126,104
+824476,2026-08-19,St. Louis Cardinals,Cincinnati Reds,8.5,8.5,-103,-117
+824640,2026-08-19,Chicago White Sox,Chicago Cubs,8.0,7.5,-112,-108
+824722,2026-08-19,Arizona Diamondbacks,Boston Red Sox,8.5,8.5,-105,-114
+824801,2026-08-19,New York Yankees,Baltimore Orioles,9.0,9.0,-120,100
+822861,2026-08-20,Washington Nationals,Texas Rangers,7.5,7.5,-105,-115
+822934,2026-08-20,Toronto Blue Jays,Tampa Bay Rays,8.0,7.5,101,-121
+823747,2026-08-20,Seattle Mariners,Milwaukee Brewers,8.0,8.0,-103,-117
+824074,2026-08-20,Athletics,Kansas City Royals,8.5,8.0,-115,-105
+824153,2026-08-20,Los Angeles Angels,Houston Astros,9.0,8.0,-112,-107
+824395,2026-08-20,San Francisco Giants,Cleveland Guardians,7.5,7.0,103,-125
+824474,2026-08-20,St. Louis Cardinals,Cincinnati Reds,9.0,9.0,-102,-118
+824589,2026-08-20,Atlanta Braves,Chicago White Sox,8.5,8.5,-120,100
+824802,2026-08-20,New York Yankees,Baltimore Orioles,8.0,7.5,-101,-120
+822857,2026-08-21,Los Angeles Angels,Texas Rangers,7.5,7.5,102,-123
+823101,2026-08-21,Chicago Cubs,Seattle Mariners,8.0,7.5,-113,-107
+823262,2026-08-21,Minnesota Twins,San Diego Padres,8.0,8.0,-118,-102
+823420,2026-08-21,St. Louis Cardinals,Philadelphia Phillies,8.0,8.0,-112,-108
+823510,2026-08-21,Toronto Blue Jays,New York Yankees,7.5,7.0,-106,-114
+823746,2026-08-21,Atlanta Braves,Milwaukee Brewers,6.5,6.0,-105,-115
+823830,2026-08-21,Washington Nationals,Miami Marlins,8.0,7.5,-117,-103
+823911,2026-08-21,Pittsburgh Pirates,Los Angeles Dodgers,8.0,8.0,-114,-106
+824072,2026-08-21,Detroit Tigers,Kansas City Royals,8.0,8.0,-117,-103
+824152,2026-08-21,Athletics,Houston Astros,8.5,8.5,-110,-109
+824317,2026-08-21,Cleveland Guardians,Colorado Rockies,11.0,10.5,-112,-108
+824559,2026-08-21,New York Mets,Chicago White Sox,8.0,8.0,-102,-118
+824721,2026-08-21,San Francisco Giants,Boston Red Sox,8.0,7.5,103,-124
+824800,2026-08-21,Tampa Bay Rays,Baltimore Orioles,8.5,7.5,-111,-109
+825045,2026-08-21,Cincinnati Reds,Arizona Diamondbacks,8.5,8.5,-102,-118
+822858,2026-08-22,Los Angeles Angels,Texas Rangers,8.0,8.0,-120,-101
+823100,2026-08-22,Chicago Cubs,Seattle Mariners,8.0,7.5,-103,-117
+823261,2026-08-22,Minnesota Twins,San Diego Padres,8.0,8.0,-108,-112
+823422,2026-08-22,St. Louis Cardinals,Philadelphia Phillies,9.0,9.0,-115,-104
+823509,2026-08-22,Toronto Blue Jays,New York Yankees,7.0,6.5,-115,-104
+823743,2026-08-22,Atlanta Braves,Milwaukee Brewers,8.0,8.0,-107,-112
+823831,2026-08-22,Washington Nationals,Miami Marlins,8.0,7.5,-101,-119
+823910,2026-08-22,Pittsburgh Pirates,Los Angeles Dodgers,7.5,7.5,-112,-108
+824073,2026-08-22,Detroit Tigers,Kansas City Royals,8.5,8.5,-102,-118
+824151,2026-08-22,Athletics,Houston Astros,8.0,8.0,-105,-114
+824316,2026-08-22,Cleveland Guardians,Colorado Rockies,11.0,11.0,-102,-118
+824560,2026-08-22,New York Mets,Chicago White Sox,8.5,8.5,-114,-106
+824718,2026-08-22,San Francisco Giants,Boston Red Sox,8.5,8.0,-112,-108
+824798,2026-08-22,Tampa Bay Rays,Baltimore Orioles,8.0,8.5,-102,-118
+825044,2026-08-22,Cincinnati Reds,Arizona Diamondbacks,8.0,8.5,-108,-112
+822856,2026-08-23,Los Angeles Angels,Texas Rangers,8.5,8.0,-105,-115
+823099,2026-08-23,Chicago Cubs,Seattle Mariners,7.5,7.5,-110,-110
+823258,2026-08-23,Minnesota Twins,San Diego Padres,8.5,8.5,-122,102
+823421,2026-08-23,St. Louis Cardinals,Philadelphia Phillies,8.0,8.0,-117,-103
+823507,2026-08-23,Toronto Blue Jays,New York Yankees,8.0,8.0,-118,-102
+823745,2026-08-23,Atlanta Braves,Milwaukee Brewers,7.5,8.0,-102,-118
+823827,2026-08-23,Washington Nationals,Miami Marlins,8.5,8.0,-118,-102
+823909,2026-08-23,Pittsburgh Pirates,Los Angeles Dodgers,8.5,8.5,-112,-108
+824071,2026-08-23,Detroit Tigers,Kansas City Royals,8.5,8.5,-108,-112
+824150,2026-08-23,Athletics,Houston Astros,9.0,8.5,-120,100
+824315,2026-08-23,Cleveland Guardians,Colorado Rockies,11.0,11.0,101,-121
+824558,2026-08-23,New York Mets,Chicago White Sox,8.0,8.5,-103,-117
+824720,2026-08-23,San Francisco Giants,Boston Red Sox,8.5,8.5,-111,-108
+824799,2026-08-23,Tampa Bay Rays,Baltimore Orioles,8.5,8.5,-122,102
+825043,2026-08-23,Cincinnati Reds,Arizona Diamondbacks,8.5,8.5,-120,100
+822695,2026-08-24,Colorado Rockies,Washington Nationals,8.5,8.0,-118,-102
+823097,2026-08-24,Philadelphia Phillies,Seattle Mariners,6.5,6.5,-122,101
+823183,2026-08-24,Cincinnati Reds,San Francisco Giants,8.0,7.5,-103,-117
+823260,2026-08-24,Pittsburgh Pirates,San Diego Padres,7.5,7.5,-102,-118
+823828,2026-08-24,Boston Red Sox,Miami Marlins,7.0,7.0,-117,-103
+823992,2026-08-24,Cleveland Guardians,Los Angeles Angels,8.0,7.0,-120,100
+824235,2026-08-24,Tampa Bay Rays,Detroit Tigers,7.5,7.5,-114,-106
+824557,2026-08-24,Texas Rangers,Chicago White Sox,8.0,8.0,-115,-105
+824964,2026-08-24,Minnesota Twins,Athletics,10.0,11.5,100,-120
+825041,2026-08-24,Chicago Cubs,Arizona Diamondbacks,9.0,9.0,-110,-110
+822693,2026-08-25,Colorado Rockies,Washington Nationals,8.5,8.5,-114,-106
+822773,2026-08-25,Kansas City Royals,Toronto Blue Jays,8.5,8.0,-115,-105
+823016,2026-08-25,Baltimore Orioles,St. Louis Cardinals,8.5,8.0,-105,-115
+823098,2026-08-25,Philadelphia Phillies,Seattle Mariners,7.5,8.0,-110,-110
+823181,2026-08-25,Cincinnati Reds,San Francisco Giants,8.0,7.5,-114,-106
+823259,2026-08-25,Pittsburgh Pirates,San Diego Padres,7.5,7.0,-122,101
+823505,2026-08-25,Houston Astros,New York Yankees,9.0,9.0,102,-122
+823585,2026-08-25,Milwaukee Brewers,New York Mets,7.5,7.5,100,-120
+823826,2026-08-25,Boston Red Sox,Miami Marlins,7.5,7.0,-118,-102
+823989,2026-08-25,Cleveland Guardians,Los Angeles Angels,7.5,7.0,102,-122
+824233,2026-08-25,Tampa Bay Rays,Detroit Tigers,7.5,8.0,-102,-118
+824556,2026-08-25,Texas Rangers,Chicago White Sox,8.0,7.0,-122,101
+824881,2026-08-25,Los Angeles Dodgers,Atlanta Braves,8.0,8.5,-118,-102
+824962,2026-08-25,Minnesota Twins,Athletics,9.5,9.5,-118,-102
+825042,2026-08-25,Chicago Cubs,Arizona Diamondbacks,8.0,8.5,-102,-118
+822692,2026-08-26,Colorado Rockies,Washington Nationals,9.0,9.0,-110,-110
+822772,2026-08-26,Kansas City Royals,Toronto Blue Jays,8.5,8.5,-105,-114
+823015,2026-08-26,Baltimore Orioles,St. Louis Cardinals,8.0,8.5,-105,-115
+823096,2026-08-26,Philadelphia Phillies,Seattle Mariners,7.0,7.0,-109,-111
+823180,2026-08-26,Cincinnati Reds,San Francisco Giants,8.0,7.0,-123,102
+823255,2026-08-26,Pittsburgh Pirates,San Diego Padres,8.0,8.5,-102,-119
+823506,2026-08-26,Houston Astros,New York Yankees,9.0,9.0,102,-122
+823584,2026-08-26,Milwaukee Brewers,New York Mets,8.5,8.5,-102,-118
+823825,2026-08-26,Boston Red Sox,Miami Marlins,7.5,7.5,-110,-110
+823988,2026-08-26,Cleveland Guardians,Los Angeles Angels,9.0,8.0,-110,-109
+824234,2026-08-26,Tampa Bay Rays,Detroit Tigers,8.0,7.5,-106,-113
+824555,2026-08-26,Texas Rangers,Chicago White Sox,8.0,8.0,-108,-112
+824878,2026-08-26,Los Angeles Dodgers,Atlanta Braves,8.5,8.5,-122,101
+824963,2026-08-26,Minnesota Twins,Athletics,10.0,10.5,-103,-116
+825039,2026-08-26,Chicago Cubs,Arizona Diamondbacks,8.5,8.5,-102,-119
+822694,2026-08-27,Colorado Rockies,Washington Nationals,9.0,9.5,-118,-102
+822771,2026-08-27,Kansas City Royals,Toronto Blue Jays,8.0,8.5,-103,-117
+823014,2026-08-27,Baltimore Orioles,St. Louis Cardinals,8.0,8.0,-109,-110
+823179,2026-08-27,Arizona Diamondbacks,San Francisco Giants,8.0,8.5,-102,-118
+823503,2026-08-27,Houston Astros,New York Yankees,8.0,8.0,-109,-110
+823581,2026-08-27,Milwaukee Brewers,New York Mets,7.0,7.0,-108,-112
+824879,2026-08-27,Los Angeles Dodgers,Atlanta Braves,7.0,6.5,-103,-117
+822691,2026-08-28,Miami Marlins,Washington Nationals,8.5,8.5,-105,-115
+822769,2026-08-28,Seattle Mariners,Toronto Blue Jays,7.5,7.0,-102,-119
+822935,2026-08-28,San Diego Padres,Tampa Bay Rays,7.5,7.5,-105,-115
+823013,2026-08-28,Pittsburgh Pirates,St. Louis Cardinals,8.0,7.5,-108,-112
+823178,2026-08-28,Arizona Diamondbacks,San Francisco Giants,7.5,8.0,-112,-108
+823504,2026-08-28,Boston Red Sox,New York Yankees,8.0,7.0,-114,-106
+823583,2026-08-28,Houston Astros,New York Mets,7.5,7.5,-112,-108
+823666,2026-08-28,Chicago White Sox,Minnesota Twins,9.0,9.0,100,-120
+823744,2026-08-28,Texas Rangers,Milwaukee Brewers,7.5,7.5,-118,-102
+823985,2026-08-28,Philadelphia Phillies,Los Angeles Angels,8.5,7.5,-112,-108
+824231,2026-08-28,Los Angeles Dodgers,Detroit Tigers,7.5,7.5,101,-122
+824396,2026-08-28,Kansas City Royals,Cleveland Guardians,8.0,7.5,-102,-118
+824638,2026-08-28,Cincinnati Reds,Chicago Cubs,8.0,9.0,-103,-117
+824877,2026-08-28,Colorado Rockies,Atlanta Braves,8.5,9.0,-109,-111
+824960,2026-08-28,Baltimore Orioles,Athletics,9.5,9.5,101,-122
+822690,2026-08-29,Miami Marlins,Washington Nationals,7.5,8.0,-108,-111
+822770,2026-08-29,Seattle Mariners,Toronto Blue Jays,7.5,7.5,-110,-110
+822936,2026-08-29,San Diego Padres,Tampa Bay Rays,7.5,8.0,-108,-112
+823011,2026-08-29,Pittsburgh Pirates,St. Louis Cardinals,8.0,8.0,-114,-106
+823176,2026-08-29,Arizona Diamondbacks,San Francisco Giants,7.5,8.0,-112,-108
+823177,2026-08-29,Arizona Diamondbacks,San Francisco Giants,7.5,8.5,-107,-112
+823501,2026-08-29,Boston Red Sox,New York Yankees,7.5,7.0,-125,104
+823539,2026-08-29,Boston Red Sox,New York Yankees,8.0,7.5,-112,-108
+823582,2026-08-29,Houston Astros,New York Mets,8.0,8.0,-114,-105
+823665,2026-08-29,Chicago White Sox,Minnesota Twins,9.5,9.0,-113,-106
+823741,2026-08-29,Texas Rangers,Milwaukee Brewers,8.0,8.0,-112,-108
+823986,2026-08-29,Philadelphia Phillies,Los Angeles Angels,8.0,8.5,-104,-116
+824230,2026-08-29,Los Angeles Dodgers,Detroit Tigers,7.5,7.0,-120,100
+824392,2026-08-29,Kansas City Royals,Cleveland Guardians,8.0,8.0,-105,-114
+824637,2026-08-29,Cincinnati Reds,Chicago Cubs,8.5,9.5,-107,-113
+824874,2026-08-29,Colorado Rockies,Atlanta Braves,9.0,8.5,-120,100
+824961,2026-08-29,Baltimore Orioles,Athletics,9.5,10.0,-104,-115
+822688,2026-08-30,Miami Marlins,Washington Nationals,9.0,9.5,101,-122
+822766,2026-08-30,Seattle Mariners,Toronto Blue Jays,8.0,8.0,-108,-112
+822933,2026-08-30,San Diego Padres,Tampa Bay Rays,7.5,7.0,-114,-105
+823010,2026-08-30,Pittsburgh Pirates,St. Louis Cardinals,8.5,7.5,-118,-102
+823502,2026-08-30,Boston Red Sox,New York Yankees,8.5,8.0,-110,-110
+823580,2026-08-30,Houston Astros,New York Mets,8.5,9.0,-110,-110
+823662,2026-08-30,Chicago White Sox,Minnesota Twins,8.5,9.0,100,-120
+823740,2026-08-30,Texas Rangers,Milwaukee Brewers,8.5,8.5,-122,101
+823987,2026-08-30,Philadelphia Phillies,Los Angeles Angels,8.5,7.5,-117,-103
+824232,2026-08-30,Los Angeles Dodgers,Detroit Tigers,7.5,7.5,100,-121
+824393,2026-08-30,Kansas City Royals,Cleveland Guardians,7.5,7.5,102,-123
+824636,2026-08-30,Cincinnati Reds,Chicago Cubs,9.0,9.5,102,-122
+824876,2026-08-30,Colorado Rockies,Atlanta Braves,8.5,8.5,-107,-113
+824959,2026-08-30,Baltimore Orioles,Athletics,10.5,10.0,-108,-112
+822689,2026-08-31,Miami Marlins,Washington Nationals,9.0,8.5,-115,-105
+822855,2026-08-31,Athletics,Texas Rangers,7.5,7.5,-102,-118
+822932,2026-08-31,New York Mets,Tampa Bay Rays,8.0,8.0,-102,-118
+823663,2026-08-31,Detroit Tigers,Minnesota Twins,8.5,9.0,-102,-118
+823982,2026-08-31,New York Yankees,Los Angeles Angels,8.5,8.0,-107,-113
+824149,2026-08-31,Chicago White Sox,Houston Astros,8.5,8.5,-114,-105
+824314,2026-08-31,Baltimore Orioles,Colorado Rockies,11.0,11.0,-108,-112
+824473,2026-08-31,San Diego Padres,Cincinnati Reds,9.0,9.0,-104,-115
+824635,2026-08-31,Milwaukee Brewers,Chicago Cubs,9.5,9.5,-103,-117
+824719,2026-08-31,Seattle Mariners,Boston Red Sox,8.0,7.5,-110,-109
+824911,2026-08-31,San Francisco Giants,Atlanta Braves,8.0,9.0,-115,-105
+825040,2026-08-31,Philadelphia Phillies,Arizona Diamondbacks,8.0,8.0,-117,-102
+822687,2026-09-01,Atlanta Braves,Washington Nationals,9.5,10.0,-105,-115
+822854,2026-09-01,Athletics,Texas Rangers,7.5,7.5,-114,-105
+822929,2026-09-01,New York Mets,Tampa Bay Rays,8.0,7.5,-115,-104
+823340,2026-09-01,San Francisco Giants,Pittsburgh Pirates,7.5,7.5,-108,-112
+823661,2026-09-01,Detroit Tigers,Minnesota Twins,8.5,8.5,-109,-110
+823908,2026-09-01,St. Louis Cardinals,Los Angeles Dodgers,9.0,9.0,-101,-119
+823984,2026-09-01,New York Yankees,Los Angeles Angels,8.0,7.0,-120,100
+824070,2026-09-01,Miami Marlins,Kansas City Royals,9.5,10.0,-110,-110
+824148,2026-09-01,Chicago White Sox,Houston Astros,8.5,8.5,-112,-108
+824313,2026-09-01,Baltimore Orioles,Colorado Rockies,11.0,11.0,-121,100
+824391,2026-09-01,Toronto Blue Jays,Cleveland Guardians,8.0,8.0,-106,-114
+824472,2026-09-01,San Diego Padres,Cincinnati Reds,9.5,9.0,-119,-101
+824633,2026-09-01,Milwaukee Brewers,Chicago Cubs,10.5,10.0,-112,-108
+824716,2026-09-01,Seattle Mariners,Boston Red Sox,8.5,7.0,-123,102
+825038,2026-09-01,Philadelphia Phillies,Arizona Diamondbacks,8.0,7.5,-102,-118
+822686,2026-09-02,Atlanta Braves,Washington Nationals,9.0,9.5,-105,-114
+822851,2026-09-02,Athletics,Texas Rangers,7.5,7.5,-119,-101
+822931,2026-09-02,New York Mets,Tampa Bay Rays,8.0,8.0,-112,-108
+823339,2026-09-02,San Francisco Giants,Pittsburgh Pirates,8.5,9.0,-106,-113
+823660,2026-09-02,Detroit Tigers,Minnesota Twins,9.0,8.5,-115,-105
+823906,2026-09-02,St. Louis Cardinals,Los Angeles Dodgers,7.5,8.0,-111,-109
+823983,2026-09-02,New York Yankees,Los Angeles Angels,7.0,6.5,-112,-108
+824068,2026-09-02,Miami Marlins,Kansas City Royals,8.5,9.0,-109,-111
+824147,2026-09-02,Chicago White Sox,Houston Astros,8.5,8.5,-110,-110
+824312,2026-09-02,Baltimore Orioles,Colorado Rockies,11.5,11.5,100,-120
+824390,2026-09-02,Toronto Blue Jays,Cleveland Guardians,7.0,7.0,-125,104
+824470,2026-09-02,San Diego Padres,Cincinnati Reds,9.5,9.5,-105,-114
+824634,2026-09-02,Milwaukee Brewers,Chicago Cubs,8.0,8.5,-117,-103
+824717,2026-09-02,Seattle Mariners,Boston Red Sox,8.5,8.5,-107,-112
+825037,2026-09-02,Philadelphia Phillies,Arizona Diamondbacks,9.5,8.5,-122,101
+822853,2026-09-03,Tampa Bay Rays,Texas Rangers,8.0,8.0,-102,-119
+823095,2026-09-03,Athletics,Seattle Mariners,7.5,7.5,-107,-113
+823337,2026-09-03,San Francisco Giants,Pittsburgh Pirates,8.5,9.0,-108,-112
+823907,2026-09-03,St. Louis Cardinals,Los Angeles Dodgers,8.0,7.5,100,-120
+824069,2026-09-03,Miami Marlins,Kansas City Royals,8.5,9.0,-119,-101
+824144,2026-09-03,Chicago White Sox,Houston Astros,8.5,8.5,-110,-109
+824388,2026-09-03,Toronto Blue Jays,Cleveland Guardians,7.5,8.0,-102,-118
+824632,2026-09-03,Milwaukee Brewers,Chicago Cubs,8.5,8.5,-106,-114
+824796,2026-09-03,Boston Red Sox,Baltimore Orioles,8.0,8.5,-105,-114
+822852,2026-09-04,Tampa Bay Rays,Texas Rangers,8.0,8.5,-112,-108
+823093,2026-09-04,Athletics,Seattle Mariners,7.5,7.0,-120,100
+823256,2026-09-04,New York Yankees,San Diego Padres,7.5,7.0,-127,105
+823338,2026-09-04,Los Angeles Angels,Pittsburgh Pirates,8.5,9.0,101,-122
+823418,2026-09-04,Atlanta Braves,Philadelphia Phillies,7.0,7.0,-102,-119
+823579,2026-09-04,San Francisco Giants,New York Mets,8.0,7.5,-113,-107
+823824,2026-09-04,Chicago Cubs,Miami Marlins,7.5,8.0,-112,-108
+823905,2026-09-04,Washington Nationals,Los Angeles Dodgers,8.5,8.0,-110,-110
+824067,2026-09-04,Toronto Blue Jays,Kansas City Royals,9.5,10.0,-105,-114
+824146,2026-09-04,Arizona Diamondbacks,Houston Astros,8.5,9.0,-104,-116
+824311,2026-09-04,St. Louis Cardinals,Colorado Rockies,11.5,11.0,-108,-112
+824387,2026-09-04,Detroit Tigers,Cleveland Guardians,8.5,7.5,-118,-102
+824424,2026-09-04,Detroit Tigers,Cleveland Guardians,7.5,8.0,-118,-102
+824471,2026-09-04,Milwaukee Brewers,Cincinnati Reds,9.5,9.5,-107,-112
+824554,2026-09-04,Minnesota Twins,Chicago White Sox,9.0,9.0,-118,-102
+824797,2026-09-04,Boston Red Sox,Baltimore Orioles,8.5,8.0,-117,-103
+822850,2026-09-05,Tampa Bay Rays,Texas Rangers,7.0,7.0,104,-126
+823094,2026-09-05,Athletics,Seattle Mariners,8.0,7.5,-109,-110
+823257,2026-09-05,New York Yankees,San Diego Padres,7.5,7.5,-114,-106
+823335,2026-09-05,Los Angeles Angels,Pittsburgh Pirates,7.5,7.5,-112,-108
+823419,2026-09-05,Atlanta Braves,Philadelphia Phillies,8.0,8.0,-115,-104
+823577,2026-09-05,San Francisco Giants,New York Mets,8.0,8.0,-107,-112
+823823,2026-09-05,Chicago Cubs,Miami Marlins,8.0,8.5,-102,-118
+823904,2026-09-05,Washington Nationals,Los Angeles Dodgers,8.0,7.0,-105,-114
+824066,2026-09-05,Toronto Blue Jays,Kansas City Royals,9.5,9.5,-104,-115
+824145,2026-09-05,Arizona Diamondbacks,Houston Astros,8.5,9.0,100,-120
+824310,2026-09-05,St. Louis Cardinals,Colorado Rockies,11.0,11.0,100,-120
+824389,2026-09-05,Detroit Tigers,Cleveland Guardians,7.0,7.0,-102,-119
+824468,2026-09-05,Milwaukee Brewers,Cincinnati Reds,9.5,9.0,-114,-106
+824553,2026-09-05,Minnesota Twins,Chicago White Sox,8.5,8.0,-118,-102
+824795,2026-09-05,Boston Red Sox,Baltimore Orioles,8.0,7.5,-118,-102
+822848,2026-09-06,Tampa Bay Rays,Texas Rangers,7.5,7.5,-108,-111
+823091,2026-09-06,Athletics,Seattle Mariners,7.5,7.0,-114,-105
+823253,2026-09-06,New York Yankees,San Diego Padres,7.0,7.0,-105,-114
+823336,2026-09-06,Los Angeles Angels,Pittsburgh Pirates,7.5,7.0,-117,-103
+823417,2026-09-06,Atlanta Braves,Philadelphia Phillies,8.0,8.0,-112,-108
+823578,2026-09-06,San Francisco Giants,New York Mets,9.0,8.0,-113,-107
+823822,2026-09-06,Chicago Cubs,Miami Marlins,8.0,8.0,-117,-103
+823903,2026-09-06,Washington Nationals,Los Angeles Dodgers,8.5,8.5,-107,-112
+824065,2026-09-06,Toronto Blue Jays,Kansas City Royals,10.0,9.5,100,-120
+824142,2026-09-06,Arizona Diamondbacks,Houston Astros,7.5,8.0,-111,-108
+824309,2026-09-06,St. Louis Cardinals,Colorado Rockies,11.0,11.0,-113,-106
+824385,2026-09-06,Detroit Tigers,Cleveland Guardians,7.5,7.0,101,-122
+824469,2026-09-06,Milwaukee Brewers,Cincinnati Reds,9.0,8.5,-105,-114
+824552,2026-09-06,Minnesota Twins,Chicago White Sox,8.0,8.5,-115,-105
+824794,2026-09-06,Boston Red Sox,Baltimore Orioles,8.5,7.0,-125,104
+823175,2026-09-07,St. Louis Cardinals,San Francisco Giants,7.5,8.5,-106,-114
+823254,2026-09-07,Washington Nationals,San Diego Padres,8.0,8.5,-102,-118
+823415,2026-09-07,Atlanta Braves,Philadelphia Phillies,8.0,7.5,-114,-105
+823742,2026-09-07,Chicago Cubs,Milwaukee Brewers,8.5,8.0,-118,-102
+823820,2026-09-07,New York Mets,Miami Marlins,7.5,8.0,-120,-101
+823902,2026-09-07,Cincinnati Reds,Los Angeles Dodgers,8.0,8.5,-105,-115
+824062,2026-09-07,Arizona Diamondbacks,Kansas City Royals,9.0,9.5,100,-120
+824229,2026-09-07,Minnesota Twins,Detroit Tigers,8.5,8.0,-103,-117
+824715,2026-09-07,Los Angeles Angels,Boston Red Sox,8.5,8.5,-110,-109
+824793,2026-09-07,Cleveland Guardians,Baltimore Orioles,9.0,7.0,-118,-102
+824958,2026-09-07,Toronto Blue Jays,Athletics,8.5,7.5,-120,-101
+823092,2026-09-08,Texas Rangers,Seattle Mariners,7.5,7.5,-104,-116
+823174,2026-09-08,St. Louis Cardinals,San Francisco Giants,8.0,7.5,-118,-102
+823250,2026-09-08,Washington Nationals,San Diego Padres,7.5,8.0,-117,-103
+823414,2026-09-08,Houston Astros,Philadelphia Phillies,8.5,8.5,-120,100
+823500,2026-09-08,Colorado Rockies,New York Yankees,8.0,7.5,-113,-107
+823738,2026-09-08,Chicago Cubs,Milwaukee Brewers,7.5,7.0,-122,102
+823821,2026-09-08,New York Mets,Miami Marlins,7.5,8.0,-114,-105
+823901,2026-09-08,Cincinnati Reds,Los Angeles Dodgers,8.5,8.0,-107,-113
+824063,2026-09-08,Arizona Diamondbacks,Kansas City Royals,9.5,9.0,-110,-110
+824228,2026-09-08,Minnesota Twins,Detroit Tigers,8.5,8.5,-105,-115
+824551,2026-09-08,Pittsburgh Pirates,Chicago White Sox,8.0,8.5,-105,-114
+824714,2026-09-08,Los Angeles Angels,Boston Red Sox,8.0,7.5,-109,-111
+824792,2026-09-08,Cleveland Guardians,Baltimore Orioles,8.5,8.0,-104,-116
+824875,2026-09-08,Tampa Bay Rays,Atlanta Braves,8.0,8.5,-115,-105
+824957,2026-09-08,Toronto Blue Jays,Athletics,9.5,9.0,-115,-105
+823090,2026-09-09,Texas Rangers,Seattle Mariners,7.5,8.0,-106,-114
+823172,2026-09-09,St. Louis Cardinals,San Francisco Giants,8.5,8.0,-110,-110
+823251,2026-09-09,Washington Nationals,San Diego Padres,8.5,8.5,-109,-111
+823416,2026-09-09,Houston Astros,Philadelphia Phillies,8.0,8.0,-114,-106
+823497,2026-09-09,Colorado Rockies,New York Yankees,9.0,9.5,-103,-117
+823739,2026-09-09,Chicago Cubs,Milwaukee Brewers,7.5,7.5,-107,-113
+823818,2026-09-09,New York Mets,Miami Marlins,8.5,8.5,-122,101
+823900,2026-09-09,Cincinnati Reds,Los Angeles Dodgers,8.5,8.0,-113,-107
+824064,2026-09-09,Arizona Diamondbacks,Kansas City Royals,8.5,9.0,101,-122
+824226,2026-09-09,Minnesota Twins,Detroit Tigers,8.5,8.5,-112,-108
+824549,2026-09-09,Pittsburgh Pirates,Chicago White Sox,8.0,9.0,100,-120
+824713,2026-09-09,Los Angeles Angels,Boston Red Sox,9.0,9.0,-117,-103
+824791,2026-09-09,Cleveland Guardians,Baltimore Orioles,9.0,8.5,-113,-107
+824871,2026-09-09,Tampa Bay Rays,Atlanta Braves,8.5,8.0,-115,-105
+824956,2026-09-09,Toronto Blue Jays,Athletics,9.5,9.5,100,-120
+823088,2026-09-10,Texas Rangers,Seattle Mariners,7.0,7.0,-103,-117
+823413,2026-09-10,Houston Astros,Philadelphia Phillies,8.5,8.5,-114,-105
+823499,2026-09-10,Colorado Rockies,New York Yankees,8.5,8.5,-103,-117
+824550,2026-09-10,Pittsburgh Pirates,Chicago White Sox,7.5,7.5,-119,-102
+824872,2026-09-10,Tampa Bay Rays,Atlanta Braves,8.5,8.0,-120,-101
+822684,2026-09-11,Los Angeles Angels,Washington Nationals,8.0,8.0,-105,-115
+822767,2026-09-11,Baltimore Orioles,Toronto Blue Jays,8.5,8.0,-102,-118
+822930,2026-09-11,Houston Astros,Tampa Bay Rays,7.5,7.5,-108,-112
+823012,2026-09-11,Chicago White Sox,St. Louis Cardinals,8.0,7.5,-119,-101
+823173,2026-09-11,San Diego Padres,San Francisco Giants,8.0,7.5,-117,-103
+823498,2026-09-11,New York Mets,New York Yankees,8.0,8.0,-115,-105
+823659,2026-09-11,Cleveland Guardians,Minnesota Twins,7.5,7.5,-114,-105
+823736,2026-09-11,Cincinnati Reds,Milwaukee Brewers,8.0,8.0,-114,-105
+823817,2026-09-11,Los Angeles Dodgers,Miami Marlins,7.5,7.5,-110,-110
+824227,2026-09-11,Colorado Rockies,Detroit Tigers,8.0,8.0,-107,-112
+824631,2026-09-11,Pittsburgh Pirates,Chicago Cubs,8.5,8.5,-108,-112
+824711,2026-09-11,Kansas City Royals,Boston Red Sox,8.5,8.5,-102,-118
+824873,2026-09-11,Philadelphia Phillies,Atlanta Braves,7.5,7.0,-108,-112
+824954,2026-09-11,Seattle Mariners,Athletics,9.5,10.5,-105,-114
+825036,2026-09-11,Texas Rangers,Arizona Diamondbacks,9.0,8.5,-122,102
+822685,2026-09-12,Los Angeles Angels,Washington Nationals,8.0,8.5,-120,-101
+822768,2026-09-12,Baltimore Orioles,Toronto Blue Jays,8.5,8.0,-118,-102
+822927,2026-09-12,Houston Astros,Tampa Bay Rays,8.0,7.5,-114,-105
+823009,2026-09-12,Chicago White Sox,St. Louis Cardinals,8.5,8.5,-106,-114
+823170,2026-09-12,San Diego Padres,San Francisco Giants,8.0,8.0,-104,-116
+823496,2026-09-12,New York Mets,New York Yankees,8.0,8.0,-114,-105
+823657,2026-09-12,Cleveland Guardians,Minnesota Twins,8.5,8.5,-104,-116
+823737,2026-09-12,Cincinnati Reds,Milwaukee Brewers,8.5,9.0,-104,-116
+823819,2026-09-12,Los Angeles Dodgers,Miami Marlins,8.0,8.0,-103,-117
+824224,2026-09-12,Colorado Rockies,Detroit Tigers,8.0,8.5,-102,-118
+824630,2026-09-12,Pittsburgh Pirates,Chicago Cubs,9.0,9.5,-112,-108
+824712,2026-09-12,Kansas City Royals,Boston Red Sox,8.5,8.5,-118,-102
+824870,2026-09-12,Philadelphia Phillies,Atlanta Braves,7.5,8.5,-103,-117
+824955,2026-09-12,Seattle Mariners,Athletics,9.5,9.5,-109,-111
+825035,2026-09-12,Texas Rangers,Arizona Diamondbacks,8.5,8.5,-101,-119
+822682,2026-09-13,Los Angeles Angels,Washington Nationals,9.0,9.5,-101,-119
+822764,2026-09-13,Baltimore Orioles,Toronto Blue Jays,7.5,7.0,-120,-101
+822928,2026-09-13,Houston Astros,Tampa Bay Rays,8.0,8.0,-104,-116
+823008,2026-09-13,Chicago White Sox,St. Louis Cardinals,8.0,8.5,-122,101
+823171,2026-09-13,San Diego Padres,San Francisco Giants,7.0,7.5,-102,-119
+823495,2026-09-13,New York Mets,New York Yankees,7.5,8.0,-109,-110
+823658,2026-09-13,Cleveland Guardians,Minnesota Twins,7.5,8.0,-103,-117
+823734,2026-09-13,Cincinnati Reds,Milwaukee Brewers,8.0,8.0,-114,-105
+823815,2026-09-13,Los Angeles Dodgers,Miami Marlins,8.0,8.5,-103,-117
+824225,2026-09-13,Colorado Rockies,Detroit Tigers,8.5,9.0,-105,-114
+824628,2026-09-13,Pittsburgh Pirates,Chicago Cubs,6.5,7.0,-117,-103
+824708,2026-09-13,Kansas City Royals,Boston Red Sox,7.5,7.5,-107,-113
+824869,2026-09-13,Philadelphia Phillies,Atlanta Braves,9.0,9.5,100,-120
+824952,2026-09-13,Seattle Mariners,Athletics,9.5,9.0,-105,-114
+825033,2026-09-13,Texas Rangers,Arizona Diamondbacks,8.0,8.0,-115,-105
+822765,2026-09-14,Detroit Tigers,Toronto Blue Jays,7.5,7.5,-108,-112
+823006,2026-09-14,San Francisco Giants,St. Louis Cardinals,7.5,8.0,-104,-116
+823575,2026-09-14,Baltimore Orioles,New York Mets,8.5,8.5,-106,-114
+823656,2026-09-14,New York Yankees,Minnesota Twins,8.5,8.5,-112,-107
+823981,2026-09-14,Seattle Mariners,Los Angeles Angels,8.0,7.5,-104,-115
+824308,2026-09-14,San Diego Padres,Colorado Rockies,11.5,11.0,-119,-101
+824386,2026-09-14,Chicago White Sox,Cleveland Guardians,7.0,7.0,-104,-116
+824465,2026-09-14,Los Angeles Dodgers,Cincinnati Reds,8.0,7.5,-110,-110
+824629,2026-09-14,Atlanta Braves,Chicago Cubs,9.5,9.5,-108,-112
+825034,2026-09-14,Miami Marlins,Arizona Diamondbacks,8.0,8.5,-111,-109
+822683,2026-09-15,Philadelphia Phillies,Washington Nationals,8.0,8.0,-112,-107
+822762,2026-09-15,Detroit Tigers,Toronto Blue Jays,8.5,8.0,-118,-102
+822849,2026-09-15,Boston Red Sox,Texas Rangers,8.0,7.5,-118,-102
+822925,2026-09-15,Athletics,Tampa Bay Rays,8.5,8.0,-114,-106
+823007,2026-09-15,San Francisco Giants,St. Louis Cardinals,8.5,8.0,-106,-113
+823333,2026-09-15,Milwaukee Brewers,Pittsburgh Pirates,7.5,7.5,-101,-119
+823574,2026-09-15,Baltimore Orioles,New York Mets,8.0,8.0,-115,-104
+823654,2026-09-15,New York Yankees,Minnesota Twins,7.5,7.5,-109,-110
+823980,2026-09-15,Seattle Mariners,Los Angeles Angels,8.0,8.0,-111,-108
+824143,2026-09-15,Kansas City Royals,Houston Astros,8.0,8.0,-105,-115
+824307,2026-09-15,San Diego Padres,Colorado Rockies,11.5,11.0,-116,-103
+824384,2026-09-15,Chicago White Sox,Cleveland Guardians,8.0,9.0,-103,-117
+824466,2026-09-15,Los Angeles Dodgers,Cincinnati Reds,8.0,8.5,-109,-110
+824627,2026-09-15,Atlanta Braves,Chicago Cubs,9.0,8.5,-110,-110
+825030,2026-09-15,Miami Marlins,Arizona Diamondbacks,8.0,8.5,-122,101
+822680,2026-09-16,Philadelphia Phillies,Washington Nationals,7.5,9.0,-105,-115
+822763,2026-09-16,Detroit Tigers,Toronto Blue Jays,8.5,8.5,-105,-115
+822846,2026-09-16,Boston Red Sox,Texas Rangers,7.5,8.0,-105,-114
+822926,2026-09-16,Athletics,Tampa Bay Rays,8.0,8.0,-108,-112
+823004,2026-09-16,San Francisco Giants,St. Louis Cardinals,8.0,8.0,-112,-108
+823332,2026-09-16,Milwaukee Brewers,Pittsburgh Pirates,7.5,7.5,-102,-118
+823576,2026-09-16,Baltimore Orioles,New York Mets,8.5,9.0,-120,100
+823655,2026-09-16,New York Yankees,Minnesota Twins,8.0,8.5,-107,-112
+823979,2026-09-16,Seattle Mariners,Los Angeles Angels,8.5,8.0,-108,-112
+824140,2026-09-16,Kansas City Royals,Houston Astros,9.0,9.0,-105,-115
+824306,2026-09-16,San Diego Padres,Colorado Rockies,11.0,11.0,-103,-117
+824382,2026-09-16,Chicago White Sox,Cleveland Guardians,8.5,7.0,101,-122
+824467,2026-09-16,Los Angeles Dodgers,Cincinnati Reds,8.5,8.0,-118,-102
+824626,2026-09-16,Atlanta Braves,Chicago Cubs,8.0,7.5,-105,-115
+825031,2026-09-16,Miami Marlins,Arizona Diamondbacks,9.0,9.0,101,-122
+822845,2026-09-17,Boston Red Sox,Texas Rangers,8.0,8.0,-103,-116
+822924,2026-09-17,Athletics,Tampa Bay Rays,7.5,7.5,-115,-105
+823334,2026-09-17,Milwaukee Brewers,Pittsburgh Pirates,9.0,8.5,-122,101
+823573,2026-09-17,Philadelphia Phillies,New York Mets,8.0,8.0,-116,-104
+823978,2026-09-17,Minnesota Twins,Los Angeles Angels,8.0,7.0,-124,103
+824141,2026-09-17,Kansas City Royals,Houston Astros,9.0,9.0,-102,-118
+824305,2026-09-17,San Diego Padres,Colorado Rockies,11.0,11.0,100,-120
+824464,2026-09-17,Los Angeles Dodgers,Cincinnati Reds,9.5,10.0,-105,-115
+824548,2026-09-17,Detroit Tigers,Chicago White Sox,8.5,8.5,-106,-114
+822847,2026-09-18,Toronto Blue Jays,Texas Rangers,7.5,7.5,-105,-114
+822923,2026-09-18,Boston Red Sox,Tampa Bay Rays,8.0,7.0,-112,-108
+823005,2026-09-18,Washington Nationals,St. Louis Cardinals,7.5,8.0,-103,-116
+823252,2026-09-18,Miami Marlins,San Diego Padres,7.5,7.5,-107,-112
+823331,2026-09-18,Kansas City Royals,Pittsburgh Pirates,8.0,8.5,-104,-116
+823572,2026-09-18,Philadelphia Phillies,New York Mets,8.5,8.5,-115,-105
+823898,2026-09-18,San Francisco Giants,Los Angeles Dodgers,8.0,8.0,-107,-112
+823977,2026-09-18,Minnesota Twins,Los Angeles Angels,8.5,8.0,-110,-110
+824138,2026-09-18,Atlanta Braves,Houston Astros,8.0,8.0,-112,-108
+824303,2026-09-18,Seattle Mariners,Colorado Rockies,10.5,10.5,-117,-103
+824383,2026-09-18,Athletics,Cleveland Guardians,8.5,8.0,-110,-110
+824463,2026-09-18,Chicago Cubs,Cincinnati Reds,9.0,8.5,-111,-109
+824547,2026-09-18,Detroit Tigers,Chicago White Sox,8.5,8.0,-114,-105
+824790,2026-09-18,Milwaukee Brewers,Baltimore Orioles,8.5,8.0,-118,-102
+825032,2026-09-18,New York Yankees,Arizona Diamondbacks,8.0,7.5,-113,-107
+822843,2026-09-19,Toronto Blue Jays,Texas Rangers,7.5,7.5,-114,-105
+822921,2026-09-19,Boston Red Sox,Tampa Bay Rays,7.5,7.5,-107,-112
+823003,2026-09-19,Washington Nationals,St. Louis Cardinals,9.0,8.5,-124,103
+823249,2026-09-19,Miami Marlins,San Diego Padres,7.5,7.5,-109,-110
+823330,2026-09-19,Kansas City Royals,Pittsburgh Pirates,8.0,8.0,-102,-118
+823571,2026-09-19,Philadelphia Phillies,New York Mets,8.0,8.0,-113,-106
+823899,2026-09-19,San Francisco Giants,Los Angeles Dodgers,7.0,7.5,-106,-113
+823976,2026-09-19,Minnesota Twins,Los Angeles Angels,7.5,7.0,-119,-101
+824137,2026-09-19,Atlanta Braves,Houston Astros,8.0,8.5,-122,101
+824304,2026-09-19,Seattle Mariners,Colorado Rockies,10.5,10.5,-120,-101
+824380,2026-09-19,Athletics,Cleveland Guardians,8.0,7.5,-117,-103
+824461,2026-09-19,Chicago Cubs,Cincinnati Reds,9.5,9.0,-117,-103
+824545,2026-09-19,Detroit Tigers,Chicago White Sox,8.0,8.0,-104,-116
+824788,2026-09-19,Milwaukee Brewers,Baltimore Orioles,8.0,7.5,-110,-110
+825029,2026-09-19,New York Yankees,Arizona Diamondbacks,7.5,7.5,100,-120
+822844,2026-09-20,Toronto Blue Jays,Texas Rangers,8.5,7.0,-125,104
+822922,2026-09-20,Boston Red Sox,Tampa Bay Rays,8.5,7.5,-109,-110
+823001,2026-09-20,Washington Nationals,St. Louis Cardinals,9.0,8.5,-121,100
+823247,2026-09-20,Miami Marlins,San Diego Padres,8.0,8.0,-113,-106
+823329,2026-09-20,Kansas City Royals,Pittsburgh Pirates,8.5,8.5,-108,-112
+823570,2026-09-20,Philadelphia Phillies,New York Mets,8.0,7.5,-115,-104
+823896,2026-09-20,San Francisco Giants,Los Angeles Dodgers,7.5,8.5,-109,-111
+823975,2026-09-20,Minnesota Twins,Los Angeles Angels,8.5,8.0,-112,-108
+824139,2026-09-20,Atlanta Braves,Houston Astros,8.0,8.0,-114,-105
+824300,2026-09-20,Seattle Mariners,Colorado Rockies,11.0,11.0,-108,-112
+824381,2026-09-20,Athletics,Cleveland Guardians,7.0,7.0,-115,-105
+824462,2026-09-20,Chicago Cubs,Cincinnati Reds,10.0,9.5,-109,-111
+824546,2026-09-20,Detroit Tigers,Chicago White Sox,8.0,8.0,-115,-105
+824789,2026-09-20,Milwaukee Brewers,Baltimore Orioles,7.5,7.5,-105,-114
+825028,2026-09-20,New York Yankees,Arizona Diamondbacks,8.0,8.0,-112,-108
+823169,2026-09-21,Minnesota Twins,San Francisco Giants,8.0,8.0,-109,-111
+824221,2026-09-21,Washington Nationals,Detroit Tigers,8.0,8.5,-115,-104
+824787,2026-09-21,Toronto Blue Jays,Baltimore Orioles,7.5,7.5,103,-125
+822840,2026-09-22,New York Mets,Texas Rangers,7.5,8.5,-108,-112
+823089,2026-09-22,Houston Astros,Seattle Mariners,7.5,7.0,-117,-103
+823166,2026-09-22,Minnesota Twins,San Francisco Giants,7.5,7.0,-122,102
+823328,2026-09-22,St. Louis Cardinals,Pittsburgh Pirates,7.5,7.0,-115,-104
+823412,2026-09-22,Milwaukee Brewers,Philadelphia Phillies,7.5,7.0,-110,-110
+823494,2026-09-22,Tampa Bay Rays,New York Yankees,7.0,6.0,-104,-115
+823543,2026-09-22,Tampa Bay Rays,New York Yankees,7.0,6.5,-118,-102
+823897,2026-09-22,San Diego Padres,Los Angeles Dodgers,8.0,8.5,-105,-115
+824061,2026-09-22,Chicago White Sox,Kansas City Royals,8.5,8.0,-107,-112
+824222,2026-09-22,Washington Nationals,Detroit Tigers,8.5,8.0,-119,-101
+824302,2026-09-22,Arizona Diamondbacks,Colorado Rockies,11.0,11.0,-105,-115
+824624,2026-09-22,Miami Marlins,Chicago Cubs,7.0,6.5,-115,-105
+824709,2026-09-22,Cleveland Guardians,Boston Red Sox,7.0,6.0,-115,-105
+824867,2026-09-22,Cincinnati Reds,Atlanta Braves,9.0,9.5,100,-120
+824953,2026-09-22,Los Angeles Angels,Athletics,9.5,9.5,-105,-114
+822841,2026-09-23,New York Mets,Texas Rangers,7.5,8.0,-110,-110
+823086,2026-09-23,Houston Astros,Seattle Mariners,8.0,7.5,-112,-107
+823168,2026-09-23,Minnesota Twins,San Francisco Giants,7.5,7.5,-118,-102
+823327,2026-09-23,St. Louis Cardinals,Pittsburgh Pirates,7.5,7.5,-107,-112
+823410,2026-09-23,Milwaukee Brewers,Philadelphia Phillies,7.5,7.0,-112,-107
+823492,2026-09-23,Tampa Bay Rays,New York Yankees,7.0,6.5,-114,-105
+823894,2026-09-23,San Diego Padres,Los Angeles Dodgers,8.0,8.0,-112,-108
+824060,2026-09-23,Chicago White Sox,Kansas City Royals,8.5,8.5,-122,101
+824223,2026-09-23,Washington Nationals,Detroit Tigers,8.0,7.5,-113,-106
+824301,2026-09-23,Arizona Diamondbacks,Colorado Rockies,11.0,11.0,-114,-105
+824625,2026-09-23,Miami Marlins,Chicago Cubs,7.0,6.5,-121,101
+824710,2026-09-23,Cleveland Guardians,Boston Red Sox,7.0,6.5,-114,-105
+824784,2026-09-23,Toronto Blue Jays,Baltimore Orioles,8.0,7.5,-112,-107
+824785,2026-09-23,Toronto Blue Jays,Baltimore Orioles,7.0,7.0,-118,-102
+824868,2026-09-23,Cincinnati Reds,Atlanta Braves,7.0,7.0,-112,-107
+824951,2026-09-23,Los Angeles Angels,Athletics,9.5,9.0,-114,-106
+822842,2026-09-24,New York Mets,Texas Rangers,8.0,8.5,-101,-119
+823087,2026-09-24,Los Angeles Angels,Seattle Mariners,7.0,7.0,-104,-115
+823326,2026-09-24,St. Louis Cardinals,Pittsburgh Pirates,7.0,7.0,-110,-110
+823411,2026-09-24,Milwaukee Brewers,Philadelphia Phillies,8.5,7.5,-112,-107
+823493,2026-09-24,Tampa Bay Rays,New York Yankees,6.5,6.0,-104,-116
+823895,2026-09-24,San Diego Padres,Los Angeles Dodgers,7.5,7.5,-115,-105
+824059,2026-09-24,Chicago White Sox,Kansas City Royals,8.5,8.5,-118,-102
+824298,2026-09-24,Arizona Diamondbacks,Colorado Rockies,10.0,10.0,-113,-107
+824623,2026-09-24,Miami Marlins,Chicago Cubs,7.5,7.0,-112,-108
+824707,2026-09-24,Cleveland Guardians,Boston Red Sox,7.5,6.5,-112,-107
+824866,2026-09-24,Cincinnati Reds,Atlanta Braves,7.5,8.0,-118,-102
+824950,2026-09-24,Houston Astros,Athletics,11.0,11.0,-108,-111
+822681,2026-09-25,New York Mets,Washington Nationals,8.0,8.5,-121,100
+822760,2026-09-25,Cincinnati Reds,Toronto Blue Jays,7.5,7.5,-114,-105
+823085,2026-09-25,Los Angeles Angels,Seattle Mariners,7.0,6.5,-114,-105
+823167,2026-09-25,Los Angeles Dodgers,San Francisco Giants,7.0,7.5,-118,-102
+823248,2026-09-25,Arizona Diamondbacks,San Diego Padres,7.0,8.0,-104,-115
+823409,2026-09-25,Tampa Bay Rays,Philadelphia Phillies,6.5,6.5,-114,-105
+823652,2026-09-25,Texas Rangers,Minnesota Twins,7.5,7.0,-110,-109
+823735,2026-09-25,St. Louis Cardinals,Milwaukee Brewers,8.0,7.5,-114,-105
+823816,2026-09-25,Atlanta Braves,Miami Marlins,8.0,8.0,-108,-112
+824058,2026-09-25,Cleveland Guardians,Kansas City Royals,8.0,7.0,-119,-101
+824220,2026-09-25,Pittsburgh Pirates,Detroit Tigers,8.0,8.0,-104,-116
+824544,2026-09-25,Colorado Rockies,Chicago White Sox,8.5,8.0,-112,-107
+824703,2026-09-25,Chicago Cubs,Boston Red Sox,6.5,6.5,-110,-110
+824706,2026-09-25,Chicago Cubs,Boston Red Sox,6.5,6.5,-115,-105
+824947,2026-09-25,Houston Astros,Athletics,8.5,9.5,-103,-117
+822678,2026-09-26,New York Mets,Washington Nationals,8.5,8.5,-113,-106
+822759,2026-09-26,Cincinnati Reds,Toronto Blue Jays,8.0,8.0,-118,-102
+823083,2026-09-26,Los Angeles Angels,Seattle Mariners,8.0,7.0,-117,-103
+823165,2026-09-26,Los Angeles Dodgers,San Francisco Giants,7.5,7.0,-118,-102
+823245,2026-09-26,Arizona Diamondbacks,San Diego Padres,7.5,8.0,-102,-118
+823407,2026-09-26,Tampa Bay Rays,Philadelphia Phillies,7.0,6.5,-124,103
+823653,2026-09-26,Texas Rangers,Minnesota Twins,7.5,7.5,-118,-102
+823733,2026-09-26,St. Louis Cardinals,Milwaukee Brewers,7.5,7.5,-105,-114
+823813,2026-09-26,Atlanta Braves,Miami Marlins,8.5,8.5,-111,-109
+824057,2026-09-26,Cleveland Guardians,Kansas City Royals,8.0,8.5,-102,-118
+824219,2026-09-26,Pittsburgh Pirates,Detroit Tigers,8.5,9.0,-107,-112
+824543,2026-09-26,Colorado Rockies,Chicago White Sox,8.5,8.0,-120,-101
+824949,2026-09-26,Houston Astros,Athletics,8.5,10.0,-105,-115
+822679,2026-09-27,New York Mets,Washington Nationals,8.5,8.5,-103,-117
+822761,2026-09-27,Cincinnati Reds,Toronto Blue Jays,8.5,8.5,-119,-102
+823084,2026-09-27,Los Angeles Angels,Seattle Mariners,7.5,7.0,100,-121
+823164,2026-09-27,Los Angeles Dodgers,San Francisco Giants,8.0,8.5,-105,-114
+823246,2026-09-27,Arizona Diamondbacks,San Diego Padres,8.0,8.0,-105,-115
+823408,2026-09-27,Tampa Bay Rays,Philadelphia Phillies,7.5,6.5,-104,-115
+823490,2026-09-27,Baltimore Orioles,New York Yankees,9.0,7.5,-101,-120
+823650,2026-09-27,Texas Rangers,Minnesota Twins,8.0,8.0,-116,-104
+823731,2026-09-27,St. Louis Cardinals,Milwaukee Brewers,7.0,7.0,-119,-101
+823814,2026-09-27,Atlanta Braves,Miami Marlins,8.5,8.0,-107,-113
+824055,2026-09-27,Cleveland Guardians,Kansas City Royals,8.5,8.0,-115,-105
+824217,2026-09-27,Pittsburgh Pirates,Detroit Tigers,8.5,8.0,-103,-117
+824542,2026-09-27,Colorado Rockies,Chicago White Sox,9.0,8.5,-105,-115
+824705,2026-09-27,Chicago Cubs,Boston Red Sox,7.5,7.5,-105,-114
+824948,2026-09-27,Houston Astros,Athletics,9.5,10.5,-105,-115
