@@ -18,12 +18,12 @@ def schedule_game(pk, start, away="Athletics", home="New York Yankees"):
     return {"game_pk": pk, "game_date": start, "away_team": away, "home_team": home, "game_status": "Final"}
 
 
-def espn_game(start, views):
-    return {"date": start, "status": {"type": {"completed": True}},
+def espn_game(start, event_id="1"):
+    return {"id": event_id, "date": start, "status": {"type": {"completed": True}},
             "competitions": [{"competitors": [
                 {"homeAway": "away", "team": {"abbreviation": "ATH"}},
                 {"homeAway": "home", "team": {"abbreviation": "NYY"}},
-            ], "odds": views}]}
+            ]}]}
 
 
 def book(name, total, price=-110):
@@ -33,25 +33,36 @@ def book(name, total, price=-110):
 
 class FetcherTests(unittest.TestCase):
     def test_espn_sportsbook_priority_and_prices(self):
-        row = espn_game("2026-04-01T17:00:00Z", [book("consensus", 9), book("ESPN BET", 8, 105)])
-        line = sbr.select_line(row)
-        self.assertEqual(line, {"open_total": 8.5, "close_total": 8, "over_odds": 105, "under_odds": -115})
-        row["competitions"][0]["odds"][1]["close"] = {"over": {"american": "+120"}, "under": {"american": "-130"}}
-        line = sbr.select_line(row)
+        payload = {"items": [book("consensus", 9), book("DraftKings", 8.5), book("ESPN BET", 8, 105)]}
+        payload["items"][2]["openOdds"] = {"overUnder": 7.5}
+        line = sbr.select_line(payload)
+        self.assertEqual(line, {"open_total": 7.5, "close_total": 8, "over_odds": 105, "under_odds": -115})
+        payload["items"][2]["close"] = {"over": {"american": "+120"}, "under": {"american": "-130"}}
+        line = sbr.select_line(payload)
         self.assertEqual((line["over_odds"], line["under_odds"]), (120, -130))
-        self.assertIsNone(sbr.select_line(espn_game("", [book("numberfire", 8)])))
+        self.assertEqual(sbr.select_line({"items": [book("consensus", 9), book("DraftKings", 8)]})["close_total"], 8)
+        self.assertEqual(sbr.select_line({"items": [{"provider": {"name": "other"}, "overUnder": 8}]}),
+                         {"open_total": None, "close_total": 8, "over_odds": -110, "under_odds": -110})
+        self.assertIsNone(sbr.select_line({"items": [{"overUnder": None}]}))
+        with patch("builtins.print") as warning:
+            line = sbr.select_line({"items": [{"overUnder": 8, "overOdds": "invalid"}]})
+            self.assertIsNone(line["over_odds"])
+            self.assertEqual(line["under_odds"], -110)
+            warning.assert_called_once()
 
     def test_doubleheaders_match_by_start_time_and_reject_ambiguity(self):
         games = [schedule_game(1, "2026-04-01T13:00:00-04:00"),
                  schedule_game(2, "2026-04-01T19:00:00-04:00")]
-        rows = [espn_game("2026-04-01T23:00:00Z", [book("ESPN BET", 9)]),
-                espn_game("2026-04-01T17:00:00Z", [book("consensus", 8)])]
-        result = {row["game_pk"]: row for row in sbr.match_games(games, rows)}
+        rows = [espn_game("2026-04-01T23:00:00Z", "2"),
+                espn_game("2026-04-01T17:00:00Z", "1")]
+        lines = {event_id: sbr.select_line({"items": [book("ESPN BET", value)]})
+                 for event_id, value in (("1", 8), ("2", 9))}
+        result = {row["game_pk"]: row for row in sbr.match_games(games, rows, lines)}
         self.assertEqual(result[1]["close_total"], 8)
         self.assertEqual(result[2]["close_total"], 9)
         self.assertEqual(result[1]["away_team"], "Athletics")
         games[1]["game_date"] = games[0]["game_date"]
-        self.assertEqual(sbr.match_games(games, rows), [])
+        self.assertEqual(sbr.match_games(games, rows, lines), [])
 
     def test_espn_cached_date_does_not_request_network(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -61,23 +72,37 @@ class FetcherTests(unittest.TestCase):
             with patch.object(sbr, "CACHE", Path(tmp)), patch.object(sbr, "StatsApi", side_effect=AssertionError):
                 self.assertEqual(sbr.fetch_date("2026-04-01", True)[1], [{"test": True}])
 
-    def test_espn_caches_complete_slate_but_not_missing_odds(self):
-        row = espn_game("2026-04-01T17:00:00Z", [])
+    def test_espn_caches_complete_slate_without_scoreboard_odds(self):
+        row = espn_game("2026-04-01T17:00:00Z")
         with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "CACHE", Path(tmp)), \
              patch.object(sbr._worker, "api", create=True) as api:
             path = Path(tmp) / "espn_totals_2026" / "2026-04-01.json"
             api.get.return_value = {"events": [row]}
             _, rows = sbr.fetch_date("2026-04-01", True)
-            self.assertIsNone(read_json(path))
-            row["competitions"][0]["odds"] = [book("ESPN BET", 8)]
-            _, rows = sbr.fetch_date("2026-04-01", True)
             self.assertEqual(read_json(path)["events"], rows)
             api.get.assert_called_with(sbr.URL, {"dates": "20260401", "limit": 100})
+
+    def test_core_odds_cache_retries_empty_and_paginates(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "CACHE", Path(tmp)), \
+             patch.object(sbr._worker, "api", create=True) as api:
+            path = Path(tmp) / "espn_core_odds_2026" / "123.json"
+            api.get.return_value = {"items": []}
+            self.assertEqual(sbr.fetch_odds("123", True)["items"], [])
+            self.assertIsNone(read_json(path))
+            api.get.side_effect = [{"items": [book("other", 9)], "pageCount": 2},
+                                   {"items": [book("DraftKings", 8)]}]
+            payload = sbr.fetch_odds("123", True)
+            self.assertEqual(sbr.select_line(payload)["close_total"], 8)
+            self.assertEqual(read_json(path), payload)
+            api.get.side_effect = AssertionError("cache should avoid network")
+            self.assertEqual(sbr.fetch_odds("123", True), payload)
+            with self.assertRaises(AssertionError):
+                sbr.fetch_odds("123", False)
 
     def test_espn_saves_other_dates_when_one_date_fails(self):
         games = [schedule_game(1, "2026-04-01T17:00:00Z"),
                  schedule_game(2, "2026-04-02T17:00:00Z")]
-        row = espn_game("2026-04-01T17:00:00Z", [book("ESPN BET", 8)])
+        row = espn_game("2026-04-01T17:00:00Z")
 
         def fetch(date, cacheable):
             if date == "2026-04-02":
@@ -86,6 +111,7 @@ class FetcherTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "DATA", Path(tmp)), \
              patch.object(sbr, "fetch_date", side_effect=fetch), \
+             patch.object(sbr, "fetch_odds", return_value={"items": [book("ESPN BET", 8)]}), \
              patch.object(sbr, "START", "2026-04-01"), patch.object(sbr, "END", "2026-04-02"):
             pd.DataFrame(games).to_csv(Path(tmp) / "games_2026.csv", index=False)
             with self.assertRaises(RuntimeError):
@@ -100,14 +126,37 @@ class FetcherTests(unittest.TestCase):
 
         def fetch(day, cacheable):
             calls.append(day)
-            return day, [espn_game("2026-04-02T17:00:00Z", [book("consensus", 8)])] if day == "2026-04-02" else []
+            return day, [espn_game("2026-04-02T17:00:00Z")] if day == "2026-04-02" else []
 
         with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "DATA", Path(tmp)), \
              patch.object(sbr, "fetch_date", side_effect=fetch), \
+             patch.object(sbr, "fetch_odds", return_value={"items": [book("consensus", 8)]}), \
              patch.object(sbr, "START", "2026-04-01"), patch.object(sbr, "END", "2026-04-03"):
             pd.DataFrame(games).to_csv(Path(tmp) / "games_2026.csv", index=False)
             sbr.main()
             self.assertEqual(sorted(calls), ["2026-04-01", "2026-04-02", "2026-04-03"])
+
+    def test_espn_zero_odds_warns_and_preserves_existing_rows(self):
+        games = [schedule_game(1, "2026-04-01T17:00:00Z"), schedule_game(2, "2026-04-02T17:00:00Z")]
+        def fetch(day, cacheable):
+            return day, [espn_game(day + "T17:00:00Z", "1" if day.endswith("01") else "2")]
+        def odds(event_id, cacheable):
+            return {"items": [] if event_id == "1" else [book("DraftKings", 8)]}
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sbr, "DATA", Path(tmp)), \
+             patch.object(sbr, "fetch_date", side_effect=fetch), patch.object(sbr, "fetch_odds", side_effect=odds), \
+             patch.object(sbr, "START", "2026-04-01"), patch.object(sbr, "END", "2026-04-02"), \
+             patch("builtins.print") as output:
+            pd.DataFrame(games).to_csv(Path(tmp) / "games_2026.csv", index=False)
+            pd.DataFrame([{"game_pk": 1, "date": "2026-04-01", "away_team": "Athletics",
+                           "home_team": "New York Yankees", "close_total": 9}],
+                         columns=sbr.COLUMNS).to_csv(Path(tmp) / "historical_odds_2026.csv", index=False)
+            sbr.main()
+            saved = pd.read_csv(Path(tmp) / "historical_odds_2026.csv")
+            self.assertEqual(saved["close_total"].tolist(), [9, 8])
+            messages = " ".join(str(call) for call in output.call_args_list)
+            self.assertIn("no ESPN odds available for 2026-04-01", messages)
+            self.assertIn("Queried 2 games; matched 1 games", messages)
 
     def test_processed_game_cache_is_reused_and_invalidated_by_start_time(self):
         with tempfile.TemporaryDirectory() as tmp:

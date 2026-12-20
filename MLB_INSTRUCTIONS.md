@@ -71,20 +71,22 @@ is saved for research but is not used as a model input.
 
 ## Odds and evaluation
 
-The ESPN scoreboard fetcher (kept at `scripts/fetch_2026_sbr_odds.py` for
+The ESPN odds fetcher (kept at `scripts/fetch_2026_sbr_odds.py` for
 workflow compatibility) writes `data/historical_odds_2026.csv` using its header:
 `game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds`.
-It fetches every date from March 25 through September 27 with eight workers,
-caches finished slates with odds, and prefers ESPN BET to consensus; prices are
-from the same provider when available.
+It fetches scoreboard events for March 25 through September 27 and retrieves
+each event's odds from ESPN's Core API with up to ten workers. Completed
+scoreboards and completed games with usable odds are cached. It prefers ESPN
+BET, DraftKings, then consensus, falling back to other providers with totals.
+Prices come from the selected provider and default to -110 when omitted; invalid
+prices are left blank with a warning.
 Doubleheaders are matched only when start times identify the games unambiguously.
 Unmatched games are excluded and previously supplied rows are retained.
-Slates with missing odds are retried on later runs. The fetcher prints the
-number of dates and games matched in the output, and
-fails if no closing totals are available. If another date fails,
-successfully matched dates are saved before the scraper reports the failure;
-the workflow continues with the available odds. ESPN's `overUnder` is treated
-as the closing line, but the scoreboard does not provide an independently
+Events with missing odds are retried on later runs. The fetcher prints the
+number of games queried and matched and warns when a slate has no odds. If a
+request fails, successfully matched games are saved before the fetcher reports
+the failure. ESPN's `overUnder` is treated
+as the closing line, but the API does not provide an independently
 verified pre-first-pitch timestamp here; historical odds coverage and API
 availability are not guaranteed.
 Use MLB game IDs, scheduled local date (`YYYY-MM-DD`), exact schedule team
@@ -94,7 +96,7 @@ present to evaluate a game. No synthetic lines are substituted. Closing lines
 must have been captured before first pitch; the pipeline cannot verify their
 timestamps. Extra innings count toward results; pushes are excluded from win
 rate and included in bet counts. ROI uses only priced bets, one unit staked
-per bet; no assumed price is inserted.
+per bet; ESPN prices omitted by the API are assumed to be -110.
 
 The default forecast is `0.75 * close_total + 0.25 * raw_model_total`; the
 report also evaluates market weights 0.70 and 0.80. Edge is forecast minus
