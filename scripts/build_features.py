@@ -90,6 +90,23 @@ def weather_adjustment(info: dict) -> tuple[float, float, bool, bool]:
     return temperature_factor * wind_factor, speed, outward, missing
 
 
+def kbb_rate(frame: pd.DataFrame) -> float | None:
+    if "batters_faced" not in frame or frame.empty:
+        return None
+    faced = pd.to_numeric(frame["batters_faced"], errors="coerce")
+    if faced.isna().any() or faced.sum() <= 0:
+        return None
+    return (total(frame, "SO") - total(frame, "BB")) / faced.sum()
+
+
+def back_to_back_high_leverage(frame: pd.DataFrame, date: str) -> int | None:
+    if "high_leverage" not in frame or frame["high_leverage"].isna().any():
+        return None
+    high = frame[frame["high_leverage"].astype(str).str.lower().isin(("true", "1"))]
+    days = {(pd.Timestamp(date) - pd.Timedelta(days=offset)).strftime("%Y-%m-%d") for offset in (1, 2)}
+    return sum(days.issubset(set(group["date"])) for _, group in high.groupby("player_id"))
+
+
 def lineup_ids(value) -> list[int]:
     if not isinstance(value, str):
         return []
@@ -163,6 +180,8 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
             for label, sample in (("season", starts), ("last5", starts.tail(5))):
                 fip, whip, innings = pitching(sample, prior_innings=25)
                 result.update({f"{side}_sp_{label}_fip": fip, f"{side}_sp_{label}_whip": whip, f"{side}_sp_{label}_ip": innings})
+                result[f"{side}_sp_{label}_kbb"] = kbb_rate(sample)
+            result[f"{side}_sp_recent_starts"] = min(len(starts), 5)
             rates = []
             for player in ids:
                 batting = prior_rows(grouped_players.get(("batter", player), empty), date)
@@ -189,30 +208,64 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
                 start = (pd.Timestamp(date) - pd.Timedelta(days=int(label[0]))).strftime("%Y-%m-%d")
                 missing_games = (incomplete["date"] >= start).any()
                 result[f"{side}_bullpen_{label}_pitches"] = float(pitches.sum()) if not pitches.isna().any() and not missing_games else math.nan
-        factor, speed, outward, missing = weather_adjustment(game if valid else {})
+            result[f"{side}_bullpen_back_to_back_high_leverage"] = (
+                back_to_back_high_leverage(last2, date)
+                if not pd.isna(result[f"{side}_bullpen_2d_pitches"]) else None
+            )
+        weather_available = valid or game.get("weather_source") == "retrospective"
+        factor, speed, outward, missing = weather_adjustment(game if weather_available else {})
         result["weather_factor"] = factor
         result["weather_missing"] = missing
         result["high_wind_out"] = outward and speed >= 15
+        result["high_wind_in"] = bool(re.search(r"\bin\s+from\b", str(game.get("wind") or ""), re.I)) and speed >= 15
+        result["weather_retrospective"] = game.get("weather_source") == "retrospective"
         result["park_factor"] = PARK_FACTORS.get(game["home_team_id"], 1.0)
         result["park_factor_missing"] = game["home_team_id"] not in PARK_FACTORS
-        result["bullpen_taxed"] = any(result[f"{side}_bullpen_2d_pitches"] >= 150 for side in ("away", "home"))
-        result["bullpen_workload_missing"] = any(pd.isna(result[f"{side}_bullpen_2d_pitches"]) for side in ("away", "home"))
+        result["bullpen_taxed"] = any(
+            result[f"{side}_bullpen_2d_pitches"] >= 145 or result[f"{side}_bullpen_3d_pitches"] >= 190
+            for side in ("away", "home")
+        )
+        result["bullpen_workload_missing"] = any(
+            pd.isna(result[f"{side}_bullpen_{window}_pitches"])
+            for side in ("away", "home") for window in ("2d", "3d")
+        )
+        result["bullpen_high_leverage_missing"] = any(
+            result[f"{side}_bullpen_back_to_back_high_leverage"] is None for side in ("away", "home")
+        )
+        result["recent_kbb_missing"] = any(
+            result[f"{side}_sp_recent_starts"] >= 3 and (
+                result[f"{side}_sp_last5_kbb"] is None or result[f"{side}_sp_season_kbb"] is None
+            )
+            for side in ("away", "home")
+        )
         result["features_ready"] = True
-        sp_delta = lineup_delta = 0.0
+        sp_delta = lineup_delta = recent_sp_delta = 0.0
         for offense, defense in (("away", "home"), ("home", "away")):
             offense_woba = 0.6 * result[f"{offense}_lineup_14d_woba"] + 0.4 * result[f"{offense}_lineup_season_woba"]
-            starter_fip = 0.6 * result[f"{defense}_sp_last5_fip"] + 0.4 * result[f"{defense}_sp_season_fip"]
-            sp_delta += 4.5 * 0.55 * (starter_fip - league_rates[date][0]) / LEAGUE_FIP
-            lineup_delta += 4.5 * (offense_woba - league_rates[date][1]) / LEAGUE_WOBA
-        result["sp_delta"] = max(-0.55, min(0.55, sp_delta))
-        result["lineup_delta"] = max(-0.35, min(0.35, lineup_delta))
-        result["bp_delta"] = 0.20 * sum(
-            result[f"{side}_bullpen_2d_pitches"] >= 150 for side in ("away", "home")
-        )
-        result["wx_delta"] = max(-0.45, min(0.45, 9.0 * (factor * result["park_factor"] - 1)))
-        result["total_delta"] = max(-1.10, min(1.10, sum(
-            result[name] for name in ("sp_delta", "lineup_delta", "bp_delta", "wx_delta")
-        )))
+            starter_fip = result[f"{defense}_sp_season_fip"]
+            sp_delta += 0.4 * 4.5 * 0.55 * (starter_fip - league_rates[date][0]) / LEAGUE_FIP
+            lineup_delta += 0.4 * 4.5 * (offense_woba - league_rates[date][1]) / LEAGUE_WOBA
+            if result[f"{defense}_sp_recent_starts"] >= 3:
+                recent_sp_delta += 0.10 * (result[f"{defense}_sp_last5_fip"] - starter_fip)
+                recent_sp_delta += 0.15 * (result[f"{defense}_sp_last5_whip"] - result[f"{defense}_sp_season_whip"])
+                recent_kbb = result[f"{defense}_sp_last5_kbb"]
+                season_kbb = result[f"{defense}_sp_season_kbb"]
+                if recent_kbb is not None and season_kbb is not None:
+                    recent_sp_delta -= 0.5 * (recent_kbb - season_kbb)
+        result["sp_delta"] = max(-0.22, min(0.22, sp_delta))
+        result["lineup_delta"] = max(-0.14, min(0.14, lineup_delta))
+        result["recent_sp_delta"] = max(-0.20, min(0.20, recent_sp_delta))
+        result["bp_delta"] = min(0.30, sum(
+            0.10 * (result[f"{side}_bullpen_2d_pitches"] >= 145 or result[f"{side}_bullpen_3d_pitches"] >= 190)
+            + 0.04 * min(2, result[f"{side}_bullpen_back_to_back_high_leverage"] or 0)
+            for side in ("away", "home")
+        ))
+        result["wx_delta"] = max(-0.45, min(0.45, 9.0 * (factor - 1)))
+        result["raw_total_delta"] = round(sum(
+            result[name] for name in ("sp_delta", "lineup_delta", "bp_delta", "wx_delta", "recent_sp_delta")
+        ), 10)
+        result["overextended"] = abs(result["raw_total_delta"]) > 0.42
+        result["total_delta"] = max(-0.42, min(0.42, result["raw_total_delta"]))
         rows.append(result)
     return pd.DataFrame(rows)
 

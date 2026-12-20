@@ -30,9 +30,13 @@ pitchers and nine-man batting orders are taken from the final box score when
 available; otherwise verified pre-game identities are used. Identities not
 confirmed by the pre-game snapshot are flagged `identity_retrospective`:
 using them can introduce look-ahead bias. Missing identities are flagged
-`DATA_INCOMPLETE` and
-use league-average priors. Weather is from the pre-game snapshot, not the
-final box score. Historical snapshots depend on MLB retaining them and their
+`DATA_INCOMPLETE` and use league-average priors. Weather is read from the
+verified pre-game feed where available, including boxscore information.
+Missing fields are filled from the current final feed and marked
+`weather_source=retrospective`; these observations were not necessarily known
+before the game and can cause look-ahead bias. Version-2 processed caches are
+upgraded by fetching the final feed once per game; an API failure stops the
+fetch rather than inventing weather. Historical snapshots depend on MLB retaining them and their
 availability is not guaranteed. The schedule's current game time may itself
 have been revised after the original announcement.
 
@@ -52,33 +56,40 @@ and reports games missing actual identities or complete statistics.
 
 * Starter last-five-start and season FIP and WHIP, each regressed by 25 innings
   to 4.15 FIP and 1.28 WHIP. FIP uses `(13 HR + 3 (BB + HBP) - 2 K)/IP + 3.10`;
-  baseball innings are converted to outs.
+  baseball innings are converted to outs. K-BB% is calculated from strikeouts,
+  walks and batters faced when the entire sample has batters faced. Recent
+  shifts require at least three prior starts; pitch velocity is not available.
 * Starting lineup order-weighted 14-day and season wOBA, with 40 prior plate
   appearances at .312 for each player/window. Weights decrease from 1.15 for
   the leadoff hitter to 0.91 for the ninth hitter. The model blends 60% recent
   and 40% season. wOBA uses fixed approximate weights in `build_features.py`.
-* Bullpen 30-day FIP with a 30-inning 4.05 FIP prior, plus 3-day and 2-day
-  reliever pitch counts. Unknown pitch counts remain missing.
-* Static approximate team park factors, and bounded temperature and explicitly
-  reported in/out wind adjustments; closed roofs are neutral. Unknown weather
-  or park factors use neutral values and are flagged.
+* Bullpen 30-day FIP with a 30-inning 4.05 FIP prior, 3-day and 2-day reliever
+  pitch counts, and relievers with a save, hold or blown save on both preceding
+  dates as a proxy for back-to-back high-leverage appearances. This is not a
+  leverage-index measure. Unknown pitch counts or leverage history remain missing.
+* Static approximate team park factors for reference, plus bounded temperature
+  and explicitly reported in/out wind adjustments; closed roofs are neutral.
+  Crosswinds have no directional adjustment. Unknown weather is flagged.
 
 The adjustment layer is an untrained heuristic, not a validated probability
-model. It adds four run deltas to the closing line:
+model. It adds five run deltas to the closing line:
 
-* `sp_delta`: sum `4.5 * 0.55 * (starter FIP - prior league starter FIP) /
-  4.15` across opposing starters, using 60% last-five and 40% season FIP;
-  clamp to ±0.55.
-* `lineup_delta`: sum `4.5 * (lineup wOBA - prior league wOBA) / .312`
-  for both lineups; clamp to ±0.35. IL data is not added on top of lineup identities.
-* `bp_delta`: add 0.20 for each bullpen with at least 150 pitches in the
-  previous two calendar days, capped at 0.40. Unknown workloads add zero and
-  are separately flagged, not treated as known untaxed bullpens.
-* `wx_delta`: `9 * (park_factor * weather_factor - 1)`, clamped to ±0.45.
-  Weather is neutral under a closed roof; unavailable temperature or wind
-  contributes neutrally. Unknown park factors default to neutral.
+* `sp_delta`: 40% of the former pitcher scale, using season FIP rather than a
+  recent/season blend, clamped to ±0.22.
+* `lineup_delta`: 40% of the former lineup scale, clamped to ±0.14.
+  IL data is not added on top of lineup identities.
+* `bp_delta`: 0.10 per bullpen with at least 145 pitches in two days or 190 in
+  three days, plus 0.04 per back-to-back high-leverage reliever (up to two per
+  bullpen); cap at 0.30. Unknown inputs contribute zero and are flagged.
+* `wx_delta`: `9 * (weather_factor - 1)`, clamped to ±0.45; park factors are
+  not added again to the closing line. Closed roofs are neutral.
+* `recent_sp_delta`: for each starter with at least three prior starts,
+  `0.10 * (recent FIP - season FIP) + 0.15 * (recent WHIP - season WHIP)
+  - 0.5 * (recent K-BB% - season K-BB%)`; the K-BB% term is omitted when
+  batters faced is unavailable. The combined delta is clamped to ±0.20.
 
-The sum is clamped to ±1.10. League averages use only available prior-date
+The sum is recorded as `raw_total_delta` and clamped to ±0.42. Above 0.42 in
+absolute value it is flagged `OVEREXTENDED`. League averages use only available prior-date
 statistics: starter FIP has a 1,000-inning 4.15 prior, and league wOBA blends
 60% 14-day and 40% season rates, each with a 1,000-PA .312 prior. The neutral
 baseline is league-average pitchers and lineups, untaxed bullpens, and neutral
@@ -115,20 +126,26 @@ rate and included in bet counts. ROI uses only priced bets, one unit staked
 per bet; ESPN prices omitted by the API are assumed to be -110.
 
 The forecast is `close_total + total_delta`; positive deltas indicate Over.
-Unblocked absolute deltas of at least 0.40, 0.28 to below 0.40, and 0.20 to
-below 0.28 are TOP PRIORITY, STRONG LEAN, and LEAN respectively. Smaller
-deltas and directionally blocked plays are PASS. The report separates every
-tier by side and counts priced bets for ROI.
+TOP PRIORITY requires 0.25–0.38 inclusive, no applicable guardrail, and at
+least two of bullpen, weather and recent-starter deltas exceeding 0.05 in the
+pick's direction. STRONG LEAN requires 0.22–0.38 inclusive and at least one
+such signal. Other unblocked deltas of at least 0.17, including overextended
+plays and deltas above 0.38, are LEAN; smaller or directionally blocked plays
+are PASS. Edge buckets and signal-count tables grade all final lined games,
+including passes and blocked games, using uncapped deltas and supplied prices;
+they are diagnostics, not realized betting results.
 
 * `ANTI_STEAM` blocks an Over if close moved down at least 0.5 runs, or an
   Under if close moved up at least 0.5. Missing opens cannot be checked.
-* `BULLPEN_TAXED` flags either bullpen at 150 pitches and blocks Unders.
-* `DATA_INCOMPLETE` flags missing starter or nine unique lineup IDs;
-  league priors are used for missing identities.
-* `EARLY_SEASON_SMALL_SAMPLE` and `HIGH_WIND_OUT` are informational flags.
-  Missing weather, workload, prior history and retrospective identities remain
-  visible separately; they do not activate `DATA_INCOMPLETE` or directional
-  blocks. Missing workloads can hide fatigue.
+* `BULLPEN_TAXED` flags either bullpen at 145 pitches in two days or 190 in
+  three and blocks Unders. `HIGH_WIND_IN` blocks Overs at 15 mph or more.
+* `DATA_INCOMPLETE` flags missing starter or lineup IDs, weather, bullpen
+  workload, or opening line and prevents TOP PRIORITY. Missing high-leverage
+  and K-BB% inputs are reported separately and their terms are omitted.
+* `EARLY_SEASON_SMALL_SAMPLE` prevents TOP PRIORITY; `HIGH_WIND_OUT` is
+  informational. Retrospective weather and identities and unverified prior
+  history remain visible but do not prevent TOP PRIORITY, so its historical
+  results are not a strictly pregame backtest.
 
 The output is `data/backtest_predictions_2026.csv` and
 `results/backtest_summary.md`. Anchored model MAE, RMSE and correlation are

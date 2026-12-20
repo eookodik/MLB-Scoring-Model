@@ -5,18 +5,20 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
+import re
 import threading
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
 
-from common import CACHE, DATA, StatsApi, read_json, write_frame, write_json
+from common import CACHE, DATA, StatsApi, read_frame, read_json, write_frame, write_json
 
 NY = ZoneInfo("America/New_York")
 _worker = threading.local()
 STATS_COLUMNS = ["game_pk", "game_date", "team_id", "side", "player_id", "player_name", "role", "is_starter",
-                 "PA", "AB", "H", "2B", "3B", "HR", "BB", "IBB", "HBP", "SO", "SF", "R", "IP", "ER", "pitches"]
+                 "PA", "AB", "H", "2B", "3B", "HR", "BB", "IBB", "HBP", "SO", "SF", "R", "IP", "ER", "pitches",
+                 "batters_faced", "high_leverage"]
 
 
 def local_game_date(value: str) -> str:
@@ -92,15 +94,35 @@ def _lineup(team: dict) -> list[int]:
     return []
 
 
-def _weather(game_data: dict) -> dict:
-    weather = game_data.get("weather", {})
-    venue = game_data.get("venue", {})
-    roof = str(venue.get("roofType", "") or "")
-    condition = weather.get("condition", "")
-    closed = any(word in (roof + " " + condition).lower() for word in ("dome", "closed", "indoors"))
+def _weather(payload: dict) -> dict:
+    game_data = payload.get("gameData") or {}
+    weather = game_data.get("weather") or {}
+    venue = game_data.get("venue") or {}
+    info = {str(item.get("label", "")).lower(): str(item.get("value", "") or "")
+            for item in (payload.get("liveData", {}).get("boxscore", {}).get("info") or [])}
+    box_weather = info.get("weather", "")
+    temp_text = str(weather.get("temp") or box_weather)
+    match = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:°|degrees?\b)", temp_text, re.I)
+    if not match:
+        match = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*", temp_text)
+    temp = float(match.group(1)) if match else None
+    wind = str(weather.get("wind") or info.get("wind") or "")
+    condition = str(weather.get("condition") or re.sub(
+        r"^\s*-?\d+(?:\.\d+)?\s*(?:°|degrees?)[^,]*,\s*", "", box_weather, flags=re.I))
+    roof = str(venue.get("roofType") or info.get("roof") or "")
+    roof_text = " ".join((roof, condition, wind, box_weather, info.get("roof", ""))).lower()
+    closed = bool(re.search(r"\b(?:dome|domed|closed|indoors|indoor)\b", roof_text))
+    speed_match = re.search(r"(\d+(?:\.\d+)?)\s*mph\b", wind, re.I)
+    direction = next((name for pattern, name in (
+        (r"\bout\s+to\b", "Out To"), (r"\bin\s+from\b", "In From"),
+        (r"\b(?:left|l)\s+to\s+(?:right|r)\b", "L To R"),
+        (r"\b(?:right|r)\s+to\s+(?:left|l)\b", "R To L"),
+    ) if re.search(pattern, wind, re.I)), "")
     return {
-        "temp": weather.get("temp"),
-        "wind": weather.get("wind", ""),
+        "temp": temp,
+        "wind": wind,
+        "wind_speed_mph": float(speed_match.group(1)) if speed_match else (0.0 if "calm" in wind.lower() else None),
+        "wind_direction": direction,
         "condition": condition,
         "roof_status": roof,
         "closed_roof": closed,
@@ -123,7 +145,8 @@ def parse_pregame_feed(game_pk: int, payload: dict, cutoff: datetime) -> dict:
         "game_pk": game_pk,
         "snapshot_time": observed.isoformat() if observed else None,
         "snapshot_valid": valid,
-        **_weather(game_data),
+        **_weather(payload if valid else {}),
+        "weather_source": "pregame" if valid else "missing",
         **{
             f"{side}_sp_id": (
                 ((game_data.get("probablePitchers") or {}).get(side) or {}).get("id")
@@ -200,6 +223,11 @@ def parse_live_feed(game_pk: int, payload: dict) -> tuple[str | None, list[dict]
                         "HR": _number(pitching.get("homeRuns")),
                         "pitches": pitching.get("numberOfPitches"),
                         "HBP": _number(pitching.get("hitBatsmen")),
+                        "batters_faced": pitching.get("battersFaced"),
+                        "high_leverage": (
+                            bool(sum(_number(pitching.get(key)) for key in ("saves", "holds", "blownSaves")))
+                            if any(key in pitching for key in ("saves", "holds", "blownSaves")) else None
+                        ),
                     }
                 )
     return completion, stats_rows
@@ -268,16 +296,37 @@ def fetch_snapshot(api: StatsApi, game_pk: int, cutoff: datetime, path, refresh:
     return snapshot
 
 
+def enrich_from_final(details: dict, stats: list[dict], feed: dict) -> None:
+    final_weather = _weather(feed)
+    if details.get("temp") is None or not details.get("wind") or (
+        final_weather["closed_roof"] and not details.get("closed_roof")
+    ):
+        for field in ("temp", "wind", "wind_speed_mph", "wind_direction", "condition", "roof_status"):
+            if details.get(field) is None or details.get(field) == "":
+                details[field] = final_weather[field]
+        details["closed_roof"] = details.get("closed_roof", False) or final_weather["closed_roof"]
+        details["weather_source"] = "retrospective"
+    _, final_stats = parse_live_feed(details["game_pk"], feed)
+    final_pitchers = {(row["side"], row["player_id"], row["role"]): row for row in final_stats
+                      if row["role"] != "batter"}
+    for row in stats:
+        final = final_pitchers.get((row["side"], row["player_id"], row["role"]))
+        if final:
+            for field in ("batters_faced", "high_leverage"):
+                row[field] = final.get(field)
+
+
 def fetch_game(row: dict, refresh: bool) -> dict:
     game_pk = int(row["game_pk"])
     result_path = CACHE / "processed_games_2026" / f"{game_pk}.json"
     cached = None if refresh else read_json(result_path)
-    if (cached is not None and cached.get("version") == 2 and cached.get("game_date") == row["game_date"]
+    cache_complete = (cached is not None and cached.get("game_date") == row["game_date"]
             and cached["details"].get("stats_complete")
             and _complete_stats(cached.get("stats") or [])
             and all(cached["details"].get(f"{side}_sp_id")
                     and _complete_lineup(cached["details"].get(f"{side}_lineup_ids"))
-                    for side in ("away", "home"))):
+                    for side in ("away", "home")))
+    if cache_complete and cached.get("version") == 3:
         return cached
     if not hasattr(_worker, "api"):
         _worker.api = StatsApi(min_interval=0)
@@ -286,6 +335,13 @@ def fetch_game(row: dict, refresh: bool) -> dict:
     feed = None if refresh else read_json(feed_path)
     if feed is None or feed.get("gameData", {}).get("status", {}).get("abstractGameState") != "Final":
         feed = api.get(f"https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live")
+    if cache_complete:
+        if feed.get("gameData", {}).get("status", {}).get("abstractGameState") != "Final":
+            raise ValueError(f"Final feed unavailable for cached game {game_pk}.")
+        enrich_from_final(cached["details"], cached["stats"], feed)
+        cached["version"] = 3
+        write_json(result_path, cached)
+        return cached
     completion, final_stats = parse_live_feed(game_pk, feed)
     available_at, player_stats = None, []
     stats_verified = False
@@ -321,20 +377,30 @@ def fetch_game(row: dict, refresh: bool) -> dict:
     details["game_completed_at"] = completion
     details["stats_verified"] = stats_verified
     details["stats_complete"] = available_at is not None and _complete_stats(player_stats)
+    if final_status:
+        enrich_from_final(details, player_stats, feed)
     for item in player_stats:
         item["game_date"] = row["game_date"]
-    result = {"version": 2, "game_date": row["game_date"], "details": details, "stats": player_stats}
+    result = {"version": 3, "game_date": row["game_date"], "details": details, "stats": player_stats}
     write_json(result_path, result)
     return result
 
 
-def write_checkpoint(results: list[dict]) -> None:
+def write_checkpoint(results: list[dict], preserve_previous: bool = False) -> None:
     results.sort(key=lambda result: result["details"]["game_pk"])
     details = pd.DataFrame([result["details"] for result in results])
     if not details.empty:
         details = details.drop_duplicates(subset=["game_pk"], keep="last")
     stats = pd.DataFrame([row for result in results for row in result["stats"]], columns=STATS_COLUMNS)
     stats = stats.drop_duplicates(subset=["game_pk", "player_id", "role", "side"], keep="last")
+    if preserve_previous:
+        previous_details = read_frame(CACHE / "game_details_2026")
+        previous_stats = read_frame(CACHE / "player_game_stats_2026")
+        updated_ids = set(details["game_pk"])
+        if not previous_details.empty:
+            details = pd.concat([previous_details[~previous_details["game_pk"].isin(updated_ids)], details], ignore_index=True)
+        if not previous_stats.empty:
+            stats = pd.concat([previous_stats[~previous_stats["game_pk"].isin(updated_ids)], stats], ignore_index=True)
     write_frame(details, CACHE / "game_details_2026")
     write_frame(stats, CACHE / "player_game_stats_2026")
 
@@ -357,6 +423,7 @@ def fetch_2026(refresh_schedule: bool = False) -> None:
     write_frame(games, DATA / "games_2026")
     completed = [row for row in games.to_dict("records") if row.get("game_status") == "Final"]
     results = []
+    finished = False
     with ThreadPoolExecutor(max_workers=8) as executor:
         futures = [executor.submit(fetch_game, row, refresh_schedule) for row in completed]
         try:
@@ -366,10 +433,11 @@ def fetch_2026(refresh_schedule: bool = False) -> None:
                 if count % 200 == 0:
                     print(f"Processed {count}/{len(completed)} completed games.", flush=True)
                 if count % 500 == 0:
-                    write_checkpoint(results)
+                    write_checkpoint(results, preserve_previous=True)
+            finished = True
         finally:
             if results:
-                write_checkpoint(results)
+                write_checkpoint(results, preserve_previous=not finished)
     transactions_path = CACHE / "transactions_2026.json"
     transactions = {"transactions": fetch_transactions(api)}
     write_json(transactions_path, transactions)
