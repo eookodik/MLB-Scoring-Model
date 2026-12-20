@@ -6,25 +6,25 @@ Retrospective identities, final-feed weather and unverified prior box scores may
 Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.
 This is a descriptive, untrained model; results are not evidence of future profitability.
 
-Games: 2430; missing close: 9; missing adjustments: 0; missing pre-game identities (using priors): 1; retrospective identities: 2198; incomplete prior game history: 2429; missing open: 9; missing weather: 2201; retrospective weather: 0; missing park factor: 0; missing bullpen workload: 70; missing high-leverage history: 2430; missing recent starter K-BB%: 2172.
+Games: 2430; missing close: 9; missing adjustments: 0; missing pre-game identities (using priors): 1; retrospective identities: 2198; incomplete prior game history: 2429; missing open: 9; missing weather: 69; retrospective weather: 2196; missing park factor: 0; missing bullpen workload: 70; missing high-leverage history: 69; missing recent starter K-BB%: 0.
 
 ## Tier by side
 
 | Tier | Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| TOP PRIORITY | OVER | 11 | 7-4-0 | 63.6% | 11 | +2.21 | 20.1% |
-| TOP PRIORITY | UNDER | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
-| STRONG LEAN | OVER | 214 | 101-101-12 | 50.0% | 214 | -7.77 | -3.6% |
-| STRONG LEAN | UNDER | 20 | 7-11-2 | 38.9% | 20 | -4.55 | -22.7% |
-| LEAN | OVER | 365 | 170-180-15 | 48.6% | 365 | -24.27 | -6.6% |
-| LEAN | UNDER | 135 | 72-51-12 | 58.5% | 135 | +14.81 | 11.0% |
+| TOP PRIORITY | OVER | 105 | 49-51-5 | 49.0% | 105 | -5.41 | -5.2% |
+| TOP PRIORITY | UNDER | 3 | 2-1-0 | 66.7% | 3 | +0.81 | 27.1% |
+| STRONG LEAN | OVER | 176 | 79-92-5 | 46.2% | 176 | -19.57 | -11.1% |
+| STRONG LEAN | UNDER | 69 | 31-35-3 | 47.0% | 69 | -5.89 | -8.5% |
+| LEAN | OVER | 642 | 315-303-24 | 51.0% | 642 | -14.19 | -2.2% |
+| LEAN | UNDER | 142 | 77-59-6 | 56.6% | 142 | +11.27 | 7.9% |
 
 ## All bets by side
 
 | Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| OVER | 590 | 278-285-27 | 49.4% | 590 | -29.82 | -5.1% |
-| UNDER | 155 | 79-62-14 | 56.0% | 155 | +10.27 | 6.6% |
+| OVER | 923 | 443-446-34 | 49.8% | 923 | -39.17 | -4.2% |
+| UNDER | 214 | 110-95-9 | 53.7% | 214 | +6.19 | 2.9% |
 
 ## Edge buckets
 
@@ -32,18 +32,18 @@ All final lined games, including passes and blocked plays; buckets use the absol
 
 | Edge | Pick | Games | W-L-P | Win rate | Priced games | Units | ROI |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| 0.15–0.20 | OVER | 202 | 105-90-7 | 53.8% | 202 | +5.91 | 2.9% |
-| 0.15–0.20 | UNDER | 101 | 53-42-6 | 55.8% | 101 | +5.23 | 5.2% |
-| 0.20–0.25 | OVER | 172 | 83-78-11 | 51.6% | 172 | -2.74 | -1.6% |
-| 0.20–0.25 | UNDER | 82 | 41-38-3 | 51.9% | 82 | +0.00 | 0.0% |
-| 0.25–0.30 | OVER | 152 | 79-68-5 | 53.7% | 152 | +4.26 | 2.8% |
-| 0.25–0.30 | UNDER | 43 | 24-15-4 | 61.5% | 43 | +6.95 | 16.2% |
-| 0.30–0.35 | OVER | 114 | 56-54-4 | 50.9% | 114 | -3.04 | -2.7% |
-| 0.30–0.35 | UNDER | 24 | 13-10-1 | 56.5% | 24 | +1.62 | 6.8% |
-| 0.35–0.40 | OVER | 92 | 49-39-4 | 55.7% | 92 | +5.85 | 6.4% |
-| 0.35–0.40 | UNDER | 13 | 6-6-1 | 50.0% | 13 | -0.42 | -3.2% |
-| 0.40+ | OVER | 151 | 60-82-9 | 42.3% | 151 | -27.80 | -18.4% |
-| 0.40+ | UNDER | 14 | 7-6-1 | 53.8% | 14 | +0.17 | 1.2% |
+| 0.15–0.20 | OVER | 149 | 71-70-8 | 50.4% | 149 | -5.37 | -3.6% |
+| 0.15–0.20 | UNDER | 89 | 53-33-3 | 61.6% | 89 | +15.22 | 17.1% |
+| 0.20–0.25 | OVER | 135 | 69-61-5 | 53.1% | 135 | +1.92 | 1.4% |
+| 0.20–0.25 | UNDER | 80 | 42-36-2 | 53.8% | 80 | +2.05 | 2.6% |
+| 0.25–0.30 | OVER | 123 | 69-46-8 | 60.0% | 123 | +17.08 | 13.9% |
+| 0.25–0.30 | UNDER | 60 | 34-23-3 | 59.6% | 60 | +8.74 | 14.6% |
+| 0.30–0.35 | OVER | 116 | 60-52-4 | 53.6% | 116 | +3.25 | 2.8% |
+| 0.30–0.35 | UNDER | 45 | 16-26-3 | 38.1% | 45 | -11.11 | -24.7% |
+| 0.35–0.40 | OVER | 119 | 54-61-4 | 47.0% | 119 | -11.81 | -9.9% |
+| 0.35–0.40 | UNDER | 42 | 23-17-2 | 57.5% | 42 | +4.15 | 9.9% |
+| 0.40+ | OVER | 598 | 293-282-23 | 51.0% | 598 | -15.54 | -2.6% |
+| 0.40+ | UNDER | 99 | 47-48-4 | 49.5% | 99 | -4.84 | -4.9% |
 
 ## Signal count
 
@@ -51,12 +51,12 @@ All final lined games with absolute uncapped delta at least 0.15, including pass
 
 | Signals | Pick | Games | W-L-P | Win rate | Priced games | Units | ROI |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| 0 | OVER | 220 | 115-93-12 | 55.3% | 220 | +11.78 | 5.4% |
-| 0 | UNDER | 205 | 108-84-13 | 56.2% | 205 | +14.02 | 6.8% |
-| 1 | OVER | 475 | 229-227-19 | 50.2% | 475 | -18.07 | -3.8% |
-| 1 | UNDER | 65 | 32-30-3 | 51.6% | 65 | -1.04 | -1.6% |
-| 2+ | OVER | 188 | 88-91-9 | 49.2% | 188 | -11.26 | -6.0% |
-| 2+ | UNDER | 7 | 4-3-0 | 57.1% | 7 | +0.59 | 8.4% |
+| 0 | OVER | 59 | 25-31-3 | 44.6% | 59 | -7.92 | -13.4% |
+| 0 | UNDER | 65 | 43-22-0 | 66.2% | 65 | +16.83 | 25.9% |
+| 1 | OVER | 464 | 240-203-21 | 54.2% | 464 | +15.24 | 3.3% |
+| 1 | UNDER | 311 | 150-145-16 | 50.8% | 311 | -7.13 | -2.3% |
+| 2+ | OVER | 717 | 351-338-28 | 50.9% | 717 | -17.78 | -2.5% |
+| 2+ | UNDER | 39 | 22-16-1 | 57.9% | 39 | +4.50 | 11.5% |
 
 ## Direction balance
 
@@ -64,23 +64,23 @@ Candidate counts include all lined games with an absolute delta of at least 0.20
 
 | Stage | OVER | UNDER |
 | --- | ---: | ---: |
-| Before directional blocks | 681 | 176 |
-| After directional blocks | 493 | 123 |
+| Before directional blocks | 1091 | 326 |
+| After directional blocks | 853 | 190 |
 
 ## Guardrails
 
 | Flag | Games with a line and model |
 | --- | ---: |
 | EARLY_SEASON_SMALL_SAMPLE | 165 |
-| HIGH_WIND_OUT | 1 |
-| HIGH_WIND_IN | 1 |
+| HIGH_WIND_OUT | 66 |
+| HIGH_WIND_IN | 21 |
 | BULLPEN_TAXED | 1133 |
-| ANTI_STEAM | 621 |
-| DATA_INCOMPLETE | 2197 |
-| OVEREXTENDED | 135 |
-| DIRECTIONAL_BLOCK | 814 |
+| ANTI_STEAM | 543 |
+| DATA_INCOMPLETE | 135 |
+| OVEREXTENDED | 625 |
+| DIRECTIONAL_BLOCK | 783 |
 
 ## Forecast error
 
-- Anchored model: MAE 3.473, RMSE 4.440 runs; correlation 0.207 over 2420 games with closing lines.
+- Anchored model: MAE 3.470, RMSE 4.434 runs; correlation 0.212 over 2420 games with closing lines.
 - Closing line: MAE 3.467 runs over the same games.

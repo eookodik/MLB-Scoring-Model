@@ -904,19 +904,19 @@ transaction_id,date,player_id,player_name,team_id,description,il_event
 923066,2026-06-27,700249,Cade Povich,110,Baltimore Orioles activated LHP Cade Povich from the 15-day injured list.,activation
 923111,2026-06-27,571948,Hoby Milner,112,"Chicago Cubs placed LHP Hoby Milner on the 15-day injured list retroactive to June 26, 2026. Appendicitis.",placement
 923053,2026-06-27,660821,Jesús Sánchez,141,Toronto Blue Jays placed RF Jesús Sánchez on the 10-day injured list. Right ankle sprain.,placement
-940766,2026-06-28,687637,Dylan Beavers,110,Baltimore Orioles activated LF Dylan Beavers from the 10-day injured list.,activation
-923172,2026-06-28,668939,Adley Rutschman,110,Baltimore Orioles activated C Adley Rutschman from the 7-day injured list.,activation
 923280,2026-06-28,701350,Roman Anthony,111,Boston Red Sox transferred LF Roman Anthony from the 10-day injured list to the 60-day injured list.,placement
 923171,2026-06-28,687637,Dylan Beavers,110,Baltimore Orioles activated RF Dylan Beavers from the 10-day injured list.,activation
+925930,2026-06-28,663853,Romy Gonzalez,111,Boston Red Sox activated DH Romy Gonzalez from the 60-day injured list.,activation
 923187,2026-06-28,694671,Wyatt Langford,140,Texas Rangers placed LF Wyatt Langford on the 10-day injured list. Left hamstring strain.,placement
+940766,2026-06-28,687637,Dylan Beavers,110,Baltimore Orioles activated LF Dylan Beavers from the 10-day injured list.,activation
 923276,2026-06-28,663853,Romy Gonzalez,111,Boston Red Sox activated 1B Romy Gonzalez from the 60-day injured list.,activation
 923234,2026-06-28,671218,Heliot Ramos,137,San Francisco Giants activated LF Heliot Ramos from the 10-day injured list.,activation
-925930,2026-06-28,663853,Romy Gonzalez,111,Boston Red Sox activated DH Romy Gonzalez from the 60-day injured list.,activation
-923154,2026-06-28,694362,Blake Dunn,113,"Cincinnati Reds placed CF Blake Dunn on the 10-day injured list retroactive to June 27, 2026. Right elbow sprain.",placement
 923169,2026-06-28,800050,Chase DeLauter,114,Cleveland Guardians activated RF Chase DeLauter from the 10-day injured list.,activation
 923162,2026-06-28,656427,Jack Flaherty,116,Detroit Tigers activated RHP Jack Flaherty from the 15-day injured list.,activation
+923154,2026-06-28,694362,Blake Dunn,113,"Cincinnati Reds placed CF Blake Dunn on the 10-day injured list retroactive to June 27, 2026. Right elbow sprain.",placement
 923185,2026-06-28,694497,Evan Carter,140,Texas Rangers activated CF Evan Carter from the 10-day injured list.,activation
 923231,2026-06-28,687597,Jordan Beck,115,Colorado Rockies activated LF Jordan Beck from the 10-day injured list.,activation
+923172,2026-06-28,668939,Adley Rutschman,110,Baltimore Orioles activated C Adley Rutschman from the 7-day injured list.,activation
 923419,2026-06-29,680730,Mitchell Parker,120,Washington Nationals placed LHP Mitchell Parker on the 15-day injured list. Left elbow inflammation.,placement
 923451,2026-06-29,805779,Jacob Wilson,133,"Athletics placed SS Jacob Wilson on the 10-day injured list retroactive to June 26, 2026. Right thumb inflammation.",placement
 923470,2026-06-29,807713,Matt Shaw,112,Chicago Cubs placed RF Matt Shaw on the 10-day injured list. left-hand sprain.,placement
@@ -1012,21 +1012,21 @@ transaction_id,date,player_id,player_name,team_id,description,il_event
 926448,2026-07-09,676083,Janson Junk,146,Miami Marlins activated RHP Janson Junk from the 15-day injured list.,activation
 926365,2026-07-09,641927,Bailey Ober,142,Minnesota Twins activated RHP Bailey Ober from the 15-day injured list.,activation
 926516,2026-07-09,621383,Tanner Banks,143,Philadelphia Phillies placed LHP Tanner Banks on the 15-day injured list. Left forearm strain.,placement
+931316,2026-07-10,701762,Nick Kurtz,133,Athletics placed 1B Nick Kurtz on the 10-day injured list. Right thumb capsule sprain.,placement
 926717,2026-07-10,680777,Ryan Jeffers,142,Minnesota Twins activated C Ryan Jeffers from the 10-day injured list.,activation
+926698,2026-07-10,808959,Munetaka Murakami,145,Chicago White Sox activated 1B Munetaka Murakami from the 10-day injured list.,activation
+926827,2026-07-10,682674,Victor Bericoto,137,San Francisco Giants placed RF Victor Bericoto on the 10-day injured list. Left oblique strain.,placement
+926824,2026-07-10,676775,Keaton Winn,137,San Francisco Giants activated RHP Keaton Winn from the 15-day injured list.,activation
+929734,2026-07-10,656222,Jalen Beeks,140,Texas Rangers transferred LHP Jalen Beeks from the 10-day injured list to the 60-day injured list.,placement
 926741,2026-07-10,686469,Vinnie Pasquantino,118,Kansas City Royals activated 1B Vinnie Pasquantino from the 10-day injured list.,activation
 926764,2026-07-10,668901,Mark Vientos,121,New York Mets placed 1B Mark Vientos on the 10-day injured list. Right hand fracture.,placement
-926824,2026-07-10,676775,Keaton Winn,137,San Francisco Giants activated RHP Keaton Winn from the 15-day injured list.,activation
-931316,2026-07-10,701762,Nick Kurtz,133,Athletics placed 1B Nick Kurtz on the 10-day injured list. Right thumb capsule sprain.,placement
 926706,2026-07-10,680574,Matt McLain,113,"Cincinnati Reds placed 2B Matt McLain on the 10-day injured list retroactive to July 8, 2026. Left calf strain.",placement
+926806,2026-07-10,690953,Mick Abel,142,Minnesota Twins placed RHP Mick Abel on the 60-day injured list. Right elbow inflammation.,placement
+926792,2026-07-10,665161,Jeremy Peña,117,Houston Astros activated SS Jeremy Peña from the 10-day injured list.,activation
 926705,2026-07-10,663647,Ke'Bryan Hayes,113,Cincinnati Reds activated 3B Ke'Bryan Hayes from the 10-day injured list.,activation
 926752,2026-07-10,663623,Jake Irvin,120,Washington Nationals transferred RHP Jake Irvin from the 15-day injured list to the 60-day injured list. Right shoulder strain.,placement
 926771,2026-07-10,680869,Zack Gelof,133,Athletics placed 3B Zack Gelof on the 10-day injured list. Right knee laceration.,placement
 926812,2026-07-10,680570,Grayson Rodriguez,108,Los Angeles Angels activated RHP Grayson Rodriguez from the 15-day injured list.,activation
-926698,2026-07-10,808959,Munetaka Murakami,145,Chicago White Sox activated 1B Munetaka Murakami from the 10-day injured list.,activation
-926827,2026-07-10,682674,Victor Bericoto,137,San Francisco Giants placed RF Victor Bericoto on the 10-day injured list. Left oblique strain.,placement
-926806,2026-07-10,690953,Mick Abel,142,Minnesota Twins placed RHP Mick Abel on the 60-day injured list. Right elbow inflammation.,placement
-926792,2026-07-10,665161,Jeremy Peña,117,Houston Astros activated SS Jeremy Peña from the 10-day injured list.,activation
-929734,2026-07-10,656222,Jalen Beeks,140,Texas Rangers transferred LHP Jalen Beeks from the 10-day injured list to the 60-day injured list.,placement
 939987,2026-07-11,804606,Konnor Griffin,134,Pittsburgh Pirates transferred SS Konnor Griffin from the 10-day injured list to the 60-day injured list. Left ring finger sagittal band injury.,placement
 927023,2026-07-11,663362,Matt Waldron,135,San Diego Padres activated RHP Matt Waldron from the 15-day injured list.,activation
 926888,2026-07-11,690986,Kyle Harrison,158,"Milwaukee Brewers placed LHP Kyle Harrison on the 15-day injured list retroactive to July 9, 2026. Left forearm tightness.",placement
