@@ -78,11 +78,13 @@ def weather_adjustment(info: dict) -> tuple[float, float, bool, bool]:
         return 1.0, 0.0, False, False
     temp = pd.to_numeric(info.get("temp"), errors="coerce")
     wind = str(info.get("wind") or "")
-    match = re.search(r"(\d+)\s*mph", wind, re.I)
+    match = re.search(r"(\d+(?:\.\d+)?)\s*mph\b", wind, re.I)
     speed = float(match.group(1)) if match else 0.0
-    outward = bool(re.search(r"\bout\b", wind, re.I))
-    inward = bool(re.search(r"\bin\b", wind, re.I)) and not outward
-    missing = pd.isna(temp) or not match
+    outward = bool(re.search(r"\bout\s+to\b", wind, re.I))
+    inward = bool(re.search(r"\bin\s+from\b", wind, re.I))
+    calm = bool(re.search(r"\bcalm\b", wind, re.I))
+    crosswind = bool(re.search(r"\b(?:left to right|right to left|l to r|r to l)\b", wind, re.I))
+    missing = pd.isna(temp) or (not calm and (not match or (speed > 0 and not (outward or inward or crosswind))))
     temperature_factor = 1.0 if pd.isna(temp) else max(0.90, min(1.10, 1 + (temp - 72) * 0.003))
     wind_factor = max(0.90, min(1.10, 1 + speed * 0.003 * (1 if outward else -1 if inward else 0)))
     return temperature_factor * wind_factor, speed, outward, missing
@@ -95,7 +97,7 @@ def lineup_ids(value) -> list[int]:
         ids = [int(item) for item in value.split(",")]
     except ValueError:
         return []
-    return ids if len(ids) == 9 and len(set(ids)) == 9 else []
+    return ids if len(ids) == 9 and len(set(ids)) == 9 and all(player > 0 for player in ids) else []
 
 
 def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFrame) -> pd.DataFrame:
@@ -126,6 +128,9 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
     history["completed_at"] = pd.to_datetime(history["completed_at"], utc=True, errors="coerce")
     history["game_completed_at"] = pd.to_datetime(history["game_completed_at"], utc=True, errors="coerce")
     missing_history = {}
+    league_rates = {}
+    league_starters = stats[stats["role"] == "starter"]
+    league_batters = stats[stats["role"] == "batter"]
     first_date = min(games["game_date"].astype(str).str[:10])
     rows = []
     for game in games.merge(details, on="game_pk", how="left", validate="one_to_one").to_dict("records"):
@@ -144,11 +149,16 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
                  | ~earlier["stats_complete"].fillna(False).astype(bool)
                  | ~earlier["stats_verified"].fillna(False).astype(bool)).any()
             )
+            starters = prior_rows(league_starters, date)
+            batters = prior_rows(league_batters, date)
+            league_fip, _, _ = pitching(starters, prior_innings=1000)
+            league_woba = 0.6 * woba(prior_rows(batters, date, 14), prior_pa=1000) + 0.4 * woba(batters, prior_pa=1000)
+            league_rates[date] = league_fip, league_woba
         result["history_incomplete"] = missing_history[date]
         for side in ("away", "home"):
             sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce") if valid or retrospective else math.nan
             ids = lineup_ids(game.get(f"{side}_lineup_ids")) if valid or retrospective else []
-            result["pregame_inputs_missing"] |= pd.isna(sp) or len(ids) != 9
+            result["pregame_inputs_missing"] |= pd.isna(sp) or sp <= 0 or sp % 1 != 0 or len(ids) != 9
             starts = prior_rows(grouped_players.get(("starter", sp), empty), date).sort_values(["date", "game_pk"])
             for label, sample in (("season", starts), ("last5", starts.tail(5))):
                 fip, whip, innings = pitching(sample, prior_innings=25)
@@ -185,16 +195,24 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result["high_wind_out"] = outward and speed >= 15
         result["park_factor"] = PARK_FACTORS.get(game["home_team_id"], 1.0)
         result["park_factor_missing"] = game["home_team_id"] not in PARK_FACTORS
-        result["bullpen_taxed"] = any(result[f"{side}_bullpen_2d_pitches"] >= 110 for side in ("away", "home"))
+        result["bullpen_taxed"] = any(result[f"{side}_bullpen_2d_pitches"] >= 150 for side in ("away", "home"))
         result["bullpen_workload_missing"] = any(pd.isna(result[f"{side}_bullpen_2d_pitches"]) for side in ("away", "home"))
         result["features_ready"] = True
-        total_runs = 0.0
+        sp_delta = lineup_delta = 0.0
         for offense, defense in (("away", "home"), ("home", "away")):
             offense_woba = 0.6 * result[f"{offense}_lineup_14d_woba"] + 0.4 * result[f"{offense}_lineup_season_woba"]
             starter_fip = 0.6 * result[f"{defense}_sp_last5_fip"] + 0.4 * result[f"{defense}_sp_season_fip"]
-            defense_fip = 0.55 * starter_fip + 0.45 * result[f"{defense}_bullpen_30d_fip"]
-            total_runs += 4.5 * (offense_woba / LEAGUE_WOBA) * (defense_fip / LEAGUE_FIP)
-        result["raw_model_total"] = max(0.0, total_runs * factor * result["park_factor"])
+            sp_delta += 4.5 * 0.55 * (starter_fip - league_rates[date][0]) / LEAGUE_FIP
+            lineup_delta += 4.5 * (offense_woba - league_rates[date][1]) / LEAGUE_WOBA
+        result["sp_delta"] = max(-0.55, min(0.55, sp_delta))
+        result["lineup_delta"] = max(-0.35, min(0.35, lineup_delta))
+        result["bp_delta"] = 0.20 * sum(
+            result[f"{side}_bullpen_2d_pitches"] >= 150 for side in ("away", "home")
+        )
+        result["wx_delta"] = max(-0.45, min(0.45, 9.0 * (factor * result["park_factor"] - 1)))
+        result["total_delta"] = max(-1.10, min(1.10, sum(
+            result[name] for name in ("sp_delta", "lineup_delta", "bp_delta", "wx_delta")
+        )))
         rows.append(result)
     return pd.DataFrame(rows)
 

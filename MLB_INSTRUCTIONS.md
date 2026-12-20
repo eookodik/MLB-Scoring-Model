@@ -28,8 +28,9 @@ For each completed game, the fetcher requests a historical live-feed snapshot
 timestamp at or before that cutoff and pre-game status. Actual starting
 pitchers and nine-man batting orders are taken from the final box score when
 available; otherwise verified pre-game identities are used. Identities not
-confirmed by the pre-game snapshot are flagged `identity_retrospective` and
-`DATA_INCOMPLETE`: using them can introduce look-ahead bias. Missing identities
+confirmed by the pre-game snapshot are flagged `identity_retrospective`:
+using them can introduce look-ahead bias. Missing identities are flagged
+`DATA_INCOMPLETE` and
 use league-average priors. Weather is from the pre-game snapshot, not the
 final box score. Historical snapshots depend on MLB retaining them and their
 availability is not guaranteed. The schedule's current game time may itself
@@ -43,7 +44,7 @@ the current final box score is used with an estimated availability time of
 before midnight New York time on the target date. Games on the same local date
 are excluded, including doubleheaders, as are suspended games completed later.
 An unverified or incomplete prior box score flags subsequent games as
-`history_incomplete` / `DATA_INCOMPLETE`; the results are not a strictly
+`history_incomplete`; the results are not a strictly
 point-in-time backtest. The fetcher automatically reprocesses old cache entries
 and reports games missing actual identities or complete statistics.
 
@@ -62,12 +63,27 @@ and reports games missing actual identities or complete statistics.
   reported in/out wind adjustments; closed roofs are neutral. Unknown weather
   or park factors use neutral values and are flagged.
 
-For each offense, the raw estimate is 4.5 runs multiplied by its blended lineup
-wOBA divided by .312 and by the opponent's weighted FIP divided by 4.15.
-Opponent FIP is 55% starter (itself 60% last five and 40% season) and 45%
-bullpen. Add both offenses and apply park and weather factors. This is a
-transparent heuristic, not a trained or validated probability model. IL data
-is saved for research but is not used as a model input.
+The adjustment layer is an untrained heuristic, not a validated probability
+model. It adds four run deltas to the closing line:
+
+* `sp_delta`: sum `4.5 * 0.55 * (starter FIP - prior league starter FIP) /
+  4.15` across opposing starters, using 60% last-five and 40% season FIP;
+  clamp to ±0.55.
+* `lineup_delta`: sum `4.5 * (lineup wOBA - prior league wOBA) / .312`
+  for both lineups; clamp to ±0.35. IL data is not added on top of lineup identities.
+* `bp_delta`: add 0.20 for each bullpen with at least 150 pitches in the
+  previous two calendar days, capped at 0.40. Unknown workloads add zero and
+  are separately flagged, not treated as known untaxed bullpens.
+* `wx_delta`: `9 * (park_factor * weather_factor - 1)`, clamped to ±0.45.
+  Weather is neutral under a closed roof; unavailable temperature or wind
+  contributes neutrally. Unknown park factors default to neutral.
+
+The sum is clamped to ±1.10. League averages use only available prior-date
+statistics: starter FIP has a 1,000-inning 4.15 prior, and league wOBA blends
+60% 14-day and 40% season rates, each with a 1,000-PA .312 prior. The neutral
+baseline is league-average pitchers and lineups, untaxed bullpens, and neutral
+park and weather. These run scales are fixed approximations, not fitted to
+the evaluation results.
 
 ## Odds and evaluation
 
@@ -98,24 +114,26 @@ timestamps. Extra innings count toward results; pushes are excluded from win
 rate and included in bet counts. ROI uses only priced bets, one unit staked
 per bet; ESPN prices omitted by the API are assumed to be -110.
 
-The default forecast is `0.75 * close_total + 0.25 * raw_model_total`; the
-report also evaluates market weights 0.70 and 0.80. Edge is forecast minus
-close, with positive values indicating Over. Absolute edges of at least 0.45,
-0.30, and 0.20 are respectively TOP PRIORITY, STRONG LEAN, and LEAN; smaller
-edges are PASS. Any guardrail downgrades a TOP PRIORITY to STRONG LEAN:
+The forecast is `close_total + total_delta`; positive deltas indicate Over.
+Unblocked absolute deltas of at least 0.40, 0.28 to below 0.40, and 0.20 to
+below 0.28 are TOP PRIORITY, STRONG LEAN, and LEAN respectively. Smaller
+deltas and directionally blocked plays are PASS. The report separates every
+tier by side and counts priced bets for ROI.
 
-* `EARLY_SEASON_SMALL_SAMPLE`: first 14 days of the schedule.
-* `HIGH_WIND_OUT`: outward wind at least 15 mph.
-* `BULLPEN_TAXED`: either bullpen threw at least 110 pitches in the previous
-  two calendar days.
-* `ANTI_STEAM`: close moved at least 0.5 runs down for an Over or up for an Under.
-* `DATA_INCOMPLETE`: unknown pre-game identities, weather, park factor, bullpen workload, open, or
-  any missing prior league-game stat snapshot (players can change teams).
+* `ANTI_STEAM` blocks an Over if close moved down at least 0.5 runs, or an
+  Under if close moved up at least 0.5. Missing opens cannot be checked.
+* `BULLPEN_TAXED` flags either bullpen at 150 pitches and blocks Unders.
+* `DATA_INCOMPLETE` flags missing starter or nine unique lineup IDs;
+  league priors are used for missing identities.
+* `EARLY_SEASON_SMALL_SAMPLE` and `HIGH_WIND_OUT` are informational flags.
+  Missing weather, workload, prior history and retrospective identities remain
+  visible separately; they do not activate `DATA_INCOMPLETE` or directional
+  blocks. Missing workloads can hide fatigue.
 
 The output is `data/backtest_predictions_2026.csv` and
-`results/backtest_summary.md`. Raw model MAE, RMSE and correlation are reported
-for all final games with projections, irrespective of closing odds. Missing close
-or model inputs are PASS and excluded from betting results. The `workflow_dispatch` GitHub Actions workflow runs the pipeline
+`results/backtest_summary.md`. Anchored model MAE, RMSE and correlation are
+reported for final games with closing lines, alongside closing-line MAE. Missing
+close or adjustment is PASS and excluded from betting results. The `workflow_dispatch` GitHub Actions workflow runs the pipeline
 on `main`, uploads these outputs as an artifact, and commits the data cache and
 report to `main` (including completed cache entries if a later step fails).
 The workflow requires permission to push to `main`; branch protection may block

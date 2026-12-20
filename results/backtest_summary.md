@@ -2,35 +2,38 @@
 
 Historical odds may not have independently verified pre-game closing timestamps; games without odds are excluded from betting results.
 Missing pre-game identities are replaced with league priors and flagged DATA_INCOMPLETE.
-Retrospective identities and unverified final box scores are flagged DATA_INCOMPLETE; they may introduce look-ahead bias.
+Retrospective identities and unverified prior box scores may introduce look-ahead bias; missing weather, open lines, and bullpen workload limit guardrails and adjustments.
 Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.
 This is a descriptive, untrained model; results are not evidence of future profitability.
 
-Games: 2430; missing close: 9; missing projections: 0; missing pre-game identities (using priors): 1; retrospective identities: 2198; incomplete prior game history: 2429.
+Games: 2430; missing close: 9; missing adjustments: 0; missing pre-game identities (using priors): 1; retrospective identities: 2198; incomplete prior game history: 2429; missing open: 9; missing weather: 2201; missing park factor: 0; missing bullpen workload: 69.
 
-## Sensitivity
+## Tier by side
 
-| Market weight | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
-| --- | ---: | --- | ---: | ---: | ---: | ---: |
-| 0.70 | 1464 | 690-702-72 | 49.6% | 1464 | -79.44 | -5.4% |
-| 0.75 | 1275 | 614-602-59 | 50.5% | 1275 | -48.97 | -3.8% |
-| 0.80 | 996 | 494-458-44 | 51.9% | 996 | -12.87 | -1.3% |
+| Tier | Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| TOP PRIORITY | OVER | 487 | 224-238-25 | 48.5% | 487 | -32.42 | -6.7% |
+| TOP PRIORITY | UNDER | 312 | 137-155-20 | 46.9% | 312 | -29.48 | -9.4% |
+| STRONG LEAN | OVER | 128 | 63-63-2 | 50.0% | 128 | -4.61 | -3.6% |
+| STRONG LEAN | UNDER | 109 | 56-45-8 | 55.4% | 109 | +6.87 | 6.3% |
+| LEAN | OVER | 104 | 56-46-2 | 54.9% | 104 | +5.40 | 5.2% |
+| LEAN | UNDER | 70 | 32-35-3 | 47.8% | 70 | -5.57 | -8.0% |
 
-## Default weight by tier
-
-| Tier | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
-| --- | ---: | --- | ---: | ---: | ---: | ---: |
-| TOP PRIORITY | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
-| STRONG LEAN | 729 | 368-331-30 | 52.6% | 729 | -0.34 | -0.0% |
-| LEAN | 546 | 246-271-29 | 47.6% | 546 | -48.63 | -8.9% |
-| PASS | 0 | 0-0-0 | n/a | 0 | n/a | n/a |
-
-## Default weight by pick
+## All bets by side
 
 | Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| OVER | 1190 | 573-561-56 | 50.5% | 1190 | -44.49 | -3.7% |
-| UNDER | 85 | 41-41-3 | 50.0% | 85 | -4.48 | -5.3% |
+| OVER | 719 | 343-347-29 | 49.7% | 719 | -31.64 | -4.4% |
+| UNDER | 491 | 225-235-31 | 48.9% | 491 | -28.18 | -5.7% |
+
+## Direction balance
+
+Candidate counts include all lined games with an absolute delta of at least 0.20, before grading.
+
+| Stage | OVER | UNDER |
+| --- | ---: | ---: |
+| Before directional blocks | 997 | 746 |
+| After directional blocks | 719 | 491 |
 
 ## Guardrails
 
@@ -38,13 +41,12 @@ Games: 2430; missing close: 9; missing projections: 0; missing pre-game identiti
 | --- | ---: |
 | EARLY_SEASON_SMALL_SAMPLE | 165 |
 | HIGH_WIND_OUT | 1 |
-| BULLPEN_TAXED | 1402 |
-| ANTI_STEAM | 850 |
-| DATA_INCOMPLETE | 2421 |
+| BULLPEN_TAXED | 679 |
+| ANTI_STEAM | 625 |
+| DATA_INCOMPLETE | 1 |
+| DIRECTIONAL_BLOCK | 770 |
 
 ## Forecast error
 
-- Raw model: MAE 3.574, RMSE 4.482 runs; correlation 0.131 over 2429 games, regardless of odds availability.
-- Market weight 0.70: MAE 3.473 runs over 2420 games.
-- Market weight 0.75: MAE 3.471 runs over 2420 games.
-- Market weight 0.80: MAE 3.470 runs over 2420 games.
+- Anchored model: MAE 3.489, RMSE 4.470 runs; correlation 0.199 over 2420 games with closing lines.
+- Closing line: MAE 3.467 runs over the same games.

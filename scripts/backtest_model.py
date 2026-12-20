@@ -8,7 +8,6 @@ import pandas as pd
 
 from common import DATA, ROOT, read_frame
 
-WEIGHTS = (0.70, 0.75, 0.80)
 ODDS_COLUMNS = ["game_pk", "date", "away_team", "home_team", "open_total", "close_total", "over_odds", "under_odds"]
 FLAGS = ("EARLY_SEASON_SMALL_SAMPLE", "HIGH_WIND_OUT", "BULLPEN_TAXED", "ANTI_STEAM", "DATA_INCOMPLETE")
 
@@ -37,7 +36,7 @@ def load_odds(path):
     return odds
 
 
-def predictions(features: pd.DataFrame, odds: pd.DataFrame, weight: float) -> pd.DataFrame:
+def predictions(features: pd.DataFrame, odds: pd.DataFrame) -> pd.DataFrame:
     if odds["game_pk"].duplicated().any():
         raise ValueError("Duplicate odds game_pk values.")
     games = features.merge(
@@ -52,8 +51,8 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame, weight: float) -> pd
         mismatch = supplied.notna() & (supplied.astype(str).str.strip() != expected.astype(str).str.strip())
         if mismatch.any():
             raise ValueError(f"Odds {field} does not match schedule for game_pk {games.loc[mismatch, 'game_pk'].iloc[0]}.")
-    games["anchored_total"] = weight * games["close_total"] + (1 - weight) * games["raw_model_total"]
-    games["edge"] = (games["anchored_total"] - games["close_total"]).round(10)
+    games["anchored_total"] = games["close_total"] + games["total_delta"]
+    games["edge"] = games["total_delta"].where(games["close_total"].notna()).round(10)
     games["pick"] = games["edge"].map(lambda x: "OVER" if x > 0 else "UNDER" if x < 0 else "")
     steam = ((games["pick"] == "OVER") & ((games["close_total"] - games["open_total"]) <= -0.5)) | (
         (games["pick"] == "UNDER") & ((games["close_total"] - games["open_total"]) >= 0.5)
@@ -63,29 +62,24 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame, weight: float) -> pd
         "HIGH_WIND_OUT": games["high_wind_out"].fillna(False).astype(bool),
         "BULLPEN_TAXED": games["bullpen_taxed"].fillna(False).astype(bool),
         "ANTI_STEAM": steam,
-        "DATA_INCOMPLETE": (
-            games["weather_missing"].fillna(True).astype(bool)
-            | games["bullpen_workload_missing"].fillna(True).astype(bool)
-            | games["park_factor_missing"].fillna(True).astype(bool)
-            | games["history_incomplete"].fillna(True).astype(bool)
-            | games.get("pregame_inputs_missing", pd.Series(False, index=games.index)).fillna(True).astype(bool)
-            | games.get("identity_retrospective", pd.Series(False, index=games.index)).fillna(True).astype(bool)
-            | games["open_total"].isna()
-        ),
+        "DATA_INCOMPLETE": games["pregame_inputs_missing"].fillna(True).astype(bool),
     })
     for name in FLAGS:
         games[name] = guardrails[name]
     games["guardrails"] = guardrails.apply(lambda row: "|".join(row.index[row]), axis=1)
+    blocked = guardrails["ANTI_STEAM"] | (games["pick"].eq("UNDER") & guardrails["BULLPEN_TAXED"])
+    games["directional_block"] = blocked
     edge = games["edge"].abs()
     games["tier"] = "PASS"
-    games.loc[edge >= 0.20, "tier"] = "LEAN"
-    games.loc[edge >= 0.30, "tier"] = "STRONG LEAN"
-    games.loc[(edge >= 0.45) & ~guardrails.any(axis=1), "tier"] = "TOP PRIORITY"
-    available = games["close_total"].notna() & games["raw_model_total"].notna()
+    games.loc[(edge >= 0.20) & (edge < 0.28) & ~blocked, "tier"] = "LEAN"
+    games.loc[(edge >= 0.28) & (edge < 0.40) & ~blocked, "tier"] = "STRONG LEAN"
+    games.loc[(edge >= 0.40) & ~blocked, "tier"] = "TOP PRIORITY"
+    available = games["close_total"].notna() & games["total_delta"].notna()
     games.loc[~available, "pick"] = ""
     games["exclusion_reason"] = ""
     games.loc[games["close_total"].isna(), "exclusion_reason"] = "MISSING_CLOSE"
-    games.loc[games["raw_model_total"].isna(), "exclusion_reason"] = "MISSING_PREGAME_INPUTS"
+    games.loc[games["total_delta"].isna(), "exclusion_reason"] = "MISSING_DELTA"
+    games.loc[available & blocked, "exclusion_reason"] = "DIRECTIONAL_GUARDRAIL"
     valid_result = available & games["total_runs"].notna() & games["game_status"].eq("Final")
     games["outcome"] = ""
     push = games["total_runs"] == games["close_total"]
@@ -116,54 +110,64 @@ def score(frame: pd.DataFrame) -> str:
     return f"{bets} | {wins}-{losses}-{pushes} | {win_rate} | {priced} | {units} | {roi}"
 
 
-def write_report(models: dict[float, pd.DataFrame], path) -> None:
-    primary = models[0.75]
+def write_report(primary: pd.DataFrame, path) -> None:
     lines = [
         "# 2026 MLB totals backtest", "",
         "Historical odds may not have independently verified pre-game closing timestamps; games without odds are excluded from betting results.",
         "Missing pre-game identities are replaced with league priors and flagged DATA_INCOMPLETE.",
-        "Retrospective identities and unverified final box scores are flagged DATA_INCOMPLETE; they may introduce look-ahead bias.",
+        "Retrospective identities and unverified prior box scores may introduce look-ahead bias; missing weather, open lines, and bullpen workload limit guardrails and adjustments.",
         "Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.",
         "This is a descriptive, untrained model; results are not evidence of future profitability.", "",
         f"Games: {len(primary)}; missing close: {primary['close_total'].isna().sum()}; "
-        f"missing projections: {primary['raw_model_total'].isna().sum()}; "
+        f"missing adjustments: {primary['total_delta'].isna().sum()}; "
         f"missing pre-game identities (using priors): "
         f"{primary.get('pregame_inputs_missing', pd.Series(False, index=primary.index)).fillna(True).sum()}; "
         f"retrospective identities: {primary.get('identity_retrospective', pd.Series(False, index=primary.index)).fillna(True).sum()}; "
-        f"incomplete prior game history: {primary['history_incomplete'].fillna(True).sum()}.", "",
-        "## Sensitivity", "", "| Market weight | Bets | W-L-P | Win rate | Priced bets | Units | ROI |",
+        f"incomplete prior game history: {primary['history_incomplete'].fillna(True).sum()}; "
+        f"missing open: {primary['open_total'].isna().sum()}; "
+        f"missing weather: {primary['weather_missing'].fillna(True).sum()}; "
+        f"missing park factor: {primary['park_factor_missing'].fillna(True).sum()}; "
+        f"missing bullpen workload: {primary['bullpen_workload_missing'].fillna(True).sum()}.", "",
+        "## Tier by side", "", "| Tier | Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |",
+        "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |",
+    ]
+    for tier in ("TOP PRIORITY", "STRONG LEAN", "LEAN"):
+        for pick in ("OVER", "UNDER"):
+            lines.append(f"| {tier} | {pick} | {score(primary[(primary['tier'] == tier) & (primary['pick'] == pick)])} |")
+    lines += [
+        "", "## All bets by side", "", "| Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |",
         "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
     ]
-    for weight, frame in models.items():
-        lines.append(f"| {weight:.2f} | {score(frame)} |")
-    lines += ["", "## Default weight by tier", "", "| Tier | Bets | W-L-P | Win rate | Priced bets | Units | ROI |", "| --- | ---: | --- | ---: | ---: | ---: | ---: |"]
-    for tier in ("TOP PRIORITY", "STRONG LEAN", "LEAN", "PASS"):
-        lines.append(f"| {tier} | {score(primary[primary['tier'] == tier])} |")
-    lines += ["", "## Default weight by pick", "", "| Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |", "| --- | ---: | --- | ---: | ---: | ---: | ---: |"]
     for pick in ("OVER", "UNDER"):
         lines.append(f"| {pick} | {score(primary[primary['pick'] == pick])} |")
+    candidates = primary[primary["edge"].abs() >= 0.20]
+    lines += ["", "## Direction balance", "",
+              "Candidate counts include all lined games with an absolute delta of at least 0.20, before grading.",
+              "", "| Stage | OVER | UNDER |", "| --- | ---: | ---: |"]
+    for label, frame in (("Before directional blocks", candidates),
+                         ("After directional blocks", candidates[~candidates["directional_block"]])):
+        lines.append(f"| {label} | {frame['pick'].eq('OVER').sum()} | {frame['pick'].eq('UNDER').sum()} |")
     lines += ["", "## Guardrails", "", "| Flag | Games with a line and model |", "| --- | ---: |"]
-    eligible = primary["close_total"].notna() & primary["raw_model_total"].notna()
+    eligible = primary["close_total"].notna() & primary["total_delta"].notna()
     for flag in FLAGS:
         lines.append(f"| {flag} | {int((primary[flag] & eligible).sum())} |")
+    lines.append(f"| DIRECTIONAL_BLOCK | {int((primary['directional_block'] & eligible).sum())} |")
     lines += ["", "## Forecast error", ""]
-    valid = primary["raw_model_total"].notna() & primary["total_runs"].notna() & primary["game_status"].eq("Final")
-    raw = primary.loc[valid, "raw_model_total"]
+    valid = primary["anchored_total"].notna() & primary["total_runs"].notna() & primary["game_status"].eq("Final")
+    forecast = primary.loc[valid, "anchored_total"]
     actual = primary.loc[valid, "total_runs"]
     if valid.any():
-        error = raw - actual
-        correlation = raw.corr(actual) if len(raw) >= 2 and raw.nunique() > 1 and actual.nunique() > 1 else math.nan
+        error = forecast - actual
+        correlation = forecast.corr(actual) if len(forecast) >= 2 and forecast.nunique() > 1 and actual.nunique() > 1 else math.nan
         correlation_text = f"{correlation:.3f}" if math.isfinite(correlation) else "n/a"
         lines.append(
-            f"- Raw model: MAE {error.abs().mean():.3f}, RMSE {(error.pow(2).mean() ** 0.5):.3f} runs; "
-            f"correlation {correlation_text} over {valid.sum()} games, regardless of odds availability."
+            f"- Anchored model: MAE {error.abs().mean():.3f}, RMSE {(error.pow(2).mean() ** 0.5):.3f} runs; "
+            f"correlation {correlation_text} over {valid.sum()} games with closing lines."
         )
+        market_mae = (primary.loc[valid, "close_total"] - actual).abs().mean()
+        lines.append(f"- Closing line: MAE {market_mae:.3f} runs over the same games.")
     else:
-        lines.append("- Raw model: no evaluable games.")
-    for weight, frame in models.items():
-        valid = frame["anchored_total"].notna() & frame["total_runs"].notna() & frame["game_status"].eq("Final")
-        mae = (frame.loc[valid, "anchored_total"] - frame.loc[valid, "total_runs"]).abs().mean()
-        lines.append(f"- Market weight {weight:.2f}: MAE {mae:.3f} runs over {valid.sum()} games." if valid.any() else f"- Market weight {weight:.2f}: no evaluable games.")
+        lines.append("- Anchored model: no evaluable games.")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -173,9 +177,9 @@ def main() -> None:
     if features.empty:
         raise ValueError("No feature rows found; run build_features.py first.")
     odds = load_odds(DATA / "historical_odds_2026.csv")
-    models = {weight: predictions(features, odds, weight) for weight in WEIGHTS}
-    models[0.75].to_csv(DATA / "backtest_predictions_2026.csv", index=False)
-    write_report(models, ROOT / "results" / "backtest_summary.md")
+    model = predictions(features, odds)
+    model.to_csv(DATA / "backtest_predictions_2026.csv", index=False)
+    write_report(model, ROOT / "results" / "backtest_summary.md")
     print(f"Wrote {len(features)} predictions and results/backtest_summary.md.")
 
 
