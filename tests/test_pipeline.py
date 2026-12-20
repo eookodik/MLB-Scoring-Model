@@ -25,6 +25,8 @@ class PipelineTests(unittest.TestCase):
         }
         players["sub"] = {"person": {"id": 99}, "battingOrder": "101"}
         self.assertEqual(_lineup({"players": players}), list(range(1, 10)))
+        self.assertEqual(_lineup({"players": players, "battingOrder": [99] + list(range(2, 10))}),
+                         list(range(1, 10)))
         feed = {
             "metaData": {"timeStamp": "20260401_184500"},
             "gameData": {"status": {"abstractGameState": "Preview"}, "probablePitchers": {"away": {"id": 10}}},
@@ -79,7 +81,7 @@ class PipelineTests(unittest.TestCase):
             # The second game is suspended and does not become final until after game 3.
             completed = f"2026-04-{day}T23:00:00Z" if game_id != 2 else "2026-04-04T23:00:00Z"
             details.append({"game_pk": game_id, "completed_at": completed, "snapshot_valid": True,
-                            "game_completed_at": completed, "stats_complete": True,
+                            "game_completed_at": completed, "stats_complete": True, "stats_verified": True,
                             "away_sp_id": 20, "home_sp_id": 21,
                             "away_lineup_ids": ",".join(str(i) for i in range(1, 10)),
                             "home_lineup_ids": ",".join(str(i) for i in range(11, 20)),
@@ -139,6 +141,24 @@ class PipelineTests(unittest.TestCase):
         row = build_features(games, details.iloc[1:], stats).set_index("game_pk").loc[1]
         self.assertTrue(row["pregame_inputs_missing"])
         self.assertTrue(pd.notna(row["raw_model_total"]))
+
+    def test_retrospective_identities_and_unverified_prior_stats_are_flagged(self):
+        games, details, stats = self.fixtures()
+        details.loc[0, "stats_verified"] = False
+        details.loc[2, "snapshot_valid"] = False
+        details.loc[2, "identity_retrospective"] = True
+        row = build_features(games, details, stats).set_index("game_pk").loc[3]
+        self.assertFalse(row["pregame_inputs_missing"])
+        self.assertTrue(row["identity_retrospective"])
+        self.assertTrue(row["history_incomplete"])
+        self.assertAlmostEqual(row["away_sp_season_ip"], 5 + 2 / 3)
+        self.assertNotEqual(row["away_lineup_season_woba"], .312)
+        details.loc[0, "stats_verified"] = True
+        features = build_features(games, details, stats)
+        odds = pd.DataFrame([{"game_pk": 3, "date": "2026-04-03", "away_team": "Away",
+                              "home_team": "Home", "open_total": 8, "close_total": 8,
+                              "over_odds": -110, "under_odds": -110}])
+        self.assertTrue(predictions(features, odds, .75).set_index("game_pk").loc[3, "DATA_INCOMPLETE"])
 
     def test_early_season_flag_ends_after_fourteen_days(self):
         games, details, stats = self.fixtures()

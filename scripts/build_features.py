@@ -1,4 +1,4 @@
-"""Build strictly prior-date features from verified pre-game snapshots."""
+"""Build prior-date features using snapshots and flagged retrospective box scores."""
 
 from __future__ import annotations
 
@@ -108,6 +108,8 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
             raise ValueError(f"Game details missing {column}; refresh cached feeds.")
     games = games.drop_duplicates(subset=["game_pk"], keep="last")
     details = details.drop_duplicates(subset=["game_pk"], keep="last")
+    if "stats_verified" not in details:
+        details["stats_verified"] = False
     stats_key = ["game_pk", "player_id", "role"]
     if "side" in stats:
         stats_key.append("side")
@@ -118,7 +120,7 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
     grouped_players = {key: group for key, group in stats.groupby(["role", "player_id"])}
     grouped_bullpens = {key: group for key, group in stats[stats["role"] == "reliever"].groupby("team_id")}
     empty = stats.iloc[0:0]
-    history = games.merge(details[["game_pk", "completed_at", "game_completed_at", "stats_complete"]],
+    history = games.merge(details[["game_pk", "completed_at", "game_completed_at", "stats_complete", "stats_verified"]],
                           on="game_pk", how="left", validate="one_to_one")
     history["date"] = history["game_date"].astype(str).str[:10]
     history["completed_at"] = pd.to_datetime(history["completed_at"], utc=True, errors="coerce")
@@ -131,17 +133,21 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result = dict(game)
         result["early_season_small_sample"] = (pd.Timestamp(date) - pd.Timestamp(first_date)).days < 14
         valid = str(game.get("snapshot_valid", "")).lower() in ("true", "1")
-        result["pregame_inputs_missing"] = not valid
+        retrospective = str(game.get("identity_retrospective", "")).lower() in ("true", "1")
+        result["pregame_inputs_missing"] = False
+        result["identity_retrospective"] = retrospective or not valid
         cutoff = pd.Timestamp(date, tz="America/New_York").tz_convert("UTC")
         if date not in missing_history:
             earlier = history[(history["date"] < date) & (history["game_completed_at"].isna() | (history["game_completed_at"] < cutoff))]
             missing_history[date] = bool(
-                (earlier["completed_at"].isna() | (earlier["completed_at"] >= cutoff) | ~earlier["stats_complete"].fillna(False).astype(bool)).any()
+                (earlier["completed_at"].isna() | (earlier["completed_at"] >= cutoff)
+                 | ~earlier["stats_complete"].fillna(False).astype(bool)
+                 | ~earlier["stats_verified"].fillna(False).astype(bool)).any()
             )
         result["history_incomplete"] = missing_history[date]
         for side in ("away", "home"):
-            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce") if valid else math.nan
-            ids = lineup_ids(game.get(f"{side}_lineup_ids")) if valid else []
+            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce") if valid or retrospective else math.nan
+            ids = lineup_ids(game.get(f"{side}_lineup_ids")) if valid or retrospective else []
             result["pregame_inputs_missing"] |= pd.isna(sp) or len(ids) != 9
             starts = prior_rows(grouped_players.get(("starter", sp), empty), date).sort_values(["date", "game_pk"])
             for label, sample in (("season", starts), ("last5", starts.tail(5))):

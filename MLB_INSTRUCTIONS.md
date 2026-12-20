@@ -21,26 +21,31 @@ to `data/games_2026.csv`, pre-game details to
 API/network errors are fatal. Unchanged feature inputs reuse cached features.
 No odds are provided by MLB.
 
-## Point-in-time inputs
+## Historical inputs and point-in-time limitations
 
 For each completed game, the fetcher requests a historical live-feed snapshot
 15 minutes before its scheduled start. It uses only snapshots with a verifiable
-timestamp at or before that cutoff and pre-game status; starting pitchers are
-the then-probable pitchers and lineups must contain all nine ordered starters.
-Weather is from that snapshot, not the final box score. Missing snapshots,
-pitchers, or lineups use league-average priors and are flagged as incomplete,
-rather than filling in actual post-game values. Historical snapshots depend on MLB retaining them and their
+timestamp at or before that cutoff and pre-game status. Actual starting
+pitchers and nine-man batting orders are taken from the final box score when
+available; otherwise verified pre-game identities are used. Identities not
+confirmed by the pre-game snapshot are flagged `identity_retrospective` and
+`DATA_INCOMPLETE`: using them can introduce look-ahead bias. Missing identities
+use league-average priors. Weather is from the pre-game snapshot, not the
+final box score. Historical snapshots depend on MLB retaining them and their
 availability is not guaranteed. The schedule's current game time may itself
 have been revised after the original announcement.
 
 Box scores are taken from a separately timestamp-verified final snapshot
-requested 30 minutes after the last recorded play. A historical game is used
-only when that snapshot exists and was available before midnight New York time
-on the target game date. Games on the same local date are excluded, including
-doubleheaders. This also prevents a suspended game's later completion from
-leaking into earlier games. Missing or late final snapshots reduce history.
-These safeguards do not establish that MLB never retroactively changed its
-historical snapshots.
+requested 30 minutes after the last recorded play when available. Otherwise,
+the current final box score is used with an estimated availability time of
+30 minutes after completion; it may include later corrections and is flagged
+`stats_verified=False`. Games are used only when their availability time is
+before midnight New York time on the target date. Games on the same local date
+are excluded, including doubleheaders, as are suspended games completed later.
+An unverified or incomplete prior box score flags subsequent games as
+`history_incomplete` / `DATA_INCOMPLETE`; the results are not a strictly
+point-in-time backtest. The fetcher automatically reprocesses old cache entries
+and reports games missing actual identities or complete statistics.
 
 `data/features_2026.csv` contains the following:
 
@@ -66,22 +71,22 @@ is saved for research but is not used as a model input.
 
 ## Odds and evaluation
 
-The SBR scraper writes `data/historical_odds_2026.csv` using its header:
+The ESPN scoreboard fetcher (kept at `scripts/fetch_2026_sbr_odds.py` for
+workflow compatibility) writes `data/historical_odds_2026.csv` using its header:
 `game_pk,date,away_team,home_team,open_total,close_total,over_odds,under_odds`.
-It caches completed-date responses and uses the first available total from
-FanDuel, DraftKings, BetMGM, consensus, Caesars, bet365, BetRivers, then
-Fanatics; prices are from that same book.
+It fetches every date from March 25 through September 27 with eight workers,
+caches finished slates with odds, and prefers ESPN BET to consensus; prices are
+from the same provider when available.
 Doubleheaders are matched only when start times identify the games unambiguously.
 Unmatched games are excluded and previously supplied rows are retained.
-Empty SBR dates are not cached, and previously cached empty responses are retried.
-The scraper prints the number of dates and games matched in the output, and
+Slates with missing odds are retried on later runs. The fetcher prints the
+number of dates and games matched in the output, and
 fails if no closing totals are available. If another date fails,
 successfully matched dates are saved before the scraper reports the failure;
-the workflow continues with the available odds. The HTML table fallback requires
-explicit away team, home team, sportsbook, and close total column headers.
-The scraper uses SBR's historical `currentLine` as the closing line; SBR does
-not expose an independently verified pre-first-pitch timestamp here, and site
-availability, coverage, and response format can change.
+the workflow continues with the available odds. ESPN's `overUnder` is treated
+as the closing line, but the scoreboard does not provide an independently
+verified pre-first-pitch timestamp here; historical odds coverage and API
+availability are not guaranteed.
 Use MLB game IDs, scheduled local date (`YYYY-MM-DD`), exact schedule team
 names, totals in runs, and American prices (e.g. `-110`, `+105`). IDs must be
 unique. Date, team names, open and prices may be blank, but close must be

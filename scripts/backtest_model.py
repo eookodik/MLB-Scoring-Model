@@ -69,6 +69,7 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame, weight: float) -> pd
             | games["park_factor_missing"].fillna(True).astype(bool)
             | games["history_incomplete"].fillna(True).astype(bool)
             | games.get("pregame_inputs_missing", pd.Series(False, index=games.index)).fillna(True).astype(bool)
+            | games.get("identity_retrospective", pd.Series(False, index=games.index)).fillna(True).astype(bool)
             | games["open_total"].isna()
         ),
     })
@@ -121,12 +122,14 @@ def write_report(models: dict[float, pd.DataFrame], path) -> None:
         "# 2026 MLB totals backtest", "",
         "Historical odds may not have independently verified pre-game closing timestamps; games without odds are excluded from betting results.",
         "Missing pre-game identities are replaced with league priors and flagged DATA_INCOMPLETE.",
+        "Retrospective identities and unverified final box scores are flagged DATA_INCOMPLETE; they may introduce look-ahead bias.",
         "Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.",
         "This is a descriptive, untrained model; results are not evidence of future profitability.", "",
         f"Games: {len(primary)}; missing close: {primary['close_total'].isna().sum()}; "
         f"missing projections: {primary['raw_model_total'].isna().sum()}; "
         f"missing pre-game identities (using priors): "
         f"{primary.get('pregame_inputs_missing', pd.Series(False, index=primary.index)).fillna(True).sum()}; "
+        f"retrospective identities: {primary.get('identity_retrospective', pd.Series(False, index=primary.index)).fillna(True).sum()}; "
         f"incomplete prior game history: {primary['history_incomplete'].fillna(True).sum()}.", "",
         "## Sensitivity", "", "| Market weight | Bets | W-L-P | Win rate | Priced bets | Units | ROI |",
         "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
