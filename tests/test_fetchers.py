@@ -167,7 +167,7 @@ class FetcherTests(unittest.TestCase):
             stats = [{"side": side, "role": role, "player_id": player}
                      for side in ("away", "home")
                      for role, player in [("starter", 10)] + [("batter", i) for i in range(1, 10)]]
-            result_path.write_text(json.dumps({"version": 2, "game_date": row["game_date"],
+            result_path.write_text(json.dumps({"version": 3, "game_date": row["game_date"],
                                                "details": {"stats_complete": True, "away_sp_id": 1, "home_sp_id": 2,
                                                            "away_lineup_ids": "1,2,3,4,5,6,7,8,9",
                                                            "home_lineup_ids": "1,2,3,4,5,6,7,8,9"}, "stats": stats}))
@@ -213,7 +213,45 @@ class FetcherTests(unittest.TestCase):
             self.assertFalse(details["stats_verified"])
             self.assertEqual(details["completed_at"], "2026-04-02T20:30:00+00:00")
             self.assertEqual(len(result["stats"]), 20)
-            self.assertEqual(read_json(path)["version"], 2)
+            self.assertEqual(read_json(path)["version"], 3)
+
+    def test_complete_v2_cache_fetches_weather_once(self):
+        row = schedule_game(1, "2026-04-01T13:00:00-04:00")
+        stats = [{"side": side, "role": role, "player_id": player}
+                 for side in ("away", "home")
+                 for role, player in [("starter", 10)] + [("batter", i) for i in range(1, 10)]]
+        details = {"game_pk": 1, "stats_complete": True, "away_sp_id": 1, "home_sp_id": 2,
+                   "away_lineup_ids": "1,2,3,4,5,6,7,8,9", "home_lineup_ids": "1,2,3,4,5,6,7,8,9",
+                   "temp": None, "wind": ""}
+        feed = {"gameData": {"status": {"abstractGameState": "Final"},
+                             "weather": {"temp": "75", "wind": "12 mph, L To R"}},
+                "liveData": {"boxscore": {"teams": {}}}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(mlb, "CACHE", Path(tmp)), \
+             patch.object(mlb._worker, "api", create=True) as api:
+            path = Path(tmp) / "processed_games_2026" / "1.json"
+            path.parent.mkdir()
+            path.write_text(json.dumps({"version": 2, "game_date": row["game_date"], "details": details, "stats": stats}))
+            api.get.return_value = feed
+            result = mlb.fetch_game(row, False)
+            self.assertEqual(result["details"]["temp"], 75)
+            self.assertEqual(result["details"]["weather_source"], "retrospective")
+            self.assertEqual(mlb.fetch_game(row, False)["version"], 3)
+            api.get.assert_called_once()
+
+    def test_partial_checkpoint_preserves_other_cached_games(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(mlb, "CACHE", Path(tmp)):
+            original = [{"details": {"game_pk": game}, "stats": [
+                {"game_pk": game, "side": "away", "player_id": game, "role": "starter"}]}
+                for game in (1, 2)]
+            mlb.write_checkpoint(original)
+            updated = [{"details": {"game_pk": 1, "temp": 75}, "stats": [
+                {"game_pk": 1, "side": "away", "player_id": 10, "role": "starter"}]}]
+            mlb.write_checkpoint(updated, preserve_previous=True)
+            details = pd.read_csv(Path(tmp) / "game_details_2026.csv").set_index("game_pk")
+            stats = pd.read_csv(Path(tmp) / "player_game_stats_2026.csv")
+            self.assertEqual(set(details.index), {1, 2})
+            self.assertEqual(details.loc[1, "temp"], 75)
+            self.assertEqual(set(stats["player_id"]), {2, 10})
 
     def test_incremental_checkpoints_after_500_games(self):
         games = [{"game_pk": i, "game_date": "2026-04-01T13:00:00-04:00", "game_status": "Final"}

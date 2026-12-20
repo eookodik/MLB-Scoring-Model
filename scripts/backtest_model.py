@@ -9,7 +9,8 @@ import pandas as pd
 from common import DATA, ROOT, read_frame
 
 ODDS_COLUMNS = ["game_pk", "date", "away_team", "home_team", "open_total", "close_total", "over_odds", "under_odds"]
-FLAGS = ("EARLY_SEASON_SMALL_SAMPLE", "HIGH_WIND_OUT", "BULLPEN_TAXED", "ANTI_STEAM", "DATA_INCOMPLETE")
+FLAGS = ("EARLY_SEASON_SMALL_SAMPLE", "HIGH_WIND_OUT", "HIGH_WIND_IN", "BULLPEN_TAXED",
+         "ANTI_STEAM", "DATA_INCOMPLETE", "OVEREXTENDED")
 
 
 def load_odds(path):
@@ -60,20 +61,34 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame) -> pd.DataFrame:
     guardrails = pd.DataFrame({
         "EARLY_SEASON_SMALL_SAMPLE": games["early_season_small_sample"].fillna(False).astype(bool),
         "HIGH_WIND_OUT": games["high_wind_out"].fillna(False).astype(bool),
+        "HIGH_WIND_IN": games["high_wind_in"].fillna(False).astype(bool),
         "BULLPEN_TAXED": games["bullpen_taxed"].fillna(False).astype(bool),
         "ANTI_STEAM": steam,
-        "DATA_INCOMPLETE": games["pregame_inputs_missing"].fillna(True).astype(bool),
+        "DATA_INCOMPLETE": (games["pregame_inputs_missing"].fillna(True).astype(bool)
+                            | games["weather_missing"].fillna(True).astype(bool)
+                            | games["bullpen_workload_missing"].fillna(True).astype(bool)
+                            | games["open_total"].isna()),
+        "OVEREXTENDED": games["overextended"].fillna(False).astype(bool),
     })
     for name in FLAGS:
         games[name] = guardrails[name]
     games["guardrails"] = guardrails.apply(lambda row: "|".join(row.index[row]), axis=1)
-    blocked = guardrails["ANTI_STEAM"] | (games["pick"].eq("UNDER") & guardrails["BULLPEN_TAXED"])
+    blocked = (guardrails["ANTI_STEAM"] | (games["pick"].eq("UNDER") & guardrails["BULLPEN_TAXED"])
+               | (games["pick"].eq("OVER") & guardrails["HIGH_WIND_IN"]))
     games["directional_block"] = blocked
     edge = games["edge"].abs()
+    direction = games["pick"].map({"OVER": 1, "UNDER": -1}).fillna(0)
+    games["signal_count"] = sum(
+        (games[name] * direction > 0.05).astype(int) for name in ("bp_delta", "wx_delta", "recent_sp_delta")
+    )
+    top_blocked = (blocked | guardrails["EARLY_SEASON_SMALL_SAMPLE"] | guardrails["DATA_INCOMPLETE"]
+                   | guardrails["OVEREXTENDED"])
     games["tier"] = "PASS"
-    games.loc[(edge >= 0.20) & (edge < 0.28) & ~blocked, "tier"] = "LEAN"
-    games.loc[(edge >= 0.28) & (edge < 0.40) & ~blocked, "tier"] = "STRONG LEAN"
-    games.loc[(edge >= 0.40) & ~blocked, "tier"] = "TOP PRIORITY"
+    games.loc[(edge >= 0.17) & ~blocked, "tier"] = "LEAN"
+    games.loc[(edge >= 0.22) & (edge <= 0.38) & (games["signal_count"] >= 1)
+              & ~guardrails["OVEREXTENDED"] & ~blocked, "tier"] = "STRONG LEAN"
+    games.loc[(edge >= 0.25) & (edge <= 0.38) & (games["signal_count"] >= 2)
+              & ~top_blocked, "tier"] = "TOP PRIORITY"
     available = games["close_total"].notna() & games["total_delta"].notna()
     games.loc[~available, "pick"] = ""
     games["exclusion_reason"] = ""
@@ -96,6 +111,14 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame) -> pd.DataFrame:
     games.loc[bet & price.notna() & push, "profit_units"] = 0.0
     games.loc[bet & price.notna() & ~push & win, "profit_units"] = payout
     games.loc[bet & price.notna() & ~push & ~win, "profit_units"] = -1.0
+    games["diagnostic_outcome"] = ""
+    games.loc[valid_result & push, "diagnostic_outcome"] = "PUSH"
+    games.loc[valid_result & ~push & win, "diagnostic_outcome"] = "WIN"
+    games.loc[valid_result & ~push & ~win, "diagnostic_outcome"] = "LOSS"
+    games["diagnostic_profit_units"] = math.nan
+    games.loc[valid_result & price.notna() & push, "diagnostic_profit_units"] = 0.0
+    games.loc[valid_result & price.notna() & ~push & win, "diagnostic_profit_units"] = payout
+    games.loc[valid_result & price.notna() & ~push & ~win, "diagnostic_profit_units"] = -1.0
     return games
 
 
@@ -115,7 +138,7 @@ def write_report(primary: pd.DataFrame, path) -> None:
         "# 2026 MLB totals backtest", "",
         "Historical odds may not have independently verified pre-game closing timestamps; games without odds are excluded from betting results.",
         "Missing pre-game identities are replaced with league priors and flagged DATA_INCOMPLETE.",
-        "Retrospective identities and unverified prior box scores may introduce look-ahead bias; missing weather, open lines, and bullpen workload limit guardrails and adjustments.",
+        "Retrospective identities, final-feed weather and unverified prior box scores may introduce look-ahead bias; missing weather, open lines, and bullpen workload limit guardrails and adjustments.",
         "Pushes count as bets but not in win rate. ROI uses only bets with supplied American odds.",
         "This is a descriptive, untrained model; results are not evidence of future profitability.", "",
         f"Games: {len(primary)}; missing close: {primary['close_total'].isna().sum()}; "
@@ -126,8 +149,11 @@ def write_report(primary: pd.DataFrame, path) -> None:
         f"incomplete prior game history: {primary['history_incomplete'].fillna(True).sum()}; "
         f"missing open: {primary['open_total'].isna().sum()}; "
         f"missing weather: {primary['weather_missing'].fillna(True).sum()}; "
+        f"retrospective weather: {primary['weather_retrospective'].fillna(False).sum()}; "
         f"missing park factor: {primary['park_factor_missing'].fillna(True).sum()}; "
-        f"missing bullpen workload: {primary['bullpen_workload_missing'].fillna(True).sum()}.", "",
+        f"missing bullpen workload: {primary['bullpen_workload_missing'].fillna(True).sum()}; "
+        f"missing high-leverage history: {primary['bullpen_high_leverage_missing'].fillna(True).sum()}; "
+        f"missing recent starter K-BB%: {primary['recent_kbb_missing'].fillna(True).sum()}.", "",
         "## Tier by side", "", "| Tier | Pick | Bets | W-L-P | Win rate | Priced bets | Units | ROI |",
         "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |",
     ]
@@ -140,6 +166,28 @@ def write_report(primary: pd.DataFrame, path) -> None:
     ]
     for pick in ("OVER", "UNDER"):
         lines.append(f"| {pick} | {score(primary[primary['pick'] == pick])} |")
+    diagnostic = primary[primary["pick"].isin(("OVER", "UNDER"))].copy()
+    diagnostic["outcome"] = diagnostic["diagnostic_outcome"]
+    diagnostic["profit_units"] = diagnostic["diagnostic_profit_units"]
+    lines += ["", "## Edge buckets", "",
+              "All final lined games, including passes and blocked plays; buckets use the absolute uncapped delta.",
+              "", "| Edge | Pick | Games | W-L-P | Win rate | Priced games | Units | ROI |",
+              "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |"]
+    raw_edge = diagnostic["raw_total_delta"].abs().round(10)
+    for low, high, label in ((.15, .20, "0.15–0.20"), (.20, .25, "0.20–0.25"),
+                             (.25, .30, "0.25–0.30"), (.30, .35, "0.30–0.35"),
+                             (.35, .40, "0.35–0.40"), (.40, math.inf, "0.40+")):
+        for pick in ("OVER", "UNDER"):
+            lines.append(f"| {label} | {pick} | {score(diagnostic[(raw_edge >= low) & (raw_edge < high) & diagnostic['pick'].eq(pick)])} |")
+    lines += ["", "## Signal count", "",
+              "All final lined games with absolute uncapped delta at least 0.15, including passes and blocked plays.",
+              "", "| Signals | Pick | Games | W-L-P | Win rate | Priced games | Units | ROI |",
+              "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |"]
+    for label, mask in (("0", diagnostic["signal_count"].eq(0)),
+                        ("1", diagnostic["signal_count"].eq(1)),
+                        ("2+", diagnostic["signal_count"].ge(2))):
+        for pick in ("OVER", "UNDER"):
+            lines.append(f"| {label} | {pick} | {score(diagnostic[mask & (raw_edge >= .15) & diagnostic['pick'].eq(pick)])} |")
     candidates = primary[primary["edge"].abs() >= 0.20]
     lines += ["", "## Direction balance", "",
               "Candidate counts include all lined games with an absolute delta of at least 0.20, before grading.",
