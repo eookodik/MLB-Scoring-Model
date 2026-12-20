@@ -68,13 +68,15 @@ def _starter_id(team: dict) -> int | None:
         pitching = player.get("stats", {}).get("pitching", {})
         if float(pitching.get("gamesStarted", 0) or 0) > 0:
             return player.get("person", {}).get("id")
+    pitchers = team.get("pitchers") or []
+    if pitchers:
+        player = team.get("players", {}).get(f"ID{pitchers[0]}", {})
+        if player.get("stats", {}).get("pitching"):
+            return pitchers[0]
     return None
 
 
 def _lineup(team: dict) -> list[int]:
-    batting_order = team.get("battingOrder", [])
-    if len(batting_order) == 9 and len(set(batting_order)) == 9:
-        return batting_order
     ordered = []
     for player in team.get("players", {}).values():
         order = player.get("battingOrder")
@@ -82,9 +84,12 @@ def _lineup(team: dict) -> list[int]:
         if order and person_id and int(order) % 100 == 0:
             ordered.append((int(order), person_id))
     ordered.sort()
-    if [order for order, _ in ordered] != list(range(100, 1000, 100)):
-        return []
-    return [person_id for _, person_id in ordered]
+    if [order for order, _ in ordered] == list(range(100, 1000, 100)):
+        return [person_id for _, person_id in ordered]
+    batting_order = team.get("battingOrder", [])
+    if not ordered and len(batting_order) == 9 and len(set(batting_order)) == 9:
+        return batting_order
+    return []
 
 
 def _weather(game_data: dict) -> dict:
@@ -207,6 +212,22 @@ def _number(value):
         return 0.0
 
 
+def _complete_stats(stats: list[dict]) -> bool:
+    return all(
+        any(p["role"] == "starter" and p["side"] == side for p in stats)
+        and len({p["player_id"] for p in stats if p["role"] == "batter" and p["side"] == side
+                 and p.get("player_id") is not None}) >= 9
+        for side in ("away", "home")
+    )
+
+
+def _complete_lineup(value) -> bool:
+    if not isinstance(value, str):
+        return False
+    ids = value.split(",")
+    return len(ids) == 9 and all(item.isdigit() for item in ids) and len(set(ids)) == 9
+
+
 def fetch_transactions(api: StatsApi) -> list[dict]:
     payload = api.endpoint(
         "transactions",
@@ -251,35 +272,58 @@ def fetch_game(row: dict, refresh: bool) -> dict:
     game_pk = int(row["game_pk"])
     result_path = CACHE / "processed_games_2026" / f"{game_pk}.json"
     cached = None if refresh else read_json(result_path)
-    if cached is not None and cached.get("version") == 1 and cached.get("game_date") == row["game_date"]:
+    if (cached is not None and cached.get("version") == 2 and cached.get("game_date") == row["game_date"]
+            and cached["details"].get("stats_complete")
+            and _complete_stats(cached.get("stats") or [])
+            and all(cached["details"].get(f"{side}_sp_id")
+                    and _complete_lineup(cached["details"].get(f"{side}_lineup_ids"))
+                    for side in ("away", "home"))):
         return cached
     if not hasattr(_worker, "api"):
         _worker.api = StatsApi(min_interval=0)
     api = _worker.api
     feed_path = CACHE / "live_feed" / f"{game_pk}.json"
     feed = None if refresh else read_json(feed_path)
-    if feed is None:
+    if feed is None or feed.get("gameData", {}).get("status", {}).get("abstractGameState") != "Final":
         feed = api.get(f"https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live")
-    completion, _ = parse_live_feed(game_pk, feed)
+    completion, final_stats = parse_live_feed(game_pk, feed)
     available_at, player_stats = None, []
+    stats_verified = False
     if completion:
         stat_cutoff = datetime.fromisoformat(completion.replace("Z", "+00:00")).astimezone(timezone.utc) + timedelta(minutes=30)
         stat_path = CACHE / "stat_snapshot" / f"{game_pk}_{stat_cutoff:%Y%m%d_%H%M%S}.json"
         stat_feed = fetch_snapshot(api, game_pk, stat_cutoff, stat_path, refresh)
         available_at, player_stats = parse_stat_snapshot(game_pk, stat_feed, completion, stat_cutoff)
+        stats_verified = available_at is not None and _complete_stats(player_stats)
+        if not stats_verified and feed.get("gameData", {}).get("status", {}).get("abstractGameState") == "Final":
+            # A current final box score may contain later corrections; its availability
+            # at this conservative cutoff cannot be independently verified.
+            available_at, player_stats = stat_cutoff.isoformat(), final_stats
     cutoff = datetime.fromisoformat(row["game_date"]).astimezone(timezone.utc) - timedelta(minutes=15)
     snapshot_path = CACHE / "pregame_feed" / f"{game_pk}_{cutoff:%Y%m%d_%H%M%S}.json"
     snapshot = fetch_snapshot(api, game_pk, cutoff, snapshot_path, refresh)
     details = parse_pregame_feed(game_pk, snapshot, cutoff)
+    final_teams = feed.get("liveData", {}).get("boxscore", {}).get("teams", {})
+    final_status = feed.get("gameData", {}).get("status", {}).get("abstractGameState") == "Final"
+    details["identity_retrospective"] = False
+    details["actual_identities_complete"] = True
+    for side in ("away", "home"):
+        team = final_teams.get(side, {}) if final_status else {}
+        actual_sp = _starter_id(team)
+        actual_lineup = _lineup(team)
+        details["actual_identities_complete"] &= actual_sp is not None and len(actual_lineup) == 9
+        for field, value in ((f"{side}_sp_id", actual_sp),
+                             (f"{side}_lineup_ids", ",".join(map(str, actual_lineup)))):
+            if value:
+                details["identity_retrospective"] |= details.get(field) != value
+                details[field] = value
     details["completed_at"] = available_at
     details["game_completed_at"] = completion
-    details["stats_complete"] = (
-        available_at is not None
-        and all(any(p["role"] == "starter" and p["side"] == side for p in player_stats) for side in ("away", "home"))
-    )
+    details["stats_verified"] = stats_verified
+    details["stats_complete"] = available_at is not None and _complete_stats(player_stats)
     for item in player_stats:
         item["game_date"] = row["game_date"]
-    result = {"version": 1, "game_date": row["game_date"], "details": details, "stats": player_stats}
+    result = {"version": 2, "game_date": row["game_date"], "details": details, "stats": player_stats}
     write_json(result_path, result)
     return result
 
@@ -331,7 +375,17 @@ def fetch_2026(refresh_schedule: bool = False) -> None:
     write_json(transactions_path, transactions)
     transaction_columns = ["transaction_id", "date", "player_id", "player_name", "team_id", "description", "il_event"]
     write_frame(pd.DataFrame(transactions["transactions"], columns=transaction_columns), CACHE / "transactions_2026")
-    print(f"Cached {len(games)} schedule rows and {len(results)} completed game feeds.")
+    missing_identities = sum(
+        not all(result["details"].get(f"{side}_sp_id")
+                and _complete_lineup(result["details"].get(f"{side}_lineup_ids"))
+                for side in ("away", "home"))
+        for result in results
+    )
+    incomplete_stats = sum(not result["details"].get("stats_complete") for result in results)
+    missing_actual = sum(not result["details"].get("actual_identities_complete") for result in results)
+    print(f"Cached {len(games)} schedule rows and {len(results)} completed game feeds; "
+          f"{missing_identities} games have missing identities, {missing_actual} lack complete actual identities, "
+          f"and {incomplete_stats} have incomplete stats.")
 
 
 if __name__ == "__main__":
