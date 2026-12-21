@@ -25,6 +25,10 @@ PARK_FACTORS = {
     144: 1.00, 145: 1.02, 146: 0.97, 147: 1.02, 158: 1.00,
 }
 ORDER_WEIGHTS = [1.15, 1.12, 1.09, 1.06, 1.03, 1.00, 0.97, 0.94, 0.91]
+BULLPEN_TAXED_2D_PITCHES = 175
+BULLPEN_TAXED_3D_PITCHES = 225
+OVEREXTENDED_OVER_LIMIT = 0.34
+OVEREXTENDED_UNDER_LIMIT = 0.30
 
 
 def innings_outs(value) -> int:
@@ -222,7 +226,8 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result["park_factor"] = PARK_FACTORS.get(game["home_team_id"], 1.0)
         result["park_factor_missing"] = game["home_team_id"] not in PARK_FACTORS
         result["bullpen_taxed"] = any(
-            result[f"{side}_bullpen_2d_pitches"] >= 145 or result[f"{side}_bullpen_3d_pitches"] >= 190
+            result[f"{side}_bullpen_2d_pitches"] >= BULLPEN_TAXED_2D_PITCHES
+            or result[f"{side}_bullpen_3d_pitches"] >= BULLPEN_TAXED_3D_PITCHES
             for side in ("away", "home")
         )
         result["bullpen_workload_missing"] = any(
@@ -256,7 +261,10 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result["lineup_delta"] = max(-0.14, min(0.14, lineup_delta))
         result["recent_sp_delta"] = max(-0.20, min(0.20, recent_sp_delta))
         result["bp_delta"] = min(0.30, sum(
-            0.10 * (result[f"{side}_bullpen_2d_pitches"] >= 145 or result[f"{side}_bullpen_3d_pitches"] >= 190)
+            0.10 * (
+                result[f"{side}_bullpen_2d_pitches"] >= BULLPEN_TAXED_2D_PITCHES
+                or result[f"{side}_bullpen_3d_pitches"] >= BULLPEN_TAXED_3D_PITCHES
+            )
             + 0.04 * min(2, result[f"{side}_bullpen_back_to_back_high_leverage"] or 0)
             for side in ("away", "home")
         ))
@@ -264,8 +272,14 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result["raw_total_delta"] = round(sum(
             result[name] for name in ("sp_delta", "lineup_delta", "bp_delta", "wx_delta", "recent_sp_delta")
         ), 10)
-        result["overextended"] = abs(result["raw_total_delta"]) > 0.42
-        result["total_delta"] = max(-0.42, min(0.42, result["raw_total_delta"]))
+        result["overextended"] = (
+            result["raw_total_delta"] > OVEREXTENDED_OVER_LIMIT
+            or result["raw_total_delta"] < -OVEREXTENDED_UNDER_LIMIT
+        )
+        result["total_delta"] = max(
+            -OVEREXTENDED_UNDER_LIMIT,
+            min(OVEREXTENDED_OVER_LIMIT, result["raw_total_delta"]),
+        )
         rows.append(result)
     return pd.DataFrame(rows)
 
