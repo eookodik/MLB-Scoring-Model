@@ -76,19 +76,26 @@ def predictions(features: pd.DataFrame, odds: pd.DataFrame) -> pd.DataFrame:
     blocked = (guardrails["ANTI_STEAM"] | (games["pick"].eq("UNDER") & guardrails["BULLPEN_TAXED"])
                | (games["pick"].eq("OVER") & guardrails["HIGH_WIND_IN"]))
     games["directional_block"] = blocked
-    edge = games["edge"].abs()
     direction = games["pick"].map({"OVER": 1, "UNDER": -1}).fillna(0)
     games["signal_count"] = sum(
         (games[name] * direction > 0.05).astype(int) for name in ("bp_delta", "wx_delta", "recent_sp_delta")
     )
-    top_blocked = (blocked | guardrails["EARLY_SEASON_SMALL_SAMPLE"] | guardrails["DATA_INCOMPLETE"]
-                   | guardrails["OVEREXTENDED"])
+    tier_blocked = (blocked | guardrails["EARLY_SEASON_SMALL_SAMPLE"]
+                    | guardrails["DATA_INCOMPLETE"] | guardrails["OVEREXTENDED"])
+    signed_edge = games["edge"]
     games["tier"] = "PASS"
-    games.loc[(edge >= 0.17) & ~blocked, "tier"] = "LEAN"
-    games.loc[(edge >= 0.22) & (edge <= 0.38) & (games["signal_count"] >= 1)
-              & ~guardrails["OVEREXTENDED"] & ~blocked, "tier"] = "STRONG LEAN"
-    games.loc[(edge >= 0.25) & (edge <= 0.38) & (games["signal_count"] >= 2)
-              & ~top_blocked, "tier"] = "TOP PRIORITY"
+    games.loc[
+        ((signed_edge >= 0.24) & (signed_edge <= 0.30)
+         | (signed_edge <= -0.24) & (signed_edge >= -0.30))
+        & ~tier_blocked, "tier",
+    ] = "TOP PRIORITY"
+    games.loc[
+        ((signed_edge >= 0.20) & (signed_edge < 0.24)
+         | (signed_edge > 0.30) & (signed_edge <= 0.34)
+         | (signed_edge <= -0.15) & (signed_edge > -0.24))
+        & ~tier_blocked, "tier",
+    ] = "STRONG LEAN"
+    games.loc[(signed_edge >= 0.15) & (signed_edge < 0.20) & ~tier_blocked, "tier"] = "LEAN"
     available = games["close_total"].notna() & games["total_delta"].notna()
     games.loc[~available, "pick"] = ""
     games["exclusion_reason"] = ""

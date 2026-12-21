@@ -283,11 +283,11 @@ class PipelineTests(unittest.TestCase):
         baseline = build_features(games, details, stats).set_index("game_pk").loc[1]
         for component in ("sp_delta", "lineup_delta", "bp_delta", "wx_delta", "total_delta"):
             self.assertAlmostEqual(baseline[component], 0)
-        stats.loc[(stats["game_pk"] == 1) & (stats["role"] == "reliever"), "pitches"] = 150
+        stats.loc[(stats["game_pk"] == 1) & (stats["role"] == "reliever"), "pitches"] = 175
         taxed = build_features(games, details, stats).set_index("game_pk").loc[3]
         self.assertTrue(taxed["bullpen_taxed"])
         self.assertAlmostEqual(taxed["bp_delta"], .2)
-        stats.loc[(stats["game_pk"] == 1) & (stats["role"] == "reliever"), "pitches"] = 144
+        stats.loc[(stats["game_pk"] == 1) & (stats["role"] == "reliever"), "pitches"] = 174
         self.assertFalse(build_features(games, details, stats).set_index("game_pk").loc[3, "bullpen_taxed"])
         stats.loc[stats["game_pk"] == 1, "HR"] = 1000
         details.loc[2, ["temp", "wind"]] = [110, "30 mph, Out To CF"]
@@ -295,7 +295,7 @@ class PipelineTests(unittest.TestCase):
         self.assertAlmostEqual(extreme["sp_delta"], .22)
         self.assertAlmostEqual(extreme["lineup_delta"], .14)
         self.assertAlmostEqual(extreme["wx_delta"], .45)
-        self.assertAlmostEqual(extreme["total_delta"], .42)
+        self.assertAlmostEqual(extreme["total_delta"], .34)
         self.assertTrue(extreme["overextended"])
 
     def test_wind_direction_and_roof(self):
@@ -355,10 +355,10 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(row["away_bullpen_3d_pitches"], 300)
         self.assertEqual(row["away_bullpen_back_to_back_high_leverage"], 1)
         self.assertAlmostEqual(row["bp_delta"], .28)
-        stats.loc[(stats["game_pk"] == 4) & (stats["role"] == "reliever"), "pitches"] = 40
+        stats.loc[(stats["game_pk"] == 4) & (stats["role"] == "reliever"), "pitches"] = 25
         row = build_features(games, details, stats).set_index("game_pk").loc[3]
-        self.assertEqual(row["away_bullpen_2d_pitches"], 140)
-        self.assertEqual(row["away_bullpen_3d_pitches"], 240)
+        self.assertEqual(row["away_bullpen_2d_pitches"], 125)
+        self.assertEqual(row["away_bullpen_3d_pitches"], 225)
         self.assertTrue(row["bullpen_taxed"])
         self.assertAlmostEqual(row["bp_delta"], .28)
 
@@ -373,21 +373,21 @@ class PipelineTests(unittest.TestCase):
         odds = pd.DataFrame([{"game_pk": 1, "date": "2026-04-01", "away_team": "Away",
                               "home_team": "Home", "open_total": 8, "close_total": 8,
                               "over_odds": -110, "under_odds": -110}])
-        self.assertEqual(predictions(features, odds).iloc[0]["tier"], "STRONG LEAN")
+        self.assertEqual(predictions(features, odds).iloc[0]["tier"], "TOP PRIORITY")
         features["wx_delta"] = .051
         self.assertEqual(predictions(features, odds).iloc[0]["tier"], "TOP PRIORITY")
         features["weather_missing"] = True
-        self.assertEqual(predictions(features, odds).iloc[0]["tier"], "STRONG LEAN")
+        self.assertEqual(predictions(features, odds).iloc[0]["tier"], "PASS")
         features["weather_missing"] = False
         features["early_season_small_sample"] = True
-        self.assertEqual(predictions(features, odds).iloc[0]["tier"], "STRONG LEAN")
+        self.assertEqual(predictions(features, odds).iloc[0]["tier"], "PASS")
         features["early_season_small_sample"] = False
         features["high_wind_in"] = True
         self.assertEqual(predictions(features, odds).iloc[0]["tier"], "PASS")
         features["high_wind_in"] = False
         features["overextended"], features["total_delta"], features["raw_total_delta"] = True, .42, .5
         row = predictions(features, odds).iloc[0]
-        self.assertEqual(row["tier"], "LEAN")
+        self.assertEqual(row["tier"], "PASS")
         self.assertTrue(row["OVEREXTENDED"])
         features["overextended"], features["total_delta"], features["raw_total_delta"] = False, -.3, -.3
         features["bp_delta"], features["wx_delta"], features["recent_sp_delta"] = 0, -.1, -.1
@@ -447,9 +447,12 @@ class PipelineTests(unittest.TestCase):
         odds = pd.DataFrame([{"game_pk": 1, "date": "2026-04-01", "away_team": "Away",
                               "home_team": "Home", "open_total": 8, "close_total": 8,
                               "over_odds": -110, "under_odds": -110}])
-        for delta, tier in ((.169, "PASS"), (.17, "LEAN"), (.22, "STRONG LEAN"),
-                            (.25, "TOP PRIORITY"), (.38, "TOP PRIORITY"), (.381, "LEAN"),
-                            (-.20, "LEAN"), (-.28, "LEAN")):
+        for delta, tier in ((.149, "PASS"), (.15, "LEAN"), (.199, "LEAN"),
+                            (.20, "STRONG LEAN"), (.239, "STRONG LEAN"), (.24, "TOP PRIORITY"),
+                            (.30, "TOP PRIORITY"), (.301, "STRONG LEAN"), (.34, "STRONG LEAN"),
+                            (.341, "PASS"), (-.149, "PASS"), (-.15, "STRONG LEAN"),
+                            (-.239, "STRONG LEAN"), (-.24, "TOP PRIORITY"), (-.30, "TOP PRIORITY"),
+                            (-.301, "PASS")):
             features["total_delta"] = delta
             row = predictions(features, odds).iloc[0]
             self.assertEqual(row["tier"], tier)
@@ -461,7 +464,7 @@ class PipelineTests(unittest.TestCase):
             odds["open_total"] = open_line
             row = predictions(features, odds).iloc[0]
             self.assertEqual(row["ANTI_STEAM"], blocked)
-            self.assertEqual(row["tier"], "PASS" if blocked else ("TOP PRIORITY" if delta > 0 else "LEAN"))
+            self.assertEqual(row["tier"], "PASS" if blocked else "TOP PRIORITY")
         odds["open_total"] = 8
         features["bullpen_taxed"] = True
         for delta, blocked in ((-.3, True), (.3, False)):
