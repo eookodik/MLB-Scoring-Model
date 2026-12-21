@@ -962,17 +962,17 @@ transaction_id,date,player_id,player_name,team_id,description,il_event
 924930,2026-07-03,669134,Luis Campusano,135,San Diego Padres activated C Luis Campusano from the 10-day injured list.,activation
 924784,2026-07-03,664854,Ryan Helsley,110,"Baltimore Orioles placed RHP Ryan Helsley on the 15-day injured list retroactive to June 30, 2026. Right elbow discomfort.",placement
 924928,2026-07-03,681190,Randy Vásquez,135,San Diego Padres placed RHP Randy Vásquez on the 15-day injured list. Right ankle contusion.,placement
-924986,2026-07-04,596001,Jakob Junis,140,"Texas Rangers placed RHP Jakob Junis on the 15-day injured list retroactive to July 1, 2026. Left hip impingement.",placement
-925066,2026-07-04,608372,Tomoyuki Sugano,115,"Colorado Rockies placed RHP Tomoyuki Sugano on the 15-day injured list retroactive to July 1, 2026. Back spasms.",placement
 925051,2026-07-04,680869,Zack Gelof,133,Athletics activated 3B Zack Gelof from the 10-day injured list.,activation
 925037,2026-07-04,657424,Matt Gage,137,San Francisco Giants placed LHP Matt Gage on the 15-day injured list. Left elbow strain.,placement
 925007,2026-07-04,664774,LaMonte Wade Jr.,117,Houston Astros activated 1B LaMonte Wade Jr. from the 10-day injured list.,activation
-925006,2026-07-04,571657,Kyle Farmer,144,Atlanta Braves activated DH Kyle Farmer from the 10-day injured list.,activation
-924971,2026-07-04,668881,Hunter Greene,113,Cincinnati Reds activated RHP Hunter Greene from the 60-day injured list.,activation
-925065,2026-07-04,678020,Seth Halvorsen,115,"Colorado Rockies placed RHP Seth Halvorsen on the 15-day injured list retroactive to July 1, 2026. Right shoulder inflammation.",placement
 924985,2026-07-04,455119,Chris Martin,140,Texas Rangers activated RHP Chris Martin from the 15-day injured list.,activation
 924940,2026-07-04,681895,Evan Sisk,134,"Pittsburgh Pirates placed LHP Evan Sisk on the 15-day injured list retroactive to July 1, 2026. Left elbow inflammation.",placement
 925005,2026-07-04,673490,Ha-Seong Kim,144,"Atlanta Braves placed SS Ha-Seong Kim on the 10-day injured list retroactive to July 1, 2026. Right middle finger inflammation.",placement
+924986,2026-07-04,596001,Jakob Junis,140,"Texas Rangers placed RHP Jakob Junis on the 15-day injured list retroactive to July 1, 2026. Left hip impingement.",placement
+925066,2026-07-04,608372,Tomoyuki Sugano,115,"Colorado Rockies placed RHP Tomoyuki Sugano on the 15-day injured list retroactive to July 1, 2026. Back spasms.",placement
+924971,2026-07-04,668881,Hunter Greene,113,Cincinnati Reds activated RHP Hunter Greene from the 60-day injured list.,activation
+925065,2026-07-04,678020,Seth Halvorsen,115,"Colorado Rockies placed RHP Seth Halvorsen on the 15-day injured list retroactive to July 1, 2026. Right shoulder inflammation.",placement
+925006,2026-07-04,571657,Kyle Farmer,144,Atlanta Braves activated DH Kyle Farmer from the 10-day injured list.,activation
 925251,2026-07-05,605540,Brandon Woodruff,158,Milwaukee Brewers placed RHP Brandon Woodruff on the 15-day injured list. Right shoulder inflammation.,placement
 929141,2026-07-06,621439,Byron Buxton,142,Minnesota Twins placed CF Byron Buxton on the 10-day injured list. Right hip strain.,placement
 931295,2026-07-06,624133,Ranger Suarez,111,Boston Red Sox placed LHP Ranger Suarez on the 15-day injured list. Left groin strain.,placement
@@ -1065,14 +1065,14 @@ transaction_id,date,player_id,player_name,team_id,description,il_event
 928449,2026-07-17,691740,Daniel Susac,137,San Francisco Giants activated C Daniel Susac from the 10-day injured list.,activation
 928253,2026-07-17,678906,Kai-Wei Teng,117,Houston Astros activated RHP Kai-Wei Teng from the 15-day injured list.,activation
 928594,2026-07-18,608372,Tomoyuki Sugano,115,Colorado Rockies activated RHP Tomoyuki Sugano from the 15-day injured list.,activation
+928592,2026-07-18,686217,Sal Frelick,158,Milwaukee Brewers placed RF Sal Frelick on the 10-day injured list. Right shoulder strain.,placement
+928723,2026-07-18,686993,Justin Sterner,133,Athletics placed RHP Justin Sterner on the 15-day injured list. Right knee chondromalacia.,placement
+928634,2026-07-18,666971,Lourdes Gurriel Jr.,109,Arizona Diamondbacks placed LF Lourdes Gurriel Jr. on the 10-day injured list. Right adductor strain.,placement
 928666,2026-07-18,677594,Julio Rodríguez,136,Seattle Mariners activated CF Julio Rodríguez from the 7-day injured list.,activation
 929170,2026-07-18,592450,Aaron Judge,147,New York Yankees placed RF Aaron Judge on the 60-day injured list. Right rib stress fracture.,placement
 928579,2026-07-18,665833,Oneil Cruz,134,Pittsburgh Pirates transferred CF Oneil Cruz from the 10-day injured list to the 60-day injured list. Left hand fourth and fifth metacarpal non-displaced fractures.,placement
 928595,2026-07-18,676105,Jeff Criswell,115,Colorado Rockies placed RHP Jeff Criswell on the 15-day injured list. Right shoulder strain.,placement
 928602,2026-07-18,596001,Jakob Junis,140,Texas Rangers activated RHP Jakob Junis from the 15-day injured list.,activation
-928592,2026-07-18,686217,Sal Frelick,158,Milwaukee Brewers placed RF Sal Frelick on the 10-day injured list. Right shoulder strain.,placement
-928723,2026-07-18,686993,Justin Sterner,133,Athletics placed RHP Justin Sterner on the 15-day injured list. Right knee chondromalacia.,placement
-928634,2026-07-18,666971,Lourdes Gurriel Jr.,109,Arizona Diamondbacks placed LF Lourdes Gurriel Jr. on the 10-day injured list. Right adductor strain.,placement
 928864,2026-07-19,663568,Stephen Kolek,118,Kansas City Royals placed RHP Stephen Kolek on the 15-day injured list. Right flexor strain.,placement
 928907,2026-07-19,676571,PJ Poulin,120,"Washington Nationals placed LHP PJ Poulin on the 15-day injured list retroactive to July 16, 2026. Left flexor strain.",placement
 928876,2026-07-19,681190,Randy Vásquez,135,San Diego Padres activated RHP Randy Vásquez from the 15-day injured list.,activation
