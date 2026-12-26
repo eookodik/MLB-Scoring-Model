@@ -121,7 +121,7 @@ def lineup_ids(value) -> list[int]:
     return ids if len(ids) == 9 and len(set(ids)) == 9 and all(player > 0 for player in ids) else []
 
 
-def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFrame) -> pd.DataFrame:
+def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFrame, verified_only: bool = False) -> pd.DataFrame:
     if games.empty:
         return pd.DataFrame()
     if details.empty:
@@ -133,6 +133,13 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
     details = details.drop_duplicates(subset=["game_pk"], keep="last")
     if "stats_verified" not in details:
         details["stats_verified"] = False
+    if verified_only:
+        verified = details["stats_verified"].fillna(False).astype(str).str.lower().isin(("true", "1"))
+        stats = stats[stats["game_pk"].isin(details.loc[verified, "game_pk"])].copy()
+        # These fields were copied from the current final feed, even for verified snapshots.
+        for column in ("batters_faced", "high_leverage"):
+            if column in stats:
+                stats[column] = math.nan
     stats_key = ["game_pk", "player_id", "role"]
     if "side" in stats:
         stats_key.append("side")
@@ -160,6 +167,8 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
         result["early_season_small_sample"] = (pd.Timestamp(date) - pd.Timestamp(first_date)).days < 14
         valid = str(game.get("snapshot_valid", "")).lower() in ("true", "1")
         retrospective = str(game.get("identity_retrospective", "")).lower() in ("true", "1")
+        if verified_only and retrospective:
+            valid = False
         result["pregame_inputs_missing"] = False
         result["identity_retrospective"] = retrospective or not valid
         cutoff = pd.Timestamp(date, tz="America/New_York").tz_convert("UTC")
@@ -177,10 +186,26 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
             league_rates[date] = league_fip, league_woba
         result["history_incomplete"] = missing_history[date]
         for side in ("away", "home"):
-            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce") if valid or retrospective else math.nan
-            ids = lineup_ids(game.get(f"{side}_lineup_ids")) if valid or retrospective else []
+            use_identities = valid or (retrospective and not verified_only)
+            sp = pd.to_numeric(game.get(f"{side}_sp_id"), errors="coerce") if use_identities else math.nan
+            ids = lineup_ids(game.get(f"{side}_lineup_ids")) if use_identities else []
             result["pregame_inputs_missing"] |= pd.isna(sp) or sp <= 0 or sp % 1 != 0 or len(ids) != 9
             starts = prior_rows(grouped_players.get(("starter", sp), empty), date).sort_values(["date", "game_pk"])
+            last3 = starts.tail(3)
+            pitches = pd.to_numeric(last3.get("pitches", pd.Series(dtype=float)), errors="coerce")
+            result[f"{side}_sp_last3_pitches"] = (
+                float(pitches.mean()) if len(pitches) == 3 and pitches.notna().all() else math.nan
+            )
+            result[f"{side}_sp_short_leash"] = (
+                result[f"{side}_sp_last3_pitches"] < 82
+                if pd.notna(result[f"{side}_sp_last3_pitches"]) else math.nan
+            )
+            result[f"{side}_sp_days_rest"] = (
+                (pd.Timestamp(date) - pd.Timestamp(starts.iloc[-1]["date"])).days - 1
+                if not starts.empty else math.nan
+            )
+            result[f"{side}_sp_last3_fip"] = pitching(last3, prior_innings=25)[0]
+            result[f"{side}_sp_last3_kbb"] = kbb_rate(last3)
             for label, sample in (("season", starts), ("last5", starts.tail(5))):
                 fip, whip, innings = pitching(sample, prior_innings=25)
                 result.update({f"{side}_sp_{label}_fip": fip, f"{side}_sp_{label}_whip": whip, f"{side}_sp_{label}_ip": innings})
@@ -197,6 +222,8 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
                     if len(rates) == 9 else LEAGUE_WOBA
                 )
             bullpen = prior_rows(grouped_bullpens.get(game.get(f"{side}_team_id"), empty), date, 30)
+            bp21 = prior_rows(bullpen, date, 21)
+            result[f"{side}_bullpen_21d_fip"] = pitching(bp21, prior_innings=30, prior_fip=BULLPEN_FIP)[0]
             result[f"{side}_bullpen_30d_fip"], _, result[f"{side}_bullpen_30d_ip"] = pitching(
                 bullpen, prior_innings=30, prior_fip=BULLPEN_FIP
             )
@@ -204,21 +231,39 @@ def build_features(games: pd.DataFrame, details: pd.DataFrame, stats: pd.DataFra
             prior = history[(history["date"] < date) & ((history["away_team_id"] == team_id) | (history["home_team_id"] == team_id))]
             prior = prior[prior["game_completed_at"].isna() | (prior["game_completed_at"] < cutoff)]
             incomplete = prior[prior["completed_at"].isna() | (prior["completed_at"] >= cutoff) | ~prior["stats_complete"].fillna(False).astype(bool)]
+            if verified_only:
+                incomplete = prior[
+                    prior["completed_at"].isna() | (prior["completed_at"] >= cutoff)
+                    | ~prior["stats_complete"].fillna(False).astype(bool)
+                    | ~prior["stats_verified"].fillna(False).astype(bool)
+                ]
             result["history_incomplete"] |= not incomplete.empty
             recent = prior_rows(bullpen, date, 3)
             last2 = prior_rows(bullpen, date, 2)
+            days = {(pd.Timestamp(date) - pd.Timedelta(days=offset)).strftime("%Y-%m-%d") for offset in (1, 2)}
+            result[f"{side}_bullpen_back_to_back"] = sum(
+                days.issubset(set(group["date"])) for _, group in last2.groupby("player_id")
+            )
             for label, sample in (("3d", recent), ("2d", last2)):
                 pitches = pd.to_numeric(sample.get("pitches", pd.Series(dtype=float)), errors="coerce")
                 start = (pd.Timestamp(date) - pd.Timedelta(days=int(label[0]))).strftime("%Y-%m-%d")
                 missing_games = (incomplete["date"] >= start).any()
                 result[f"{side}_bullpen_{label}_pitches"] = float(pitches.sum()) if not pitches.isna().any() and not missing_games else math.nan
+            if pd.isna(result[f"{side}_bullpen_2d_pitches"]):
+                result[f"{side}_bullpen_back_to_back"] = math.nan
             result[f"{side}_bullpen_back_to_back_high_leverage"] = (
                 back_to_back_high_leverage(last2, date)
                 if not pd.isna(result[f"{side}_bullpen_2d_pitches"]) else None
             )
-        weather_available = valid or game.get("weather_source") == "retrospective"
+        weather_available = (valid and game.get("weather_source") != "retrospective") if verified_only else (
+            valid or game.get("weather_source") == "retrospective"
+        )
         factor, speed, outward, missing = weather_adjustment(game if weather_available else {})
         result["weather_factor"] = factor
+        open_air = weather_available and str(game.get("closed_roof", "")).lower() not in ("true", "1")
+        result["weather_temp_f"] = pd.to_numeric(game.get("temp"), errors="coerce") if open_air else math.nan
+        result["weather_wind_mph"] = speed if open_air and not missing else math.nan
+        result["weather_wind_out"] = outward if open_air and not missing else math.nan
         result["weather_missing"] = missing
         result["high_wind_out"] = outward and speed >= 15
         result["high_wind_in"] = bool(re.search(r"\bin\s+from\b", str(game.get("wind") or ""), re.I)) and speed >= 15
@@ -307,7 +352,8 @@ def main() -> None:
     stats = read_frame(CACHE / "player_game_stats_2026")
     if games.empty:
         raise ValueError("No schedule found; run fetch_2026_mlb_data.py first.")
-    features = build_features(games, details, stats)
+    features = build_features(games, details, stats, verified_only=True)
+    features["verified_history_only"] = True
     write_frame(features, DATA / "features_2026")
     if signature is not None:
         write_json(cache_path, {"inputs": signature, "output": digest(output)})
